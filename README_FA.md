@@ -72,6 +72,6 @@
 
 ### ساخت APK
 
-در GitHub، پروژه را با حفظ `applicationId` فعلی بارگذاری کنید و از مسیر **Actions → Build Android APK → Run workflow**، ساخت را اجرا کنید. برای نصب به‌روزرسانی روی نسخه قبلی، همان کلید امضای قبلی را در Secrets نگه دارید: `KEYSTORE_BASE64`، `KEYSTORE_PASSWORD`، `KEY_ALIAS` و `KEY_PASSWORD`. این نسخه `versionCode 24` و `versionName 2.20.0` دارد.
+در GitHub، پروژه را با حفظ `applicationId` فعلی بارگذاری کنید و از مسیر **Actions → Build Android APK → Run workflow**، ساخت را اجرا کنید. برای نصب به‌روزرسانی روی نسخه قبلی، همان کلید امضای قبلی را در Secrets نگه دارید: `KEYSTORE_BASE64`، `KEYSTORE_PASSWORD`، `KEY_ALIAS` و `KEY_PASSWORD`. این نسخه `versionCode 24` و `versionName 2.20.1` دارد.
 
 > توجه: GPS و گام‌شمار به دقت حسگر و تنظیمات صرفه‌جویی باتری گوشی وابسته‌اند. این قابلیت برای نمایش و تحلیل مسیر روزانه است و به‌تنهایی جایگزین سامانه رسمی کنترل تردد یا مدرک قطعی حضور محسوب نمی‌شود.

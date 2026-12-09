@@ -160,6 +160,8 @@ public class MainActivity extends Activity {
     }
   }
 
+  private void launchTrackingService(){ if(pendingTrackingIntent==null)return; try { if(Build.VERSION.SDK_INT>=26)startForegroundService(pendingTrackingIntent);else startService(pendingTrackingIntent); if(web!=null)web.evaluateJavascript("window.__trackingPermissionResult&&window.__trackingPermissionResult(true)",null); } catch(Exception e){if(web!=null)web.evaluateJavascript("window.__trackingPermissionResult&&window.__trackingPermissionResult(false)",null);} pendingTrackingIntent=null; }
+
   private class AndroidBridge {
     @JavascriptInterface public void startTracking(String person, String date, String lat, String lon, String radius) {
       runOnUiThread(() -> {
@@ -181,7 +183,6 @@ public class MainActivity extends Activity {
       try { String key="track_"+person+"_"+date.replace('-','_'); return getSharedPreferences("overtime_tracking",MODE_PRIVATE).getString(key,"{}"); } catch(Exception e){return "{}";}
     }
     @JavascriptInterface public boolean hasStepCounter() { android.hardware.SensorManager sm=(android.hardware.SensorManager)getSystemService(SENSOR_SERVICE); return sm!=null&&sm.getDefaultSensor(android.hardware.Sensor.TYPE_STEP_COUNTER)!=null; }
-    private void launchTrackingService(){ if(pendingTrackingIntent==null)return; try { if(Build.VERSION.SDK_INT>=26)startForegroundService(pendingTrackingIntent);else startService(pendingTrackingIntent); if(web!=null)web.evaluateJavascript("window.__trackingPermissionResult&&window.__trackingPermissionResult(true)",null); } catch(Exception e){if(web!=null)web.evaluateJavascript("window.__trackingPermissionResult&&window.__trackingPermissionResult(false)",null);} pendingTrackingIntent=null; }
     @JavascriptInterface public void updateOvertimeWidget(String overtime, String amount, String accent, String background, String person, String month) {
       try {
         android.content.SharedPreferences prefs = getSharedPreferences("overtime_widget", MODE_PRIVATE);
