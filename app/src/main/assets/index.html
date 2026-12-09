@@ -169,7 +169,7 @@ body:not(.light) .dayDetail label, body:not(.light) .modalBox label, body:not(.l
 .monthDay.selected{outline:2px solid #1761e8;background:#edf4ff}
 .monthDay.hasAttendance{border-bottom:3px solid #0a9a62}
 .monthDay.isHoliday{background:#fff5df;border-bottom:3px solid #f5a623}
-.monthDay.isLeave{border-bottom:3px solid #8b5ce7}
+.monthDay.isLeave{border-bottom:3px solid #8b5ce7}.monthDay.shortAttendanceLeave{background:linear-gradient(145deg,#5b2943,#321b34)!important;border:1px solid #ff78a8!important;color:#ffe1ec!important;box-shadow:inset 0 -4px #ff6d9d!important}
 .monthDay.isAbsent{border-bottom:3px solid #e53945}
 .monthDay .dayMini{display:block;font-size:9px;color:#78859b;margin-top:3px;white-space:nowrap}
 .legend{display:flex;flex-wrap:wrap;gap:9px 14px;padding:0 16px 14px;color:#596985;font-size:11px}
@@ -417,7 +417,7 @@ body{background:radial-gradient(ellipse at 50% -10%,#123a63 0,#07172c 48%,#040c1
 .homeTotalCard{position:relative;overflow:hidden;border-radius:22px;padding:21px 20px 18px;margin-bottom:16px;color:#fff;background:linear-gradient(120deg,#07895f,#04bd91 58%,#087c83);border:1px solid #16d7a2;box-shadow:0 12px 28px #00c99320;text-align:center}
 .homeTotalCard:after{content:"";position:absolute;width:200px;height:200px;left:-55px;bottom:-145px;border:1px solid #ffffff22;border-radius:50%;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff06;pointer-events:none}
 .homeTotalIcon{position:absolute;right:17px;top:16px;width:42px;height:42px;border-radius:14px;background:#ffffff1c;display:grid;place-items:center;font-size:25px}
-.homeTotalLabel{font-size:15px;font-weight:800;margin-bottom:7px}.homeTotalValue{font-size:36px;font-weight:900;line-height:1.4;direction:rtl}.homeTotalPay{font-size:12px;font-weight:700;line-height:1.7;margin-top:0;color:#e0fff6;opacity:.96}.homeTotalRange{font-size:11px;margin-top:6px;color:#d5fff1}.homeTopSpacer{height:10px;min-height:10px;width:100%;border-radius:0 0 8px 8px;background:linear-gradient(90deg,transparent,#16d7a218,transparent);margin:0 0 5px;pointer-events:none}
+ .homeMonthPicker{position:absolute;top:12px;right:13px;z-index:3;display:flex;align-items:center;gap:6px;margin:0;padding:5px 8px;border:1px solid #ffffff38;border-radius:12px;background:#034f438c;backdrop-filter:blur(8px);box-shadow:0 4px 12px #003d3330}.homeMonthPicker label{font-size:10px;color:#e5fff7;white-space:nowrap}.homeMonthPicker select{max-width:128px;min-width:92px;padding:4px 7px;border:1px solid #ffffff60;border-radius:8px;background:#075d50;color:#fff;font:inherit;font-size:11px;outline:none}.homeTotalCard{padding-top:48px!important}.homeMonthPicker select option{background:#075d50;color:#fff}@media(max-width:390px){.homeMonthPicker{top:9px;right:9px;padding:4px 6px}.homeMonthPicker label{font-size:9px}.homeMonthPicker select{min-width:82px;max-width:110px;font-size:10px}}.homeTotalLabel{font-size:15px;font-weight:800;margin-bottom:7px}.homeTotalValue{font-size:36px;font-weight:900;line-height:1.4;direction:rtl}.homeTotalPay{font-size:12px;font-weight:700;line-height:1.7;margin-top:0;color:#e0fff6;opacity:.96}.homeTotalRange{font-size:11px;margin-top:6px;color:#d5fff1}.homeTopSpacer{height:10px;min-height:10px;width:100%;border-radius:0 0 8px 8px;background:linear-gradient(90deg,transparent,#16d7a218,transparent);margin:0 0 5px;pointer-events:none}
 .attendance{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 22px!important}.att{min-height:110px;border-radius:19px!important;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;font-size:17px!important;box-shadow:0 10px 24px #0002}.att.in{background:linear-gradient(145deg,#087f69,#0cc99c)!important;border:1px solid #19e0b0!important}.att.out{background:linear-gradient(145deg,#273fd0,#174a9e)!important;border:1px solid #6477ff!important}.att small{font-size:11px!important;color:#d4fff6;opacity:.9}
 .recentHome{display:block!important;background:#0b1b30!important;border:1px solid #203f61!important;border-radius:20px!important;overflow:hidden}.recentHome .tableHead{padding:15px 16px;border-bottom:1px solid #1b3654}.recentHome .tableHead b{font-size:15px;color:#f1f7ff}.textAction{background:transparent;color:#15dda1;font-size:12px;padding:6px}.homeRecentList{padding:9px;display:grid;gap:8px}.recentItem{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:12px;border-radius:13px;background:linear-gradient(110deg,#0d2440,#0b1b30);border:1px solid #1c3c5e;min-width:0}.recentMain{min-width:0}.recentDate{font-size:12px;color:#d9e8fa;font-weight:700}.recentSub{font-size:10px;color:#91abc9;margin-top:6px;line-height:1.7}.recentTime{font-size:14px;direction:ltr;color:#f2f7ff;font-weight:800}.recentBadge{font-size:10px;border-radius:99px;padding:6px 9px;white-space:nowrap}.recentBadge.in{color:#45e8b5;background:#0a493e}.recentBadge.out{color:#ff8da9;background:#4b2036}.recentEmpty{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}
 /* The requested home screen stays focused; reports remain accessible from the menu. */
@@ -440,7 +440,7 @@ body.fantasy .homeTop{background:#17102df0!important}body.fantasy .welcomeCard{b
 
 
 <style id="v2-8-navigation-calendar">
-.bottomNav{position:fixed;z-index:90;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 18px));display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:7px;background:rgba(5,20,39,.96);border:1px solid #294c70;border-radius:20px;box-shadow:0 12px 38px #0008;backdrop-filter:blur(18px)}
+.bottomNav{position:fixed;z-index:90;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 18px));display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:7px;background:rgba(5,20,39,.96);border:1px solid #294c70;border-radius:20px;box-shadow:0 12px 38px #0008;backdrop-filter:blur(18px)}
 .bottomNavBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 3px;border-radius:13px;background:transparent;color:#9bb0ca}.bottomNavBtn span{font-size:20px;line-height:1.1}.bottomNavBtn small{font-size:10px;white-space:nowrap}.bottomNavBtn.active{background:#103b4a;color:#19e3a5}.appSubPage{min-height:75vh;padding-bottom:90px}.subPageHead{display:flex;align-items:center;gap:12px;margin:8px 0 16px}.subPageHead h2{font-size:19px;margin:0}.donutWrap{display:flex;align-items:center;justify-content:center;gap:22px;padding:22px;flex-wrap:wrap}.donutChart{width:178px;height:178px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#42d6b5 0 var(--share),#a38bff var(--share) 100%);position:relative;animation:donutIn .75s ease-out}.donutChart:before{content:"";position:absolute;inset:18px;border-radius:50%;background:var(--panel,#0a1b30)}.donutCenter{z-index:1;display:flex;flex-direction:column;align-items:center;gap:5px}.donutCenter strong{font-size:25px;color:var(--text)}.donutCenter small{color:var(--muted);font-size:11px}.donutLegend{display:grid;gap:12px;font-size:12px;color:var(--text)}.donutLegend span{display:flex;align-items:center;gap:8px}.donutLegend i{width:10px;height:10px;border-radius:3px;display:inline-block}.monthNav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px}.monthNav .chartSelect{min-width:0;flex:1}@keyframes donutIn{from{transform:scale(.8) rotate(-35deg);opacity:.3}to{transform:scale(1) rotate(0);opacity:1}}
 body.light .bottomNav{background:rgba(255,255,255,.96);border-color:#d5e2f2;box-shadow:0 10px 32px #1c3c621c}.bottomNavBtn{color:#667b99}body.light .bottomNavBtn.active{background:#e3fbf2;color:#087f55}.bottomNav{display:grid!important}
 @media(min-width:760px){.bottomNav{bottom:14px}.main{padding-bottom:100px!important}}
@@ -518,6 +518,14 @@ input[type=time]{color-scheme:dark}
 @media(max-width:600px){.main{padding-left:12px!important;padding-right:12px!important}.homeTop{padding-left:55px!important;padding-right:55px!important}.bottomNav{width:calc(100vw - 26px);bottom:max(10px,env(safe-area-inset-bottom))}.appSubPage{padding-bottom:140px!important}}
 </style>
 
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+<style>
+#trackingPage{display:none}.trackingPanel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}.trackingPanel h3{margin:0 0 8px;color:var(--accent)}.trackingHint{color:var(--muted);font-size:12px;line-height:1.9}.trackingGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.trackingField{display:grid;gap:6px;font-size:12px;color:var(--muted)}.trackingField input{width:100%;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--text)}.trackingActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.trackingActions .btn{flex:1}.trackingMap{height:310px;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#102a42,#0c1729);border:1px solid var(--line);z-index:1}.trackingStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.trackingStat{padding:12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}.trackingStat small{display:block;color:var(--muted);font-size:10px}.trackingStat strong{display:block;font-size:20px;margin-top:5px;color:var(--accent)}.trackingStatus{font-size:12px;padding:10px;border-radius:10px;background:#153b39;color:#b9ffea;margin-top:10px}.trackingStatus.warn{background:#49351a;color:#ffe0a2}.trackingPlayback{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.trackingPlayback input{flex:1;min-width:110px}.trackingPlayback button{min-width:90px}body.light .trackingStatus{background:#e2f8f0;color:#08765a}body.light .trackingStatus.warn{background:#fff3dc;color:#805000}
+@media(max-width:560px){.trackingGrid{grid-template-columns:1fr 1fr}.trackingMap{height:270px}.trackingStats{grid-template-columns:repeat(3,minmax(0,1fr))}.trackingStat{padding:9px}.trackingStat strong{font-size:17px}}
+ .status.shortLeave{background:#63304b!important;color:#ffd2e2!important;border:1px solid #ff7ca9!important;box-shadow:0 0 12px #ff5e9430}
+ .monthDay.isShortLeave{background:linear-gradient(145deg,#5b2943,#321b34)!important;border:1px solid #ff78a8!important;color:#ffe1ec!important;box-shadow:inset 0 -4px #ff6d9d!important}
+</style>
 </head>
 <body>
 <div class="app">
@@ -537,7 +545,8 @@ input[type=time]{color-scheme:dark}
   <section class="homeClockCard" aria-label="ساعت و تاریخ امروز"><div class="clockFace"><div class="clockGlow"></div><div class="clockHands"><i class="clockHour"></i><i class="clockMinute"></i><i class="clockSecond"></i><b></b></div></div><div class="clockText"><div class="clockCaption">زمان فعلی</div><div id="heroClock" class="heroClock">--:--:--</div><div id="heroJalaliDate" class="heroJalaliDate">در حال دریافت تاریخ…</div><div id="heroOccasion" class="heroOccasion">در حال بررسی مناسبت امروز…</div></div></section>
   <section class="homeTotalCard">
     <div class="homeTotalIcon">◷</div>
-    <div class="homeTotalLabel">جمع اضافه‌کاری</div>
+    <div class="homeTotalLabel">جمع اضافه‌کاری خالص</div>
+    <div class="homeMonthPicker"><label for="homeSummaryMonth">ماه محاسبه</label><select id="homeSummaryMonth" class="chartSelect" aria-label="انتخاب ماه جمع اضافه‌کاری" onchange="onHomeSummaryMonthChange(this.value)"></select></div>
     <div class="homeTotalValue" id="homeTotalOvertime">۰:۰۰</div>
     <div class="homeTotalPay" id="homeTotalPay">جمع مبلغ دریافتی: ۰ ریال</div>
     <div class="homeTotalRange" id="homeRangeLabel">بازه ۲۴ ماه قبل تا ۲۳ ماه جاری</div>
@@ -589,11 +598,11 @@ input[type=time]{color-scheme:dark}
 </div>
   </section>
   <section class="tableWrap detailedLedger">
-    <div class="tableHead"><b>جزئیات کامل روزهای ماه</b><span>ورود، خروج، حضور، تأخیر، تعجیل و مبلغ روزانه</span></div>
+    <div class="tableHead"><b>جزئیات کامل روزهای ماه</b><span>ورود، خروج، حضور، تأخیر، تعجیل و اضافه‌کاری کل؛ تسویه در جمع ماهانه</span></div>
     <div class="scroll"><table>
-      <thead><tr><th>تاریخ</th><th>روز</th><th>شیفت</th><th>ورود</th><th>خروج</th><th>مدت حضور</th><th>تأخیر</th><th>تعجیل</th><th>کسرکار</th><th>اضافه‌کاری خام</th><th>خالص قابل پرداخت</th><th>مبلغ (ریال)</th></tr></thead>
+      <thead><tr><th>تاریخ</th><th>روز</th><th>شیفت</th><th>ورود</th><th>خروج</th><th>مدت حضور</th><th>تأخیر</th><th>تعجیل</th><th>کسرکار</th><th>اضافه‌کاری روز / خالص دوره</th><th>تسویه</th></tr></thead>
       <tbody id="detailLedgerBody"></tbody>
-      <tfoot><tr><td colspan="5">جمع ماه</td><td id="ledgerPresence">۰:۰۰</td><td id="ledgerLate">۰:۰۰</td><td id="ledgerEarly">۰:۰۰</td><td id="ledgerDef">۰:۰۰</td><td id="ledgerOT">۰:۰۰</td><td id="ledgerNet">۰:۰۰</td><td id="ledgerPay">۰</td></tr></tfoot>
+      <tfoot><tr><td colspan="5">جمع ماه</td><td id="ledgerPresence">۰:۰۰</td><td id="ledgerLate">۰:۰۰</td><td id="ledgerEarly">۰:۰۰</td><td id="ledgerDef">۰:۰۰</td><td id="ledgerNet">۰:۰۰</td><td id="ledgerPay">۰</td></tr></tfoot>
     </table></div>
   </section>
   <div class="ledgerBottomSpacer" aria-hidden="true"></div>
@@ -611,9 +620,9 @@ input[type=time]{color-scheme:dark}
   <div class="chartBackTop"><button class="btn" onclick="closeCharts()">↩ بازگشت به پنل</button></div>
   <div class="chartHeader"><div><h2>نمایش تصویری کارکرد</h2><p>گزارش فانتزی ساعت حضور، اضافه‌کاری و دریافتی</p></div><select id="chartMonth" class="chartSelect" aria-label="انتخاب ماه نمودار" onchange="renderCharts()"></select></div>
   <div class="chartAutoRange" id="chartRangeHint">بازه محاسبه خودکار: از روز ۲۴ ماه قبل تا روز ۲۳ ماه انتخاب‌شده</div><div id="chartFullStats" class="chartFullStats"></div><div class="chartHero"><small id="chartPersonLabel">گزارش پرسنل</small><h3 id="chartTitle">خلاصه ماهانه شما</h3><p>نمودار بر اساس اطلاعات ثبت‌شده و فرمول‌های فعلی پنل محاسبه می‌شود. دریافتی بر پایه خالص اضافه‌کاری قابل پرداخت است.</p></div>
-  <div class="chartKpis"><div class="chartKpi"><div class="kIcon">◷</div><small>کل ساعت حضور</small><strong id="chartPresence">۰:۰۰</strong><div class="unit">ساعت و دقیقه</div></div><div class="chartKpi"><div class="kIcon">ϟ</div><small>خالص اضافه‌کاری</small><strong id="chartOvertime">۰:۰۰</strong><div class="unit">پس از کسرکار روزانه</div></div><div class="chartKpi"><div class="kIcon">✦</div><small>دریافتی اضافه‌کاری</small><strong id="chartPay">۰</strong><div class="unit">ریال</div></div></div>
-  <div class="chartPanel"><div class="chartPanelHead"><b>ترکیب کارکرد ماهانه</b><small>حضور در برابر اضافه‌کاری خالص</small></div><div id="chartDonut" class="donutWrap"><div class="chartEmpty">انتخاب ماه برای نمایش نمودار</div></div></div>
-  <div class="chartPanel"><div class="chartPanelHead"><b>روند روزانه حضور و اضافه‌کاری</b><div class="chartLegend"><span><i class="legendPresence"></i>حضور</span><span><i class="legendOt"></i>اضافه‌کاری خالص</span></div></div><div id="chartGraph" class="chartScroll"><div class="chartEmpty">برای نمایش نمودار، یک ماه انتخاب کنید.</div></div><div class="chartFoot">ارتفاع هر سری به‌صورت مستقل مقیاس‌بندی شده تا روند حضور و اضافه‌کاری در روزهای مختلف به‌وضوح دیده شود. روزهای بدون ثبت به‌صورت صفر نمایش داده می‌شوند.</div></div>
+  <div class="chartKpis"><div class="chartKpi"><div class="kIcon">◷</div><small>کل ساعت حضور</small><strong id="chartPresence">۰:۰۰</strong><div class="unit">ساعت و دقیقه</div></div><div class="chartKpi"><div class="kIcon">ϟ</div><small>خالص اضافه‌کاری</small><strong id="chartOvertime">۰:۰۰</strong><div class="unit">مجموع اضافه‌کاری منهای مجموع کسرکار ماه</div></div><div class="chartKpi"><div class="kIcon">✦</div><small>دریافتی اضافه‌کاری</small><strong id="chartPay">۰</strong><div class="unit">ریال</div></div></div>
+  <div class="chartPanel"><div class="chartPanelHead"><b>ترکیب کارکرد ماهانه</b><small>حضور در برابر خالص اضافه‌کاری دوره</small></div><div id="chartDonut" class="donutWrap"><div class="chartEmpty">انتخاب ماه برای نمایش نمودار</div></div></div>
+  <div class="chartPanel"><div class="chartPanelHead"><b>روند روزانه حضور و اضافه‌کاری</b><div class="chartLegend"><span><i class="legendPresence"></i>حضور</span><span><i class="legendOt"></i>اضافه‌کاری کل روز</span></div></div><div id="chartGraph" class="chartScroll"><div class="chartEmpty">برای نمایش نمودار، یک ماه انتخاب کنید.</div></div><div class="chartFoot">ارتفاع هر سری به‌صورت مستقل مقیاس‌بندی شده تا روند حضور و اضافه‌کاری در روزهای مختلف به‌وضوح دیده شود. روزهای بدون ثبت به‌صورت صفر نمایش داده می‌شوند.</div></div>
 </section>
 <section id="recordsPage" class="appSubPage" style="display:none">
  <div class="subPageHead"><button class="btn" onclick="showHomePage()">‹ خانه</button><h2>همه ثبت‌ها</h2></div>
@@ -628,12 +637,32 @@ input[type=time]{color-scheme:dark}
  </div>
  <section class="tableWrap detailedLedger"><div class="tableHead"><b>جزئیات روزهای ماه</b><span>برای ویرایش، از جزئیات روز انتخاب‌شده استفاده کنید</span></div><div class="scroll"><table><thead><tr><th>تاریخ</th><th>شیفت</th><th>ورود</th><th>خروج</th><th>کسرکار</th><th>اضافه‌کاری</th></tr></thead><tbody id="editLedgerBody"></tbody></table></div></section>
 </section>
+
+<section id="trackingPage" class="appSubPage">
+ <div class="subPageHead"><button class="btn" onclick="showHomePage()">‹ خانه</button><h2>ردیابی مسیر و گام‌ها</h2></div>
+ <div class="trackingPanel" id="trackingSetupPanel">
+  <h3>تنظیم محدوده شرکت</h3><p class="trackingHint">در اولین استفاده، نقطه مرکزی شرکت را با لمس نقشه یا موقعیت فعلی انتخاب کنید. سپس شعاع محدوده را تنظیم و ذخیره کنید. ردیابی فقط هنگام ثبت حضور و داخل این محدوده انجام می‌شود.</p>
+  <div id="companySetupMap" class="trackingMap" aria-label="نقشه انتخاب محدوده شرکت"></div>
+  <div class="trackingGrid"><label class="trackingField">عرض جغرافیایی<input id="companyLat" inputmode="decimal" placeholder="مثلاً 35.7000"></label><label class="trackingField">طول جغرافیایی<input id="companyLon" inputmode="decimal" placeholder="مثلاً 51.4000"></label></div>
+  <label class="trackingField">شعاع محدوده: <b id="companyRadiusLabel">۳۰۰ متر</b><input id="companyRadius" type="range" min="50" max="1500" step="25" value="300" oninput="updateCompanyRadiusLabel()"></label>
+  <div class="trackingActions"><button class="btn" onclick="useCurrentCompanyLocation()">◎ موقعیت فعلی من</button><button class="btn primary" onclick="saveCompanyGeofence()">ذخیره محدوده شرکت</button><button class="btn" onclick="clearCompanyGeofence()">پاک کردن محدوده</button></div>
+  <div class="trackingStatus warn" id="trackingSetupStatus">برای شروع ردیابی، محدوده شرکت را ذخیره کنید.</div>
+ </div>
+ <div class="trackingPanel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>مسیر روزانه پرسنل</h3><button class="btn" onclick="editCompanyGeofence()">⚙ تغییر محدوده شرکت</button></div><p class="trackingHint">مسیرها و تعداد گام‌ها روی همین دستگاه و به تفکیک پرسنل و تاریخ نگهداری می‌شوند. برای ثبت در پس‌زمینه، نسخه اندروید باید مجوز موقعیت و فعالیت بدنی را داشته باشد؛ شمارش گام به وجود حسگر گام‌شمار در گوشی هم وابسته است.</p>
+  <div class="trackingGrid"><label class="trackingField">تاریخ موردنظر<input type="date" id="trackingDate" onchange="loadTrackingDay()"></label><label class="trackingField">پرسنل<select id="trackingPerson" onchange="loadTrackingDay()"></select></label></div>
+  <div id="trackingPlaybackMap" class="trackingMap" aria-label="نقشه مسیر روزانه"></div>
+  <div class="trackingStats"><div class="trackingStat"><small>تعداد گام‌ها</small><strong id="trackingSteps">۰</strong></div><div class="trackingStat"><small>نقاط مسیر</small><strong id="trackingPoints">۰</strong></div><div class="trackingStat"><small>مدت ثبت مسیر</small><strong id="trackingDuration">—</strong></div></div>
+  <div class="trackingPlayback"><button class="btn primary" onclick="playTrackingRoute()">▶ پخش مسیر</button><button class="btn" onclick="pauseTrackingRoute()">Ⅱ توقف</button><input id="trackingProgress" type="range" min="0" max="0" value="0" oninput="seekTrackingRoute(this.value)"></div>
+  <div class="trackingStatus" id="trackingPlaybackStatus">برای مشاهده مسیر، تاریخ را انتخاب کنید.</div>
+ </div>
+</section>
 </main>
 </div>
 <nav class="bottomNav" aria-label="ناوبری اصلی">
  <button class="bottomNavBtn active" data-page="home" onclick="showHomePage()"><span class="navGlyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9 21v-7h6v7"/></svg></span><small>خانه</small></button>
  <button class="bottomNavBtn" data-page="reports" onclick="showReportsPage()"><span class="navGlyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4h16v16zM8 16v-4m4 4V7m4 9v-6"/></svg></span><small>گزارش ماهانه</small></button>
  <button class="bottomNavBtn" data-page="calendar" onclick="showCalendarPage()"><span class="navGlyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h2m4 0h2M8 17h2"/></svg></span><small>ویرایش روز و تقویم</small></button>
+ <button class="bottomNavBtn" data-page="tracking" onclick="openTrackingPage()"><span class="navGlyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/><path d="M4 20h5m6 0h5"/></svg></span><small>مسیر و گام‌ها</small></button>
 </nav>
 <div class="bottomNavSpacer" aria-hidden="true"></div>
 
@@ -809,9 +838,11 @@ function recordAttendance(type){
     if(!target){target=findRow(today,person);targetDate=today;}
   }else{
     target=findRow(today,person);targetDate=today;
-    // جلوگیری از بازنویسی تصادفی ساعت ورود قبلی؛ داده ثبت‌شده حفظ می‌شود.
-    if(target&&target.in&&target.in!=='00:00'){
-      toast('برای این روز ساعت ورود قبلاً ثبت شده است؛ برای اصلاح از «ویرایش روز» استفاده کنید.');return;
+    if(target&&target.in&&target.in!=='00:00'&&(!target.out||target.out==='00:00')){toast('ورود اول هنوز خروج ندارد؛ ابتدا خروج را ثبت کنید.');return;}
+    if(target&&target.in&&target.in!=='00:00'&&target.out&&target.out!=='00:00'){
+      if(target.hourlyLeave&&target.secondIn&&(!target.secondOut||target.secondOut==='00:00')){ /* بازه دوم در انتظار خروج است */ }
+      else if(!target.hourlyLeave){target.hourlyLeave=true;target.secondIn=tm;target.secondOut='00:00';}
+      else if(target.secondIn&&target.secondOut&&target.secondOut!=='00:00'){toast('دو بازه حضور این روز ثبت شده است؛ برای تغییر از ویرایش روز استفاده کنید.');return;}
     }
   }
 
@@ -822,18 +853,21 @@ function recordAttendance(type){
   }
 
   if(type==='in'){
-    target.shift=inferShift(person,tm);
-    target.in=tm;
-    target.out='00:00';
-  }else{
-    if(!target.in||target.in==='00:00'){
-      target.shift=target.shift||inferShift(person,tm);
-      target.in=tm;
+    if(target.in&&target.in!=='00:00'&&target.out&&target.out!=='00:00'){
+      target.hourlyLeave=true;target.secondIn=tm;target.secondOut='00:00';
+    }else{
+      target.shift=target.shift||inferShift(person,tm);target.in=tm;target.out='00:00';
     }
-    target.out=tm;
+  }else{
+    if(target.hourlyLeave&&target.secondIn&&(!target.secondOut||target.secondOut==='00:00'))target.secondOut=tm;
+    else if(!target.in||target.in==='00:00'){
+      target.shift=target.shift||inferShift(person,tm);target.in=tm;target.out='00:00';
+    }else target.out=tm;
   }
 
   localStorage.setItem(STORAGE,JSON.stringify(state));
+  if(type==='in')startAttendanceTracking(person,target.date);
+  else if(target.out&&target.out!=='00:00'&&(!target.hourlyLeave||target.secondOut&&target.secondOut!=='00:00'))stopAttendanceTracking();
   render(); renderHome();
   const savedDate=jalaliParts(target.date).text;
   toast(`${type==='in'?'ورود':'خروج'} روز ${savedDate} ساعت ${faNum(tm)} ثبت شد. از قسمت «ویرایش روز» می‌توانید آن را ویرایش نمایید. ✓`,4200);
@@ -842,47 +876,46 @@ function recordAttendance(type){
 function updateLiveClock(){const el=document.getElementById('liveClock');if(el){const d=new Date();el.textContent=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;}}
 function mins(s){if(!s)return 0;const [h,m]=s.split(':').map(Number);return h*60+m}
 function hm(n){n=Math.max(0,Math.round(n));return `${faNum(String(Math.floor(n/60)))}:${String(n%60).padStart(2,'0').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}`}
+function signedHm(n){n=Math.round(Number(n)||0);return n<0?'−'+hm(-n):hm(n)}
 function money(n){return Math.round(n).toLocaleString('fa-IR')}
 function excelWeekFriday(dateStr){return new Date(dateStr+'T12:00:00').getDay()===5}
-function calc(row,person){
-  // محاسبات مطابق فرمول‌های فایل Excel «Shift Indicator.xlsm»
-  const p=state.people[person], sh=p?.shifts||{}, shift=row?.shift;
-  const start=sh[shift]?.[0], end=sh[shift]?.[1];
-  const inn=mins(row?.in), out=mins(row?.out);
-  let def=0, ot=0;
-
-  // رکورد ناقص/بدون ساعت نباید کسرکار یا اضافه‌کاری ساختگی تولید کند.
-  if(!row || !row.in || !row.out || row.in==='00:00' || row.out==='00:00' ||
-     start==null || end==null) return {def:0,ot:0};
-
-  const st=mins(start), en=mins(end);
-  if(excelWeekFriday(row.date)||isOfficialHoliday(row.date)){
-    // جمعه و تعطیل رسمی: کل فاصله ورود تا خروج، با درنظرگرفتن عبور از نیمه‌شب
-    ot=(out<inn ? out+1440 : out)-inn;
-    return {def:0,ot:Math.max(0,ot)};
-  }
-
-  if(shift==='A'){
-    // D: تأخیر ورود + تعجیل خروج | E: ورود زودتر + خروج دیرتر
-    def=Math.max(0,inn-st)+Math.max(0,en-out);
-    ot=Math.max(0,st-inn)+Math.max(0,out-en);
-  }else if(shift==='B'){
-    // مطابق شرط‌های مشخص‌شده در فرمول‌های D15 و E15 فایل Excel
-    def=Math.max(0,inn-st);
-    if(out<en && out>930) def+=en-out; // خروج قبل از پایان شیفت، مشروط به بعد از 15:30
-    ot=Math.max(0,st-inn);
-    if(out>en) ot+=out-en;
-    else if(out<en && out<240) ot+=out+30; // شرط ویژه خروج قبل از ساعت 04:00 در فایل Excel
-  }else if(shift==='C'){
-    def=Math.max(0,inn-st)+Math.max(0,en-out);
-    ot=Math.max(0,st-inn)+Math.max(0,out-en);
-  }
-  return {def:Math.max(0,def),ot:Math.max(0,ot)};
+function shiftPresenceMetrics(row,person){
+  const sh=state.people[person]?.shifts||{},bounds=sh[row?.shift];if(!row||!bounds||!row.in||!row.out||row.in==='00:00'||row.out==='00:00')return null;
+  if(row.hourlyLeave&&(!row.secondIn||!row.secondOut||row.secondOut==='00:00'))return null;
+  const st=mins(bounds[0]),en=mins(bounds[1]),shiftEnd=en<=st?en+1440:en;
+  const wrap=t=>{let v=t;while(v<st-360)v+=1440;while(v>st+1080)v-=1440;return v;};
+  const raw=[[row.in,row.out]];if(row.hourlyLeave)raw.push([row.secondIn,row.secondOut]);
+  let inside=0,total=0;
+  raw.forEach(([a0,b0])=>{let a=wrap(mins(a0)),b=wrap(mins(b0));if(b<=a)b+=1440;const len=Math.max(0,b-a),overlap=Math.max(0,Math.min(b,shiftEnd)-Math.max(a,st));total+=len;inside+=overlap;});
+  return {inside,total,shiftLength:Math.max(0,shiftEnd-st)};
 }
-function status(row){
+function calc(row,person){
+  const p=state.people[person],sh=p?.shifts||{},shift=row?.shift,start=sh[shift]?.[0],end=sh[shift]?.[1];
+  if(!row||!row.in||!row.out||row.in==='00:00'||row.out==='00:00'||start==null||end==null)return {def:0,ot:0,shortLeave:false};
+  if(row.hourlyLeave&&(!row.secondIn||!row.secondOut||row.secondOut==='00:00'))return {def:0,ot:0,shortLeave:false};
+  const holiday=excelWeekFriday(row.date)||isOfficialHoliday(row.date),metrics=shiftPresenceMetrics(row,person);
+  if(holiday){return {def:0,ot:Math.max(0,attendanceMinutes(row)),shortLeave:false};}
+  // اگر مجموع حضور داخل ساعات موظفی، با احتساب همه بازه‌های ورود و خروج، کمتر از ۴ ساعت باشد، کل روز مرخصی است.
+  if(metrics&&metrics.inside<240)return {def:0,ot:metrics.total,shortLeave:true};
+  const inn=mins(row.in),out=mins(row.out),st=mins(start),en=mins(end);let def=0,ot=0;
+  if(row.hourlyLeave){
+    const shiftEnd=en<=st?en+1440:en;
+    const wrap=t=>{let v=t;while(v<st-360)v+=1440;while(v>st+1080)v-=1440;return v;};
+    const pairs=[[wrap(mins(row.in)),wrap(mins(row.out))],[wrap(mins(row.secondIn)),wrap(mins(row.secondOut))]].map(([a,b])=>[a,b<=a?b+1440:b]);
+    let inside=0,outside=0;pairs.forEach(([a,b])=>{const overlap=Math.max(0,Math.min(b,shiftEnd)-Math.max(a,st));inside+=overlap;outside+=Math.max(0,b-a)-overlap;});
+    return {def:Math.max(0,Math.max(0,shiftEnd-st)-inside),ot:Math.max(0,outside),shortLeave:false};
+  }
+  if(shift==='A'){def=Math.max(0,inn-st)+Math.max(0,en-out);ot=Math.max(0,st-inn)+Math.max(0,out-en);}
+  else if(shift==='B'){def=Math.max(0,inn-st);if(out<en&&out>930)def+=en-out;ot=Math.max(0,st-inn);if(out>en)ot+=out-en;else if(out<en&&out<240)ot+=out+30;}
+  else if(shift==='C'){def=Math.max(0,inn-st)+Math.max(0,en-out);ot=Math.max(0,st-inn)+Math.max(0,out-en);}
+  return {def:Math.max(0,def),ot:Math.max(0,ot),shortLeave:false};
+}
+function status(row,person){
   const zero=!row.in&&!row.out;
-  if(excelWeekFriday(row.date)) return zero?'آف':'حضور';
-  return zero?'مرخصی':'حضور';
+  if(excelWeekFriday(row.date))return zero?'آف':'حضور';
+  if(zero)return 'مرخصی';
+  if(person&&calc(row,person).shortLeave)return 'مرخصی';
+  return 'حضور';
 }
 // عکس پرسنل روی همین مرورگر نگهداری می‌شود و برای هر نفر جداست؛ این بخش کاملاً آفلاین است.
 function avatarStorageKey(person){return 'overtime_avatar_v1_'+encodeURIComponent(person)}
@@ -1254,10 +1287,12 @@ function selectedRange(){
 
 let reportSelectedDate='';
 function rowForDate(rows, date){return rows.find(r=>r.date===date)}
+function intervalMinutes(a,b){if(!a||!b||a==='00:00'||b==='00:00')return 0;const x=mins(a),y=mins(b);return Math.max(0,(y>x?y:y+1440)-x)}
 function attendanceMinutes(row){
-  if(!row || !row.in || !row.out || row.in==='00:00' || row.out==='00:00') return 0;
-  const a=mins(row.in), b=mins(row.out);
-  return Math.max(0,(b>a?b:b+1440)-a);
+  if(!row)return 0;
+  let total=intervalMinutes(row.in,row.out);
+  if(row.hourlyLeave&&row.secondIn&&row.secondOut)total+=intervalMinutes(row.secondIn,row.secondOut);
+  return total;
 }
 function timeDeviation(row, person){
   if(!row || !row.shift || !row.in || !row.out || row.in==='00:00' || row.out==='00:00') return {late:0,early:0};
@@ -1316,6 +1351,32 @@ function payrollDatesForKey(key){
   while(d<=last){out.push(`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`);d=new Date(d.getTime()+86400000)}
   return out;
 }
+function homeSummaryMonthKey(person){
+  const sel=document.getElementById('homeSummaryMonth');
+  const saved=getUiPref('homeSummaryMonth',person);
+  const current=currentReportKey();
+  // اگر کاربر ماهی را انتخاب نکرده باشد، همیشه ماه جاری شمسی مبناست.
+  return saved||current;
+}
+function populateHomeSummaryMonths(person){
+  const sel=document.getElementById('homeSummaryMonth');if(!sel)return;
+  const years=new Set([+jalaliParts(todayISO()).y]);
+  (state.people[person]?.rows||[]).forEach(r=>years.add(+jalaliParts(r.date).y));
+  const keys=[];years.forEach(y=>{for(let m=1;m<=12;m++)keys.push(`${y}-${String(m).padStart(2,'0')}`)});
+  keys.sort();
+  const preferred=homeSummaryMonthKey(person);
+  sel.innerHTML=keys.map(k=>`<option value="${k}">${monthLabel(k)}</option>`).join('');
+  if(!keys.includes(preferred)){const o=document.createElement('option');o.value=preferred;o.textContent=monthLabel(preferred);sel.appendChild(o)}
+  sel.value=preferred;
+}
+function onHomeSummaryMonthChange(key){
+  const person=document.getElementById('person')?.value||'';
+  if(!/^\d{4}-\d{2}$/.test(key))return;
+  saveUiPref('homeSummaryMonth',key,person);
+  renderHome();
+}
+function netOvertime(row,person){return calc(row,person).ot}
+
 function renderMonthlyReport(){
   const sel=document.getElementById('reportMonth');if(!sel)return;
   if(!sel.options.length)populateReportMonths();
@@ -1331,10 +1392,10 @@ function renderMonthlyReport(){
   dates.forEach(date=>{
     const row=rowForDate(rows,date),jp=jalaliParts(date),fri=excelWeekFriday(date),official=isOfficialHoliday(date),holiday=fri||official,attended=!!(row&&row.in&&row.out&&row.in!=='00:00'&&row.out!=='00:00'&&row.in!==''&&row.out!=='');
     const cell=document.createElement('button');cell.type='button';cell.className='monthDay';
-    if(attended)cell.classList.add(holiday?'isHoliday':'hasAttendance');else cell.classList.add(holiday?'isAbsent':'isLeave');
+    const shortLeave=!!(attended&&calc(row,person).shortLeave);if(shortLeave)cell.classList.add('isShortLeave');else if(attended)cell.classList.add(holiday?'isHoliday':'hasAttendance');else cell.classList.add(holiday?'isAbsent':'isLeave');
     if(official)cell.classList.add('isOfficialHoliday');
     if(reportSelectedDate===date)cell.classList.add('selected');
-    cell.innerHTML=`${faNum(+jp.d)}<span class="dayMini">${attended?hm(attendanceMinutes(row)):holiday?'تعطیل':'ویرایش'}</span>`;
+    cell.innerHTML=`${faNum(+jp.d)}<span class="dayMini">${shortLeave?'مرخصی':attended?hm(attendanceMinutes(row)):holiday?'تعطیل':'ویرایش'}</span>`;
     const dayEvents=holidayEventsForDate(date);
     if(dayEvents.length){const occasion=document.createElement('span');occasion.className='dayOccasion';occasion.textContent=dayEvents[0].description;cell.appendChild(occasion);}
     const eventTitle=dayEvents.map(e=>e.description+(e.additional_description?' ('+e.additional_description+')':'')).join('، ');
@@ -1345,22 +1406,23 @@ function renderMonthlyReport(){
   let totalPresence=0,totalLate=0,totalEarly=0,totalDef=0,totalOT=0,totalNet=0,totalPay=0,worked=0,missing=0,holidayDays=0;
   periodDates.forEach(date=>{
     const row=rowForDate(rows,date);if(!row){missing++;return;}
-    const c=calc(row,person),dev=timeDeviation(row,person),presence=attendanceMinutes(row),net=Math.max(0,c.ot-c.def),pay=(net/60)*state.people[person].rate;
+    const c=calc(row,person),dev=timeDeviation(row,person),presence=attendanceMinutes(row),net=c.ot,pay=0;
     totalPresence+=presence;totalLate+=dev.late;totalEarly+=dev.early;totalDef+=c.def;totalOT+=c.ot;totalNet+=net;totalPay+=pay;
     if(row.in&&row.out&&row.in!=='00:00'&&row.out!=='00:00')worked++;
     if((excelWeekFriday(date)||isOfficialHoliday(date))&&presence>0)holidayDays++;
   });
+  totalNet=totalOT-totalDef;totalPay=(Math.max(0,totalNet)/60)*(Number(state.people[person].rate)||0);
   const avg=worked?Math.round(totalPresence/worked):0;
-  const stats=[['بازه محاسبه',monthRangeLabel(key)],['روزهای دارای حضور',worked+' روز'],['تعطیل‌کاری با حضور',holidayDays+' روز'],['روزهای بدون رکورد',missing+' روز'],['جمع کل حضور در شرکت',hm(totalPresence)],['میانگین حضور روزانه',hm(avg)],['تأخیر',hm(totalLate)],['تعجیل',hm(totalEarly)],['کسرکار طبق فرمول شیفت',hm(totalDef)],['اضافه‌کاری خام',hm(totalOT)],['خالص اضافه‌کاری قابل پرداخت',hm(totalNet)],['مبلغ قابل پرداخت',money(totalPay)+' ریال']];
+  const stats=[['بازه محاسبه',monthRangeLabel(key)],['روزهای دارای حضور',worked+' روز'],['تعطیل‌کاری با حضور',holidayDays+' روز'],['روزهای بدون رکورد',missing+' روز'],['جمع کل حضور در شرکت',hm(totalPresence)],['میانگین حضور روزانه',hm(avg)],['تأخیر',hm(totalLate)],['تعجیل',hm(totalEarly)],['کسرکار طبق فرمول شیفت',hm(totalDef)],['جمع اضافه‌کاری کل',hm(totalOT)],['اضافه‌کاری خالص دوره',signedHm(totalNet)],['مبلغ قابل پرداخت',money(totalPay)+' ریال']];
   document.getElementById('monthlyStats').innerHTML=stats.map(s=>`<div class="monthStat"><small>${s[0]}</small><strong>${s[1]}</strong></div>`).join('');
   const tbody=document.getElementById('detailLedgerBody');tbody.innerHTML='';
   periodDates.forEach(date=>{
     const row=rowForDate(rows,date);if(!row)return;
-    const jp=jalaliParts(date),c=calc(row,person),dev=timeDeviation(row,person),presence=attendanceMinutes(row),net=Math.max(0,c.ot-c.def),pay=(net/60)*state.people[person].rate;
+    const jp=jalaliParts(date),c=calc(row,person),dev=timeDeviation(row,person),presence=attendanceMinutes(row),net=c.ot,pay=0;
     const weekday=new Intl.DateTimeFormat('fa-IR',{weekday:'long'}).format(new Date(date+'T12:00:00'));
-    const tr=document.createElement('tr');tr.innerHTML=`<td>${jp.text}</td><td>${weekday}</td><td>${row.shift||'—'}</td><td>${row.in||'—'}</td><td>${row.out||'—'}</td><td>${hm(presence)}</td><td>${hm(dev.late)}</td><td>${hm(dev.early)}</td><td>${hm(c.def)}</td><td>${hm(c.ot)}</td><td>${hm(net)}</td><td class="moneyCell">${money(pay)}</td>`;tbody.appendChild(tr);
+    const tr=document.createElement('tr');tr.innerHTML=`<td>${jp.text}</td><td>${weekday}</td><td>${row.shift||'—'}</td><td>${row.in||'—'}</td><td>${row.out||'—'}</td><td>${hm(presence)}</td><td>${hm(dev.late)}</td><td>${hm(dev.early)}</td><td>${hm(c.def)}</td><td>${hm(net)}</td><td class="moneyCell">—</td>`;tbody.appendChild(tr);
   });
-  [['ledgerPresence',totalPresence],['ledgerLate',totalLate],['ledgerEarly',totalEarly],['ledgerDef',totalDef],['ledgerOT',totalOT],['ledgerNet',totalNet]].forEach(([id,val])=>document.getElementById(id).textContent=hm(val));
+  [['ledgerPresence',totalPresence],['ledgerLate',totalLate],['ledgerEarly',totalEarly],['ledgerDef',totalDef],['ledgerNet',totalNet]].forEach(([id,val])=>document.getElementById(id).textContent=id==='ledgerNet'?signedHm(val):hm(val));
   document.getElementById('ledgerPay').textContent=money(totalPay);
   renderDayDetail(reportSelectedDate || dates[0] || '');
 }
@@ -1369,7 +1431,7 @@ function renderDayDetail(date){
   if(!date){box.innerHTML='<h3>ویرایش روز</h3><p>برای ثبت یا ویرایش اطلاعات، روی یکی از روزهای تقویم کلیک کنید.</p>';return;}
   const person=document.getElementById('person').value,row=findRow(date,person),jp=jalaliParts(date),fri=excelWeekFriday(date),official=isOfficialHoliday(date),holiday=fri||official,shift=row?.shift||'A';
   const inn=row?.in&&row.in!=='00:00'?row.in:'',out=row?.out&&row.out!=='00:00'?row.out:'';
-  const c=row?calc(row,person):{def:0,ot:0},d=row?timeDeviation(row,person):{late:0,early:0},presence=attendanceMinutes(row),net=Math.max(0,c.ot-c.def),pay=(net/60)*state.people[person].rate;
+  const c=row?calc(row,person):{def:0,ot:0},d=row?timeDeviation(row,person):{late:0,early:0},presence=attendanceMinutes(row),net=c.ot,pay=0;
   const dayEvents=holidayEventsForDate(date);
   const occasionsHtml=dayEvents.length?`<div class="holidayOccasions"><b>مناسبت‌های این روز:</b><ul>${dayEvents.map(e=>`<li>${escapeHolidayHtml(e.description)}${e.additional_description?' — '+escapeHolidayHtml(e.additional_description):''}${e.is_holiday?' <strong>(تعطیل رسمی)</strong>':''}</li>`).join('')}</ul></div>`:`<p class="holidayOccasions">${holidayDateLoaded.has(date)?'مناسبتی برای این روز ثبت نشده است.':'مناسبت‌های این روز هنوز دریافت نشده‌اند.'}</p>`;
   box.innerHTML=`<h3>ویرایش روز ${jp.text} ${official?'· تعطیل رسمی':fri?'· جمعه/تعطیل':''}</h3>
@@ -1377,11 +1439,14 @@ function renderDayDetail(date){
   <p>هر روزی از تقویم را انتخاب کنید؛ برای روزهای بدون رکورد هم می‌توانید ساعت‌ها را دستی وارد کنید.</p>
   <div class="inlineEditGrid">
     <label>شیفت<select id="reportEditShift" class="input"><option value="A" ${shift==='A'?'selected':''}>صبح (A)</option><option value="B" ${shift==='B'?'selected':''}>عصر (B)</option><option value="C" ${shift==='C'?'selected':''}>شب (C)</option></select></label>
-    <label>ساعت ورود<input id="reportEditIn" class="input" type="time" value="${inn}"></label>
-    <label>ساعت خروج<input id="reportEditOut" class="input" type="time" value="${out}"></label>
+    <label>ورود اول<input id="reportEditIn" class="input" type="time" value="${inn}"></label>
+    <label>خروج اول / شروع مرخصی<input id="reportEditOut" class="input" type="time" value="${out}"></label>
+    <label class="hourlyLeaveToggle"><input id="reportHourlyLeave" type="checkbox" ${row?.hourlyLeave?'checked':''} onchange="toggleSecondSessionFields('report')"> مرخصی ساعتی و بازگشت در همان روز</label>
+    <label class="secondSessionField" id="reportSecondInWrap" style="${row?.hourlyLeave?'':'display:none'}">ورود دوم<input id="reportEditSecondIn" class="input" type="time" value="${row?.secondIn||''}"></label>
+    <label class="secondSessionField" id="reportSecondOutWrap" style="${row?.hourlyLeave?'':'display:none'}">خروج دوم<input id="reportEditSecondOut" class="input" type="time" value="${row?.secondOut||''}"></label>
     <button class="btn primary" onclick="saveReportDay('${date}')">💾 ذخیره اطلاعات روز</button>
   </div>
-  <div class="detailNumbers"><span>مدت حضور: <b>${hm(presence)}</b></span><span>تأخیر: <b>${hm(d.late)}</b></span><span>تعجیل: <b>${hm(d.early)}</b></span><span>کسرکار: <b>${hm(c.def)}</b></span><span>اضافه‌کاری خام: <b>${hm(c.ot)}</b></span><span>خالص قابل پرداخت: <b>${hm(net)}</b></span><span>نرخ ساعتی: <b>${money(state.people[person].rate)} ریال</b></span><span>مبلغ روز: <b>${money(pay)} ریال</b></span></div>`;
+  <div class="detailNumbers">${row?.hourlyLeave?`<span>مرخصی ساعتی: <b>${faNum(row.out||'—')} تا ${faNum(row.secondIn||'—')}</b></span>`:''}<span>مدت حضور: <b>${hm(presence)}</b></span><span>تأخیر: <b>${hm(d.late)}</b></span><span>تعجیل: <b>${hm(d.early)}</b></span><span>کسرکار: <b>${hm(c.def)}</b></span><span>اضافه‌کاری کل: <b>${hm(c.ot)}</b></span><span>تسویه در جمع ماهانه انجام می‌شود</span><span>نرخ ساعتی: <b>${money(state.people[person].rate)} ریال</b></span></div>`;
 }
 function saveReportDay(date){
   const person=document.getElementById('person').value;
@@ -1390,7 +1455,9 @@ function saveReportDay(date){
   const out=document.getElementById('reportEditOut').value;
   let row=findRow(date,person);
   if(!row){row={date,shift,in:'',out:''};state.people[person].rows.push(row);}
-  row.shift=shift;row.in=inn||'';row.out=out||'';
+  const hourly=!!document.getElementById('reportHourlyLeave')?.checked,secondIn=document.getElementById('reportEditSecondIn')?.value||'',secondOut=document.getElementById('reportEditSecondOut')?.value||'';
+  const valid=v=>!v||/^([01]\d|2[0-3]):[0-5]\d$/.test(v);if(!valid(inn)||!valid(out)||!valid(secondIn)||!valid(secondOut)|| (hourly&&(!inn||!out||!secondIn||!secondOut))){toast('برای مرخصی ساعتی، ورود و خروج دوم را کامل و صحیح وارد کنید.');return;}
+  row.shift=shift;row.in=inn||'';row.out=out||'';row.hourlyLeave=hourly;if(hourly){row.secondIn=secondIn;row.secondOut=secondOut;}else{delete row.secondIn;delete row.secondOut;}
   state.people[person].rows.sort((a,b)=>a.date.localeCompare(b.date));
   reportSelectedDate=date;saveNow();render();renderDayDetail(date);toast(`اطلاعات ${jalaliParts(date).text} ذخیره شد ✓`);
 }
@@ -1408,21 +1475,18 @@ function render(){
   let D=0,O=0,N=0,present=0,leave=0,off=0;
   rows.forEach(r=>{
     const c=calc(r,p);
-    D+=c.def; O+=c.ot;
-    // کسرکار باید از اضافه‌کاری خام همان روز کم شود؛ مازاد کسرکار یک روز
-    // نباید اضافه‌کاری روزهای دیگر را کاهش دهد.
-    N+=Math.max(0,c.ot-c.def);
-    const s=status(r);
+    D+=c.def; O+=c.ot; N+=c.ot;
+    const s=status(r,p);
     if(s==='حضور')present++;
     else if(s==='مرخصی')leave++;
     else off++;
   });
 
-  const net=N;
+  N=N-D;const net=N;
   document.getElementById('def').textContent=hm(D);
   document.getElementById('ot').textContent=hm(O);
-  document.getElementById('net').textContent=net<0?'منفی':hm(net);
-  document.getElementById('pay').textContent=net<0?'—':money((net/60)*state.people[p].rate);
+  document.getElementById('net').textContent=signedHm(net);
+  document.getElementById('pay').textContent=money((Math.max(0,net)/60)*state.people[p].rate);
   document.getElementById('days').textContent=faNum(rows.length);
   document.getElementById('daySub').textContent=range.valid
     ? `روزهای انتخاب‌شده: ${faNum(rows.length)} · حضور ${faNum(present)} · آف ${faNum(off)} · مرخصی ${faNum(leave)}`
@@ -1442,13 +1506,35 @@ function renderTableOnly(){
   const rows=state.people[p].rows.filter(r=>range.valid&&r.date>=range.from&&r.date<=range.to);
   const tb=document.getElementById('tbody');tb.innerHTML='';
   rows.forEach(r=>{
-    const c=calc(r,p),st=status(r),jp=jalaliParts(r.date),d=new Date(r.date+'T12:00:00');
+    const c=calc(r,p),st=status(r,p),jp=jalaliParts(r.date),d=new Date(r.date+'T12:00:00');
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td class="day ${d.getDay()===5?'weekend':''}">${d.toLocaleDateString('fa-IR',{weekday:'short'})}</td><td>${jp.text}</td><td><select class="input shift" data-field="shift"><option value="">—</option><option value="A">A · صبح</option><option value="B">B · عصر</option><option value="C">C · شب</option></select></td><td><input class="input" data-field="in" value="${r.in||''}" placeholder="00:00" maxlength="5"></td><td><input class="input" data-field="out" value="${r.out||''}" placeholder="00:00" maxlength="5"></td><td><span class="status ${st==='حضور'?'presence':st==='آف'?'off':'leave'}">${st}</span></td><td>${hm(c.def)}</td><td>${hm(c.ot)}</td>`;
+    tr.innerHTML=`<td class="day ${d.getDay()===5?'weekend':''}">${d.toLocaleDateString('fa-IR',{weekday:'short'})}</td><td>${jp.text}</td><td><select class="input shift" data-field="shift"><option value="">—</option><option value="A">A · صبح</option><option value="B">B · عصر</option><option value="C">C · شب</option></select></td><td><input class="input" data-field="in" value="${r.in||''}" placeholder="00:00" maxlength="5"></td><td><input class="input" data-field="out" value="${r.out||''}" placeholder="00:00" maxlength="5"></td><td><span class="status ${st==='حضور'?'presence':st==='آف'?'off':(calc(r,p).shortLeave?'shortLeave':'leave')}">${st}</span></td><td>${hm(c.def)}</td><td>${hm(c.ot)}</td>`;
     tr.querySelector('[data-field="shift"]').value=r.shift||'';
     tr.querySelectorAll('input,select').forEach(el=>el.addEventListener('change',()=>{r[el.dataset.field]=el.value.trim();saveNow();render()}));tb.appendChild(tr);
   });
 }
+
+const COMPANY_GEOFENCE_KEY='overtime_company_geofence_v1';let setupMap=null,playMap=null,companyMarker=null,companyCircle=null,playCompanyCircle=null,routeLine=null,routeMarker=null,routePoints=[],routePlayTimer=null,routeIndex=0;
+function readCompanyGeofence(){try{return JSON.parse(localStorage.getItem(COMPANY_GEOFENCE_KEY)||'null')}catch(e){return null}}
+function updateCompanyRadiusLabel(){const v=Number(document.getElementById('companyRadius')?.value||300);const el=document.getElementById('companyRadiusLabel');if(el)el.textContent=faNum(v)+' متر';if(companyCircle)companyCircle.setRadius(v);}
+function setCompanyCenter(lat,lon){document.getElementById('companyLat').value=Number(lat).toFixed(6);document.getElementById('companyLon').value=Number(lon).toFixed(6);if(setupMap){setupMap.setView([lat,lon],17);if(companyMarker)companyMarker.setLatLng([lat,lon]);else companyMarker=L.marker([lat,lon]).addTo(setupMap);if(companyCircle)companyCircle.setLatLng([lat,lon]).setRadius(Number(document.getElementById('companyRadius').value||300));else companyCircle=L.circle([lat,lon],{radius:Number(document.getElementById('companyRadius').value||300),color:'#20d6ae',fillOpacity:.12}).addTo(setupMap);}}
+function initTrackingMap(which){const id=which==='setup'?'companySetupMap':'trackingPlaybackMap';const existing=which==='setup'?setupMap:playMap;if(existing){setTimeout(()=>existing.invalidateSize(),100);return existing;}const el=document.getElementById(id);if(!el)return null;if(typeof L==='undefined'){el.innerHTML=which==='setup'?'<div style="height:100%;display:grid;place-items:center;text-align:center;padding:22px;color:#c5d8e8;line-height:2">نقشه آنلاین در دسترس نیست؛ برای تعیین مرکز شرکت از «موقعیت فعلی من» یا مختصات دستی استفاده کنید.</div>':'<div style="height:100%;display:grid;place-items:center;color:#c5d8e8">نمای شماتیک مسیر در حال آماده‌سازی</div>';return null;}const map=L.map(el,{zoomControl:true}).setView([35.7,51.4],14);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);if(which==='setup'){setupMap=map;map.on('click',e=>setCompanyCenter(e.latlng.lat,e.latlng.lng));const cfg=readCompanyGeofence();if(cfg){document.getElementById('companyRadius').value=cfg.radius;setCompanyCenter(cfg.lat,cfg.lon);}}else{playMap=map;}setTimeout(()=>map.invalidateSize(),120);return map;}
+function openTrackingPage(){hideAllPages();document.getElementById('trackingPage').style.display='block';setBottomActive('tracking');const p=document.getElementById('person').value,sel=document.getElementById('trackingPerson');sel.innerHTML=Object.keys(state.people).map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');sel.value=p;const date=document.getElementById('trackingDate');if(!date.value)date.value=todayISO();const cfg=readCompanyGeofence();document.getElementById('trackingSetupPanel').style.display=cfg?'none':'block';if(cfg){document.getElementById('companyLat').value=cfg.lat;document.getElementById('companyLon').value=cfg.lon;document.getElementById('companyRadius').value=cfg.radius;updateCompanyRadiusLabel();}initTrackingMap('setup');initTrackingMap('playback');loadTrackingDay();window.scrollTo({top:0,behavior:'smooth'});}
+function editCompanyGeofence(){document.getElementById('trackingSetupPanel').style.display='block';initTrackingMap('setup');const cfg=readCompanyGeofence();if(cfg){document.getElementById('companyLat').value=cfg.lat;document.getElementById('companyLon').value=cfg.lon;document.getElementById('companyRadius').value=cfg.radius;updateCompanyRadiusLabel();setCompanyCenter(cfg.lat,cfg.lon);}}
+function useCurrentCompanyLocation(){if(!navigator.geolocation){toast('موقعیت‌یابی در این دستگاه در دسترس نیست.');return;}toast('در حال دریافت موقعیت فعلی…');navigator.geolocation.getCurrentPosition(pos=>{setCompanyCenter(pos.coords.latitude,pos.coords.longitude);toast('موقعیت فعلی روی نقشه مشخص شد.');},err=>toast('دریافت موقعیت ناموفق بود؛ مجوز GPS و روشن بودن مکان‌یاب را بررسی کنید.'),{enableHighAccuracy:true,timeout:20000,maximumAge:0});}
+function saveCompanyGeofence(){const latText=document.getElementById('companyLat').value.trim(),lonText=document.getElementById('companyLon').value.trim(),lat=Number(latText),lon=Number(lonText),radius=Number(document.getElementById('companyRadius').value);if(!latText||!lonText||!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180||radius<50){toast('نقطه شرکت و شعاع معتبر را انتخاب کنید.');return;}localStorage.setItem(COMPANY_GEOFENCE_KEY,JSON.stringify({lat,lon,radius,updated:Date.now()}));document.getElementById('trackingSetupPanel').style.display='none';toast('محدوده شرکت ذخیره شد ✓');initTrackingMap('setup');const p=document.getElementById('person')?.value||'',rows=state.people[p]?.rows||[],active=rows.filter(r=>r.in&&r.in!=='00:00'&&(!r.out||r.out==='00:00'||r.hourlyLeave&&r.secondIn&&(!r.secondOut||r.secondOut==='00:00'))).sort((a,b)=>b.date.localeCompare(a.date))[0];if(active)startAttendanceTracking(p,active.date);}
+function clearCompanyGeofence(){if(!confirm('محدوده شرکت پاک شود؟ ردیابی جدید تا تعیین محدوده متوقف خواهد بود.'))return;localStorage.removeItem(COMPANY_GEOFENCE_KEY);document.getElementById('trackingSetupPanel').style.display='block';if(companyMarker){setupMap?.removeLayer(companyMarker);companyMarker=null;}if(companyCircle){setupMap?.removeLayer(companyCircle);companyCircle=null;}toast('محدوده شرکت پاک شد.');}
+function trackingDateForRow(row){return row?.date||todayISO();}
+function startAttendanceTracking(person,date){const cfg=readCompanyGeofence();if(!cfg){toast('برای شروع ردیابی، ابتدا محدوده شرکت را تعیین کنید.');openTrackingPage();return;}if(window.AndroidBridge&&typeof AndroidBridge.startTracking==='function'){AndroidBridge.startTracking(person,date,String(cfg.lat),String(cfg.lon),String(cfg.radius));}else{toast('ردیابی پس‌زمینه و شمارش گام‌ها فقط در نسخه اندروید پشتیبانی می‌شود.');}}
+window.__trackingPermissionResult=function(ok){toast(ok?'ردیابی مسیر و گام‌ها فعال شد.':'برای ردیابی، مجوز موقعیت و اعلان لازم است؛ برای گام‌شمار هم مجوز فعالیت بدنی را بدهید.');};
+function stopAttendanceTracking(){try{if(window.AndroidBridge&&typeof AndroidBridge.stopTracking==='function')AndroidBridge.stopTracking();}catch(e){}}
+function trackingDataFor(person,date){try{if(!window.AndroidBridge||typeof AndroidBridge.getTrackingData!=='function')return {points:[],steps:0};return JSON.parse(AndroidBridge.getTrackingData(person,date)||'{}');}catch(e){return {points:[],steps:0};}}
+function loadTrackingDay(){pauseTrackingRoute();const person=document.getElementById('trackingPerson')?.value||document.getElementById('person').value,date=document.getElementById('trackingDate')?.value||todayISO(),data=trackingDataFor(person,date);routePoints=Array.isArray(data.points)?data.points:[];document.getElementById('trackingSteps').textContent=faNum(data.steps||0);document.getElementById('trackingPoints').textContent=faNum(routePoints.length);const duration=routePoints.length>1?Math.round((routePoints[routePoints.length-1].ts-routePoints[0].ts)/60000):0;document.getElementById('trackingDuration').textContent=duration?faNum(Math.floor(duration/60))+':'+String(duration%60).padStart(2,'0'):'—';const slider=document.getElementById('trackingProgress');slider.max=Math.max(0,routePoints.length-1);slider.value=0;routeIndex=0;drawTrackingRoute(0);document.getElementById('trackingPlaybackStatus').textContent=routePoints.length?`${faNum(routePoints.length)} نقطه مسیر برای ${person} در تاریخ انتخاب‌شده ثبت شده است.`:'برای این پرسنل و تاریخ، هنوز مسیر ثبت نشده است.';}
+function drawTrackingRoute(index){const map=initTrackingMap('playback');if(typeof L==='undefined'){const host=document.getElementById('trackingPlaybackMap');if(!host)return;if(!routePoints.length){host.innerHTML='<div style="height:100%;display:grid;place-items:center;color:#c5d8e8">برای این تاریخ مسیری ثبت نشده است.</div>';return;}const cfg=readCompanyGeofence(),lat0=cfg?.lat??routePoints[0].lat,lon0=cfg?.lon??routePoints[0].lon,rad=Math.max(50,cfg?.radius||300),cos=Math.cos(lat0*Math.PI/180),xy=routePoints.slice(0,Math.max(1,index+1)).map(p=>{const x=150+((p.lon-lon0)*111320*cos/rad)*125,y=150-((p.lat-lat0)*111320/rad)*125;return [Math.max(8,Math.min(292,x)),Math.max(8,Math.min(292,y))];}),d=xy.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' '),last=xy[xy.length-1];host.innerHTML='<svg viewBox="0 0 300 300" width="100%" height="100%" style="background:linear-gradient(145deg,#102a42,#0c1729)"><defs><pattern id="trackGrid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#9db6cc" opacity=".13"/></pattern></defs><rect width="300" height="300" fill="url(#trackGrid)"/><circle cx="150" cy="150" r="125" fill="#20d6ae" fill-opacity=".06" stroke="#20d6ae" stroke-dasharray="5 4"/><path d="'+d+'" fill="none" stroke="#16c7a2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="7" fill="#ffb34d" stroke="white" stroke-width="2"/><text x="150" y="286" fill="#c5d8e8" text-anchor="middle" font-size="9">نمای شماتیک محدوده شرکت</text></svg>';return;}if(!map)return;if(routeLine){map.removeLayer(routeLine);routeLine=null;}if(routeMarker){map.removeLayer(routeMarker);routeMarker=null;}if(playCompanyCircle){map.removeLayer(playCompanyCircle);playCompanyCircle=null;}if(!routePoints.length)return;const coords=routePoints.slice(0,Math.max(1,index+1)).map(p=>[p.lat,p.lon]);if(coords.length>1)routeLine=L.polyline(coords,{color:'#16c7a2',weight:5,opacity:.9}).addTo(map);routeMarker=L.circleMarker(coords[coords.length-1],{radius:8,color:'#fff',weight:2,fillColor:'#ffb34d',fillOpacity:1}).addTo(map);const cfg=readCompanyGeofence();if(cfg){playCompanyCircle=L.circle([cfg.lat,cfg.lon],{radius:cfg.radius,color:'#20d6ae',fillOpacity:.07,dashArray:'5 5'}).addTo(map);if(index===0)map.fitBounds(playCompanyCircle.getBounds());}else if(index===0)map.fitBounds(L.latLngBounds(routePoints.map(p=>[p.lat,p.lon])).pad(.2));}
+function seekTrackingRoute(v){routeIndex=Number(v)||0;drawTrackingRoute(routeIndex);}
+function pauseTrackingRoute(){if(routePlayTimer){clearInterval(routePlayTimer);routePlayTimer=null;}}
+function playTrackingRoute(){if(!routePoints.length){toast('برای این روز مسیری ثبت نشده است.');return;}pauseTrackingRoute();if(routeIndex>=routePoints.length-1)routeIndex=0;routePlayTimer=setInterval(()=>{routeIndex++;document.getElementById('trackingProgress').value=routeIndex;drawTrackingRoute(routeIndex);if(routeIndex>=routePoints.length-1)pauseTrackingRoute();},Math.max(80,Math.min(500,5000/routePoints.length)));}
+
 function showPage(page){
   document.getElementById('dashboardPage').style.display='block';
 }
@@ -1488,14 +1574,14 @@ function renderCharts(){
   saveUiPref('chartMonth',key);saveUiPref('reportMonth',key);
   if(reportSel&&[...reportSel.options].some(o=>o.value===key)){reportSel.value=key;}
   const person=document.getElementById('person').value,rows=state.people[person]?.rows||[],dates=payrollDatesForKey(key);
-  let presence=0,netOt=0,pay=0,worked=0;const daily=[];
-  dates.forEach(date=>{const row=rowForDate(rows,date);const attended=!!(row&&row.in&&row.out&&row.in!=='00:00'&&row.out!=='00:00');const minsPresent=attended?attendanceMinutes(row):0;const c=row?calc(row,person):{def:0,ot:0};const net=attended?Math.max(0,c.ot-c.def):0;const paid=net/60*(state.people[person]?.rate||0);presence+=minsPresent;netOt+=net;pay+=paid;if(attended)worked++;daily.push({date,presence:minsPresent,ot:net,attended});});
+  let presence=0,netOt=0,pay=0,worked=0,sumRawOt=0,sumDef=0;const daily=[];
+  dates.forEach(date=>{const row=rowForDate(rows,date);const attended=!!(row&&row.in&&row.out&&row.in!=='00:00'&&row.out!=='00:00');const minsPresent=attended?attendanceMinutes(row):0;const c=row?calc(row,person):{def:0,ot:0};const net=attended?Math.max(0,c.ot-c.def):0;const paid=net/60*(state.people[person]?.rate||0);presence+=minsPresent;sumRawOt+=c.ot;sumDef+=c.def;if(attended)worked++;daily.push({date,presence:minsPresent,ot:c.ot,attended});});netOt=sumRawOt-sumDef;pay=Math.max(0,netOt)/60*(state.people[person]?.rate||0);
   document.getElementById('chartPersonLabel').textContent='پرسنل: '+person;
   document.getElementById('chartTitle').textContent='گزارش '+monthLabel(key);
   document.getElementById('chartPresence').textContent=hm(presence);
-  document.getElementById('chartOvertime').textContent=hm(netOt);
+  document.getElementById('chartOvertime').textContent=signedHm(netOt);
   document.getElementById('chartPay').textContent=money(pay);
-  const donut=document.getElementById('chartDonut');if(donut){const total=presence+netOt,share=total?Math.round(presence/total*100):0;donut.innerHTML=`<div class="donutChart" style="--share:${share}%"><div class="donutCenter"><strong>${faNum(share)}٪</strong><small>سهم حضور</small></div></div><div class="donutLegend"><span><i style="background:#42d6b5"></i>حضور: ${hm(presence)}</span><span><i style="background:#a38bff"></i>اضافه‌کاری خالص: ${hm(netOt)}</span></div>`;}
+  const donut=document.getElementById('chartDonut');if(donut){const total=presence+Math.max(0,netOt),share=total?Math.round(presence/total*100):0;donut.innerHTML=`<div class="donutChart" style="--share:${share}%"><div class="donutCenter"><strong>${faNum(share)}٪</strong><small>سهم حضور</small></div></div><div class="donutLegend"><span><i style="background:#42d6b5"></i>حضور: ${hm(presence)}</span><span><i style="background:#a38bff"></i>اضافه‌کاری کل منهای کسرکار: ${signedHm(netOt)}</span></div>`;}
   const host=document.getElementById('chartGraph');
   if(!worked){host.innerHTML='<div class="chartEmpty">برای '+monthLabel(key)+' هنوز ساعت ورود و خروج کاملی ثبت نشده است.<br>پس از ثبت اطلاعات روزانه، نمودار به‌صورت خودکار ساخته می‌شود.</div>';return;}
   const W=Math.max(660,daily.length*24+36),H=230,left=18,right=10,top=18,bottom=35,plotH=H-top-bottom,base=H-bottom;
@@ -1621,12 +1707,12 @@ function showAbout(){const p=document.getElementById('person').value,info=state.
 function hideAbout(){document.getElementById('aboutPanel').hidden=true}
 function attendanceEvents(personName){
  const rows=state.people[personName]?.rows||[],events=[];
- rows.forEach(r=>{if(r.in&&r.in!=='00:00')events.push({date:r.date,time:r.in,type:'in',shift:r.shift,row:r});if(r.out&&r.out!=='00:00')events.push({date:r.date,time:r.out,type:'out',shift:r.shift,row:r});});
+ rows.forEach(r=>{if(r.in&&r.in!=='00:00')events.push({date:r.date,time:r.in,type:'in',shift:r.shift,row:r});if(r.out&&r.out!=='00:00')events.push({date:r.date,time:r.out,type:'out',shift:r.shift,row:r});if(r.hourlyLeave&&r.secondIn&&r.secondIn!=='00:00')events.push({date:r.date,time:r.secondIn,type:'in',shift:r.shift,row:r,second:true});if(r.hourlyLeave&&r.secondOut&&r.secondOut!=='00:00')events.push({date:r.date,time:r.secondOut,type:'out',shift:r.shift,row:r,second:true});});
  const stamp=e=>{let d=new Date(e.date+'T12:00:00');if(e.type==='out'&&e.row?.in&&e.row.in!=='00:00'&&e.time<e.row.in)d.setDate(d.getDate()+1);return d.toISOString().slice(0,10)+'T'+e.time;};return events.sort((a,b)=>stamp(b).localeCompare(stamp(a)));
 }
-function recentEventHtml(e,p){const isOut=e.type==='out';const c=calc(e.row,p),net=Math.max(0,c.ot-c.def);return `<div class="recentItem"><div class="recentMain"><div class="recentDate">${jalaliParts(e.date).text}</div><div class="recentSub">${e.shift==='A'?'شیفت صبح':e.shift==='B'?'شیفت عصر':e.shift==='C'?'شیفت شب':'شیفت ثبت‌نشده'} · ${isOut?'خروج ثبت شد':'ورود ثبت شد'}${isOut?' · خالص اضافه‌کاری '+hm(net):''}</div></div><span class="recentBadge ${isOut?'out':'in'}">${isOut?'خروج':'ورود'}</span><div class="recentTime">${faNum(e.time)}</div></div>`}
+function recentEventHtml(e,p){const isOut=e.type==='out';const c=calc(e.row,p),net=c.ot;return `<div class="recentItem"><div class="recentMain"><div class="recentDate">${jalaliParts(e.date).text}</div><div class="recentSub">${e.shift==='A'?'شیفت صبح':e.shift==='B'?'شیفت عصر':e.shift==='C'?'شیفت شب':'شیفت ثبت‌نشده'} · ${isOut?'خروج ثبت شد':'ورود ثبت شد'}${isOut?' · اضافه‌کاری ثبت‌شده '+hm(net):''}</div></div><span class="recentBadge ${isOut?'out':'in'}">${isOut?'خروج':'ورود'}</span><div class="recentTime">${faNum(e.time)}</div></div>`}
 function setBottomActive(page){document.querySelectorAll('.bottomNavBtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));}
-function hideAllPages(){['dashboardPage','chartsPage','recordsPage','calendarPage'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});document.body.classList.remove('showReports');}
+function hideAllPages(){['dashboardPage','chartsPage','recordsPage','calendarPage','trackingPage'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});document.body.classList.remove('showReports');}
 function showHomePage(){hideAllPages();document.getElementById('dashboardPage').style.display='block';setBottomActive('home');window.scrollTo({top:0,behavior:'smooth'});}
 function showReportsPage(){hideAllPages();document.getElementById('chartsPage').style.display='block';setBottomActive('reports');const src=document.getElementById('reportMonth'),dest=document.getElementById('chartMonth');if(src&&dest){dest.innerHTML=src.innerHTML;dest.value=src.value;}renderCharts();window.scrollTo({top:0,behavior:'smooth'});}
 function showCalendarPage(){hideAllPages();document.getElementById('calendarPage').style.display='block';setBottomActive('calendar');const src=document.getElementById('reportMonth'),dest=document.getElementById('calendarMonthSelect');if(src&&dest){dest.innerHTML=src.innerHTML;dest.value=src.value;}renderEditCalendar();syncHolidaysForVisibleRange();window.scrollTo({top:0,behavior:'smooth'});}
@@ -1645,10 +1731,10 @@ function renderEditCalendar(){
  for(let d=1;d<=days;d++){
   let iso;try{iso=jalaliToGregorian(y,m,d)}catch(e){continue;}visibleDates.push(iso);
   const r=rows.find(x=>x.date===iso),hasIn=!!(r?.in&&r.in!=='00:00'&&r.in!==''),hasOut=!!(r?.out&&r.out!=='00:00'&&r.out!=='');
-  const official=isOfficialHoliday(iso),friday=excelWeekFriday(iso),events=holidayEventsForDate(iso),attended=hasIn&&hasOut,partial=!!r&&(hasIn!==hasOut);
-  const classes=['monthDay'];if(attended)classes.push('dayComplete');else if(partial)classes.push('dayIncomplete');if(official)classes.push('isOfficialHoliday');if(friday)classes.push('isFriday');if(typeof reportSelectedDate!=='undefined'&&reportSelectedDate===iso)classes.push('selected');
+  const official=isOfficialHoliday(iso),friday=excelWeekFriday(iso),events=holidayEventsForDate(iso),attended=hasIn&&hasOut,partial=!!r&&(hasIn!==hasOut),shortLeave=!!(attended&&calc(r,p).shortLeave);
+  const classes=['monthDay'];if(shortLeave)classes.push('shortAttendanceLeave');else if(attended)classes.push('dayComplete');else if(partial)classes.push('dayIncomplete');if(official)classes.push('isOfficialHoliday');if(friday)classes.push('isFriday');if(typeof reportSelectedDate!=='undefined'&&reportSelectedDate===iso)classes.push('selected');
   const eventText=events.map(e=>e.description+(e.additional_description?' — '+e.additional_description:'')).join('، ');
-  const mini=attended?`ورود ${faNum(r.in)} · خروج ${faNum(r.out)}`:partial?`ناقص: ${hasIn?'ورود ثبت شده':'خروج ثبت شده'}`:official?'تعطیل رسمی':friday?'جمعه':'بدون ثبت';
+  const mini=shortLeave?'مرخصی کامل · حضور زیر ۴ ساعت':attended?`ورود ${faNum(r.in)} · خروج ${faNum(r.out)}`:partial?`ناقص: ${hasIn?'ورود ثبت شده':'خروج ثبت شده'}`:official?'تعطیل رسمی':friday?'جمعه':'بدون ثبت';
   html+=`<button type="button" class="${classes.join(' ')}" onclick="selectEditDay('${iso}')" title="${escapeHolidayHtml(jalaliParts(iso).text+(official?' · تعطیل رسمی':'')+(eventText?' · '+eventText:''))}"><strong>${faNum(d)}</strong><span class="dayMini">${mini}</span>${events.length?`<span class="dayOccasion">${escapeHolidayHtml(events[0].description)}</span>`:''}</button>`;
  }
  grid.innerHTML=html;
@@ -1662,7 +1748,7 @@ function selectEditDay(iso){
  reportSelectedDate=iso;
  const p=document.getElementById('person').value;let r=(state.people[p]?.rows||[]).find(x=>x.date===iso);if(!r){r={date:iso,shift:'',in:'00:00',out:'00:00'};}
  const c=calc(r,p);const detail=document.getElementById('editDayDetail');
- detail.innerHTML=`<h3>جزئیات ${jalaliParts(iso).text}</h3><div class="inlineEditGrid"><label>ساعت ورود<input class="input" type="time" id="editPickIn" value="${r.in==='00:00'?'':r.in}"></label><label>ساعت خروج<input class="input" type="time" id="editPickOut" value="${r.out==='00:00'?'':r.out}"></label><label>شیفت<select class="input" id="editPickShift"><option value="A" ${r.shift==='A'?'selected':''}>صبح</option><option value="B" ${r.shift==='B'?'selected':''}>عصر</option><option value="C" ${r.shift==='C'?'selected':''}>شب</option></select></label><button class="btn primary" onclick="saveEditDay('${iso}')">ذخیره روز</button></div><p>اضافه‌کاری خام: ${hm(c.ot)} · کسرکار: ${hm(c.def)}</p>`;
+ detail.innerHTML=`<h3>جزئیات ${jalaliParts(iso).text}</h3><div class="inlineEditGrid"><label>شیفت<select class="input" id="editPickShift"><option value="A" ${r.shift==='A'?'selected':''}>صبح</option><option value="B" ${r.shift==='B'?'selected':''}>عصر</option><option value="C" ${r.shift==='C'?'selected':''}>شب</option></select></label><label>ورود اول<input class="input" type="time" id="editPickIn" value="${r.in==='00:00'?'':r.in||''}"></label><label>خروج اول / شروع مرخصی<input class="input" type="time" id="editPickOut" value="${r.out==='00:00'?'':r.out||''}"></label><label class="hourlyLeaveToggle"><input type="checkbox" id="editHourlyLeave" ${r.hourlyLeave?'checked':''} onchange="toggleSecondSessionFields('edit')"> مرخصی ساعتی</label><label id="editSecondInWrap" style="${r.hourlyLeave?'':'display:none'}">ورود دوم<input class="input" type="time" id="editPickSecondIn" value="${r.secondIn||''}"></label><label id="editSecondOutWrap" style="${r.hourlyLeave?'':'display:none'}">خروج دوم<input class="input" type="time" id="editPickSecondOut" value="${r.secondOut||''}"></label><button class="btn primary" onclick="saveEditDay('${iso}')">ذخیره روز</button></div><p>وضعیت: ${r.hourlyLeave?'مرخصی ساعتی ثبت شده':'حضور عادی'} · اضافه‌کاری: ${hm(c.ot)} · کسرکار: ${hm(c.def)}</p>`;
  renderEditCalendar();
  detail.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -1673,7 +1759,8 @@ function changeCalendarMonth(delta){
  if(![...sel.options].some(o=>o.value===key)){const o=document.createElement('option');o.value=key;o.textContent=monthLabel(key);sel.appendChild(o);}
  sel.value=key;syncCalendarMonth(key);
 }
-function saveEditDay(iso){const p=document.getElementById('person').value,person=state.people[p];let r=person.rows.find(x=>x.date===iso);if(!r){r={date:iso,shift:'',in:'00:00',out:'00:00'};person.rows.push(r);}const iv=document.getElementById('editPickIn').value.trim(),ov=document.getElementById('editPickOut').value.trim();const valid=v=>!v||/^([01]\d|2[0-3]):[0-5]\d$/.test(v);if(!valid(iv)||!valid(ov)){toast('ساعت را با قالب 24 ساعته مثل 07:30 وارد کنید.');return;}r.in=iv||'00:00';r.out=ov||'00:00';r.shift=document.getElementById('editPickShift').value;person.rows.sort((a,b)=>a.date.localeCompare(b.date));saveNow();render();renderHome();renderEditCalendar();selectEditDay(iso);toast('اطلاعات روز ذخیره شد.');}
+function toggleSecondSessionFields(prefix){const on=document.getElementById(prefix==='report'?'reportHourlyLeave':'editHourlyLeave')?.checked;['In','Out'].forEach(s=>{const el=document.getElementById(prefix==='report'?'reportSecond'+s+'Wrap':'editSecond'+s+'Wrap');if(el)el.style.display=on?'':'none';});}
+function saveEditDay(iso){const p=document.getElementById('person').value,person=state.people[p];let r=person.rows.find(x=>x.date===iso);if(!r){r={date:iso,shift:'',in:'00:00',out:'00:00'};person.rows.push(r);}const iv=document.getElementById('editPickIn').value.trim(),ov=document.getElementById('editPickOut').value.trim(),hourly=!!document.getElementById('editHourlyLeave')?.checked,si=document.getElementById('editPickSecondIn')?.value||'',so=document.getElementById('editPickSecondOut')?.value||'';const valid=v=>!v||/^([01]\d|2[0-3]):[0-5]\d$/.test(v);if(![iv,ov,si,so].every(valid)|| (hourly&&(!iv||!ov||!si||!so))){toast('ساعت‌ها را کامل و با قالب 24 ساعته وارد کنید.');return;}r.in=iv||'00:00';r.out=ov||'00:00';r.shift=document.getElementById('editPickShift').value;r.hourlyLeave=hourly;if(hourly){r.secondIn=si;r.secondOut=so;}else{delete r.secondIn;delete r.secondOut;}person.rows.sort((a,b)=>a.date.localeCompare(b.date));saveNow();render();renderHome();renderEditCalendar();selectEditDay(iso);toast('اطلاعات روز ذخیره شد.');}
 function openRecords(){
  hideAllPages();const page=document.getElementById('recordsPage');page.style.display='block';setBottomActive('home');const sel=document.getElementById('recordsMonth'),now=jalaliParts(todayISO()),key=String(now.y)+'-'+String(now.m).padStart(2,'0');
  if(sel&&!sel.options.length){const source=document.getElementById('reportMonth');if(source)sel.innerHTML=source.innerHTML;}
@@ -1689,10 +1776,10 @@ function renderHome(){
  const greet=document.getElementById('homeGreeting');if(greet)greet.textContent='سلام '+p+' عزیز';
  const lines=['هر قدم کوچک امروز، بخشی از موفقیت فرداست.','با نظم و پشتکار، نتیجه‌های بزرگ ساخته می‌شوند.','تلاش امروزت، تجربه و پیشرفت فردای توست.','کیفیت کار از توجه به جزئیات آغاز می‌شود.'];
  const line=document.getElementById('motivationLine');if(line)line.textContent=lines[(new Date().getDate()+p.length)%lines.length];
- const range=selectedRange();let total=0,totalPay=0;if(range.valid){person.rows.filter(r=>r.date>=range.from&&r.date<=range.to).forEach(r=>{const c=calc(r,p);const net=Math.max(0,c.ot-c.def);total+=net;totalPay+=(net/60)*(Number(person.rate)||0);});}
- const val=document.getElementById('homeTotalOvertime');if(val)val.textContent=hm(total);
+ const range=selectedRange();let total=0,totalPay=0;if(range.valid){let sumOt=0,sumDef=0;person.rows.filter(r=>r.date>=range.from&&r.date<=range.to).forEach(r=>{const c=calc(r,p);sumOt+=c.ot;sumDef+=c.def;});total=sumOt-sumDef;totalPay=(Math.max(0,total)/60)*(Number(person.rate)||0);}
+ const val=document.getElementById('homeTotalOvertime');if(val)val.textContent=signedHm(total);
  const payVal=document.getElementById('homeTotalPay');if(payVal)payVal.textContent='جمع مبلغ دریافتی: '+money(totalPay)+' ریال';
- try{if(window.AndroidBridge&&typeof AndroidBridge.updateOvertimeWidget==='function'){const accent='#13E0A2';const bg=getComputedStyle(document.body).getPropertyValue('--panel').trim()||'#101c2f';AndroidBridge.updateOvertimeWidget(hm(total),money(totalPay)+' ریال',accent,bg,p);}}catch(e){}
+ try{if(window.AndroidBridge&&typeof AndroidBridge.updateOvertimeWidget==='function'){const accent='#13E0A2';const bg=getComputedStyle(document.body).getPropertyValue('--panel').trim()||'#101c2f';AndroidBridge.updateOvertimeWidget(signedHm(total),money(totalPay)+' ریال',accent,bg,p,monthLabel(summaryKey));}}catch(e){}
  const label=document.getElementById('homeRangeLabel');if(label)label.textContent=range.valid?`از ${jalaliParts(range.from).text} تا ${jalaliParts(range.to).text}`:'بازه ۲۴ ماه قبل تا ۲۳ ماه جاری';
  const avatar=document.getElementById('homeAvatar');if(avatar){const src=localStorage.getItem(avatarStorageKey(p));if(src)avatar.innerHTML=`<img src="${src}" alt="نمایه">`;else avatar.innerHTML=`<svg viewBox="0 0 64 64" aria-label="آواتار مرد عروسکی" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dollbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39d0b4"/><stop offset="1" stop-color="#6c8cff"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="url(#dollbg)"/><path d="M13 59c1-13 8-19 19-19s18 6 19 19" fill="#20365a"/><path d="M25 37h14v10c-4 4-10 4-14 0z" fill="#f1b995"/><ellipse cx="32" cy="27" rx="16" ry="18" fill="#ffd0a9"/><path d="M16 26C12 10 25 4 36 8c10 1 16 9 12 20l-4-8-7-6c-4 5-12 8-21 7z" fill="#382c38"/><circle cx="26" cy="28" r="2" fill="#27344d"/><circle cx="38" cy="28" r="2" fill="#27344d"/><path d="M27 35q5 5 10 0" fill="none" stroke="#a94f5a" stroke-width="2.5" stroke-linecap="round"/><path d="M23 43l9 8 9-8" fill="#f7f8ff"/></svg>`;}
  const list=document.getElementById('homeRecentList');if(list){const events=attendanceEvents(person).slice(0,10);list.innerHTML=events.length?events.map(e=>recentEventHtml(e,p)).join(''):'<div class="recentEmpty">هنوز ثبتی انجام نشده است.</div>';}
@@ -1730,7 +1817,7 @@ function syncWidgetAttendanceQueue(){
         if(!target.in||target.in==='00:00'){target.shift=target.shift||inferShift(person,tm);target.in=tm;}
         target.out=tm;
       }
-      people.rows.sort((a,b)=>a.date.localeCompare(b.date));applied++;
+      people.rows.sort((a,b)=>a.date.localeCompare(b.date));if(ev.type==='in')startAttendanceTracking(person,target.date);else stopAttendanceTracking();applied++;
     });
     if(applied){localStorage.setItem(STORAGE,JSON.stringify(state));}
   }catch(e){}
@@ -1757,8 +1844,12 @@ function renderHome(){
  const p=document.getElementById('person')?.value||'',person=state.people[p];if(!person)return;
  const greet=document.getElementById('homeGreeting');if(greet)greet.textContent='سلام '+p+' عزیز';
  const lines=['هر قدم کوچک امروز، بخشی از موفقیت فرداست.','با نظم و پشتکار، نتیجه‌های بزرگ ساخته می‌شوند.','تلاش امروزت، تجربه و پیشرفت فردای توست.','کیفیت کار از توجه به جزئیات آغاز می‌شود.'];const line=document.getElementById('motivationLine');if(line)line.textContent=lines[(new Date().getDate()+p.length)%lines.length];
- const range=selectedRange();let total=0,totalPay=0;if(range.valid)person.rows.filter(r=>r.date>=range.from&&r.date<=range.to).forEach(r=>{const c=calc(r,p);const net=Math.max(0,c.ot-c.def);total+=net;totalPay+=(net/60)*(Number(person.rate)||0)});
- const val=document.getElementById('homeTotalOvertime');if(val)val.textContent=hm(total);const payVal=document.getElementById('homeTotalPay');if(payVal)payVal.textContent='جمع مبلغ دریافتی: '+money(totalPay)+' ریال';try{if(window.AndroidBridge&&typeof AndroidBridge.updateOvertimeWidget==='function'){const accent='#13E0A2';const bg=getComputedStyle(document.body).getPropertyValue('--panel').trim()||'#101c2f';AndroidBridge.updateOvertimeWidget(hm(total),money(totalPay)+' ریال',accent,bg,p);}}catch(e){}const label=document.getElementById('homeRangeLabel');if(label)label.textContent=range.valid?`از ${jalaliParts(range.from).text} تا ${jalaliParts(range.to).text}`:'بازه ۲۴ ماه قبل تا ۲۳ ماه جاری';
+ populateHomeSummaryMonths(p);
+ const summaryKey=homeSummaryMonthKey(p),periodSet=new Set(payrollDatesForKey(summaryKey));
+ let totalOT=0,totalDef=0;
+ person.rows.filter(r=>periodSet.has(r.date)).forEach(r=>{const c=calc(r,p);totalOT+=c.ot;totalDef+=c.def;});
+ const total=totalOT-totalDef,totalPay=(Math.max(0,total)/60)*(Number(person.rate)||0);
+ const val=document.getElementById('homeTotalOvertime');if(val)val.textContent=signedHm(total);const payVal=document.getElementById('homeTotalPay');if(payVal)payVal.textContent='جمع مبلغ دریافتی: '+money(totalPay)+' ریال';try{if(window.AndroidBridge&&typeof AndroidBridge.updateOvertimeWidget==='function'){const accent='#13E0A2';const bg=getComputedStyle(document.body).getPropertyValue('--panel').trim()||'#101c2f';AndroidBridge.updateOvertimeWidget(signedHm(total),money(totalPay)+' ریال',accent,bg,p,monthLabel(summaryKey));}}catch(e){}const label=document.getElementById('homeRangeLabel');if(label)label.textContent=monthRangeLabel(summaryKey);
  const avatar=document.getElementById('homeAvatar');if(avatar){const src=localStorage.getItem(avatarStorageKey(p));if(src)avatar.innerHTML=`<img src="${src}" alt="نمایه">`;else avatar.innerHTML=`<svg viewBox="0 0 64 64" aria-label="آواتار مرد عروسکی" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dollbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39d0b4"/><stop offset="1" stop-color="#6c8cff"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="url(#dollbg)"/><path d="M13 59c1-13 8-19 19-19s18 6 19 19" fill="#20365a"/><path d="M25 37h14v10c-4 4-10 4-14 0z" fill="#f1b995"/><ellipse cx="32" cy="27" rx="16" ry="18" fill="#ffd0a9"/><path d="M16 26C12 10 25 4 36 8c10 1 16 9 12 20l-4-8-7-6c-4 5-12 8-21 7z" fill="#382c38"/><circle cx="26" cy="28" r="2" fill="#27344d"/><circle cx="38" cy="28" r="2" fill="#27344d"/><path d="M27 35q5 5 10 0" fill="none" stroke="#a94f5a" stroke-width="2.5" stroke-linecap="round"/><path d="M23 43l9 8 9-8" fill="#f7f8ff"/></svg>`;}
  const list=document.getElementById('homeRecentList');if(list){const events=attendanceEvents(p).slice(0,10);list.innerHTML=events.length?events.map(e=>recentEventHtml(e,p)).join(''):'<div class="recentEmpty">هنوز ثبتی انجام نشده است.</div>';}
  const more=document.getElementById('homeRecentMore');if(more)more.textContent='موارد بیشتر ←';syncMenuProfile();
@@ -1777,11 +1868,12 @@ function renderCharts(){
  let defaultDates=payrollDatesForKey(key),from=parseJalaliInput(fromEl?.value),to=parseJalaliInput(toEl?.value);
  if(!from||!to||from>to){from=defaultDates[0];to=defaultDates[defaultDates.length-1];if(fromEl)fromEl.value=toJalaliText(from);if(toEl)toEl.value=toJalaliText(to);}
  const dates=datesBetweenISO(from,to);let presence=0,late=0,early=0,def=0,rawOt=0,netOt=0,pay=0,worked=0,missing=0,holidayDays=0;const daily=[];
- dates.forEach(date=>{const row=rowForDate(rows,date);if(!row){missing++;daily.push({date,presence:0,ot:0,attended:false});return;}const attended=!!(row.in&&row.out&&row.in!=='00:00'&&row.out!=='00:00');const mins=attended?attendanceMinutes(row):0,c=calc(row,p),dev=timeDeviation(row,p),net=attended?Math.max(0,c.ot-c.def):0;presence+=mins;late+=dev.late;early+=dev.early;def+=c.def;rawOt+=c.ot;netOt+=net;pay+=net/60*(person?.rate||0);if(attended)worked++;if(attended&&(excelWeekFriday(date)||isOfficialHoliday(date)))holidayDays++;daily.push({date,presence:mins,ot:net,attended});});
- document.getElementById('chartPersonLabel').textContent='پرسنل: '+p;document.getElementById('chartTitle').textContent='گزارش '+monthLabel(key);document.getElementById('chartPresence').textContent=hm(presence);document.getElementById('chartOvertime').textContent=hm(netOt);document.getElementById('chartPay').textContent=money(pay);
- const stats=[['بازه گزارش',toJalaliText(from)+' تا '+toJalaliText(to)],['روزهای دارای حضور',worked+' روز'],['روزهای بدون رکورد',missing+' روز'],['تعطیل‌کاری با حضور',holidayDays+' روز'],['جمع کل حضور در شرکت',hm(presence)],['میانگین حضور روزانه',hm(worked?Math.round(presence/worked):0)],['تأخیر',hm(late)],['تعجیل',hm(early)],['کسرکار',hm(def)],['اضافه‌کاری خام',hm(rawOt)],['خالص اضافه‌کاری قابل پرداخت',hm(netOt)],['مبلغ قابل پرداخت',money(pay)+' ریال']];
+ dates.forEach(date=>{const row=rowForDate(rows,date);if(!row){missing++;daily.push({date,presence:0,ot:0,attended:false});return;}const attended=!!(row.in&&row.out&&row.in!=='00:00'&&row.out!=='00:00');const mins=attended?attendanceMinutes(row):0,c=calc(row,p),dev=timeDeviation(row,p),dailyOt=attended?c.ot:0;presence+=mins;late+=dev.late;early+=dev.early;def+=c.def;rawOt+=c.ot;if(attended)worked++;if(attended&&(excelWeekFriday(date)||isOfficialHoliday(date)))holidayDays++;daily.push({date,presence:mins,ot:dailyOt,attended});});
+ netOt=rawOt-def;pay=Math.max(0,netOt)/60*(person?.rate||0);
+ document.getElementById('chartPersonLabel').textContent='پرسنل: '+p;document.getElementById('chartTitle').textContent='گزارش '+monthLabel(key);document.getElementById('chartPresence').textContent=hm(presence);document.getElementById('chartOvertime').textContent=signedHm(netOt);document.getElementById('chartPay').textContent=money(pay);
+ const stats=[['بازه گزارش',toJalaliText(from)+' تا '+toJalaliText(to)],['روزهای دارای حضور',worked+' روز'],['روزهای بدون رکورد',missing+' روز'],['تعطیل‌کاری با حضور',holidayDays+' روز'],['جمع کل حضور در شرکت',hm(presence)],['میانگین حضور روزانه',hm(worked?Math.round(presence/worked):0)],['تأخیر',hm(late)],['تعجیل',hm(early)],['کسرکار',hm(def)],['خالص دوره (اضافه‌کاری کل منهای کسرکار)',signedHm(netOt)],['مبلغ قابل پرداخت',money(pay)+' ریال']];
  const hostStats=document.getElementById('chartFullStats');if(hostStats)hostStats.innerHTML=stats.map((x,i)=>`<div class="chartFullStat" style="animation-delay:${i*25}ms"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('');
- const donut=document.getElementById('chartDonut');if(donut){const total=presence+netOt,share=total?Math.round(presence/total*100):0;donut.innerHTML=`<div class="donutChart" style="--share:${share}%"><div class="donutCenter"><strong>${faNum(share)}٪</strong><small>سهم حضور</small></div></div><div class="donutLegend"><span><i style="background:#42d6b5"></i>حضور: ${hm(presence)}</span><span><i style="background:#a38bff"></i>اضافه‌کاری خالص: ${hm(netOt)}</span></div>`;}
+ const donut=document.getElementById('chartDonut');if(donut){const total=presence+Math.max(0,netOt),share=total?Math.round(presence/total*100):0;donut.innerHTML=`<div class="donutChart" style="--share:${share}%"><div class="donutCenter"><strong>${faNum(share)}٪</strong><small>سهم حضور</small></div></div><div class="donutLegend"><span><i style="background:#42d6b5"></i>حضور: ${hm(presence)}</span><span><i style="background:#a38bff"></i>اضافه‌کاری کل منهای کسرکار: ${signedHm(netOt)}</span></div>`;}
  const host=document.getElementById('chartGraph');if(!worked){host.innerHTML='<div class="chartEmpty">در بازه انتخاب‌شده هنوز ساعت ورود و خروج کاملی ثبت نشده است.</div>';return;}
  const W=Math.max(660,daily.length*24+36),H=230,left=18,right=10,top=18,bottom=35,plotH=H-top-bottom,base=H-bottom,maxP=Math.max(60,...daily.map(d=>d.presence)),maxO=Math.max(60,...daily.map(d=>d.ot)),step=(W-left-right)/daily.length,bw=Math.max(3,Math.min(8,step*.28));let bars='';[0,.25,.5,.75,1].forEach(fr=>{const y=base-plotH*fr;bars+=`<line x1="${left}" y1="${y}" x2="${W-right}" y2="${y}" stroke="currentColor" opacity=".10" stroke-dasharray="3 4"/>`;});daily.forEach((d,i)=>{const x=left+i*step+step/2,hp=d.presence/maxP*(plotH-8),ho=d.ot/maxO*(plotH-8),jp=jalaliParts(d.date),day=+jp.d,opacity=d.attended?1:.24;bars+=`<rect x="${x-bw-1}" y="${base-hp}" width="${bw}" height="${Math.max(2,hp)}" rx="2" fill="#42d6b5" opacity="${opacity}"><title>${jp.text} · حضور ${hm(d.presence)}</title></rect><rect x="${x+1}" y="${base-ho}" width="${bw}" height="${Math.max(2,ho)}" rx="2" fill="#a38bff" opacity="${d.ot?1:.20}"><title>${jp.text} · اضافه‌کاری ${hm(d.ot)}</title></rect>`;if(day===1||day%5===0)bars+=`<text x="${x}" y="${H-12}" fill="currentColor" opacity=".7" font-size="10" text-anchor="middle">${faNum(day)}</text>`;});host.innerHTML=`<svg class="chartSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="نمودار روزانه حضور و اضافه کاری" style="color:var(--muted)">${bars}</svg>`;
 }

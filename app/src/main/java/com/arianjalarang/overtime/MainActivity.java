@@ -19,6 +19,11 @@ import android.print.PrintDocumentAdapter;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
+import android.webkit.GeolocationPermissions;
+import android.Manifest;
+import android.content.pm.ServiceInfo;
+import android.app.Service;
+import org.json.JSONArray;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -43,6 +48,11 @@ public class MainActivity extends Activity {
   private static final int REQUEST_SAVE_FILE = 501;
   private static final int REQUEST_OPEN_FILE = 502;
   private static final int REQUEST_POST_NOTIFICATIONS = 503;
+  private static final int REQUEST_TRACKING_PERMISSIONS = 504;
+  private static final int REQUEST_GEOLOCATION = 505;
+  private Intent pendingTrackingIntent;
+  private GeolocationPermissions.Callback pendingGeoCallback;
+  private String pendingGeoOrigin;
   private static final String REMINDER_CHANNEL = "overtime_reminders";
   private WebView web;
   private ValueCallback<Uri[]> fileChooserCallback;
@@ -56,6 +66,7 @@ public class MainActivity extends Activity {
     setContentView(web);
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true);
+    s.setGeolocationEnabled(true);
     s.setMediaPlaybackRequiresUserGesture(false);
     s.setDomStorageEnabled(true);
     s.setAllowFileAccess(true);
@@ -75,6 +86,10 @@ public class MainActivity extends Activity {
       }
     });
     web.setWebChromeClient(new WebChromeClient() {
+      @Override public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
+        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) callback.invoke(origin, true, false);
+        else { pendingGeoCallback=callback; pendingGeoOrigin=origin; requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION},REQUEST_GEOLOCATION); }
+      }
       @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
         if (fileChooserCallback != null) fileChooserCallback.onReceiveValue(null);
         fileChooserCallback = callback;
@@ -146,14 +161,36 @@ public class MainActivity extends Activity {
   }
 
   private class AndroidBridge {
-    @JavascriptInterface public void updateOvertimeWidget(String overtime, String amount, String accent, String background, String person) {
+    @JavascriptInterface public void startTracking(String person, String date, String lat, String lon, String radius) {
+      runOnUiThread(() -> {
+        try {
+          double la=Double.parseDouble(lat), lo=Double.parseDouble(lon), ra=Double.parseDouble(radius);
+          if(person==null||person.trim().isEmpty()||date==null||!date.matches("\\d{4}-\\d{2}-\\d{2}")||ra<30||ra>5000) return;
+          pendingTrackingIntent=new Intent(MainActivity.this,TrackingService.class).setAction(TrackingService.ACTION_START).putExtra("person",person).putExtra("date",date).putExtra("lat",la).putExtra("lon",lo).putExtra("radius",ra);
+          java.util.ArrayList<String> missing=new java.util.ArrayList<>();
+          if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED && checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)!=PackageManager.PERMISSION_GRANTED){missing.add(Manifest.permission.ACCESS_FINE_LOCATION);missing.add(Manifest.permission.ACCESS_COARSE_LOCATION);}
+          if(Build.VERSION.SDK_INT>=29 && checkSelfPermission("android.permission.ACTIVITY_RECOGNITION")!=PackageManager.PERMISSION_GRANTED)missing.add("android.permission.ACTIVITY_RECOGNITION");
+          if(Build.VERSION.SDK_INT>=33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)missing.add(Manifest.permission.POST_NOTIFICATIONS);
+          if(!missing.isEmpty()){requestPermissions(missing.toArray(new String[0]),REQUEST_TRACKING_PERMISSIONS);return;}
+          launchTrackingService();
+        } catch(Exception e) { if(web!=null)web.evaluateJavascript("toast('تنظیمات ردیابی نامعتبر است')",null); }
+      });
+    }
+    @JavascriptInterface public void stopTracking() { runOnUiThread(() -> { Intent i=new Intent(MainActivity.this,TrackingService.class).setAction(TrackingService.ACTION_STOP); try{startService(i);}catch(Exception ignored){} }); }
+    @JavascriptInterface public String getTrackingData(String person,String date) {
+      try { String key="track_"+person+"_"+date.replace('-','_'); return getSharedPreferences("overtime_tracking",MODE_PRIVATE).getString(key,"{}"); } catch(Exception e){return "{}";}
+    }
+    @JavascriptInterface public boolean hasStepCounter() { android.hardware.SensorManager sm=(android.hardware.SensorManager)getSystemService(SENSOR_SERVICE); return sm!=null&&sm.getDefaultSensor(android.hardware.Sensor.TYPE_STEP_COUNTER)!=null; }
+    private void launchTrackingService(){ if(pendingTrackingIntent==null)return; try { if(Build.VERSION.SDK_INT>=26)startForegroundService(pendingTrackingIntent);else startService(pendingTrackingIntent); if(web!=null)web.evaluateJavascript("window.__trackingPermissionResult&&window.__trackingPermissionResult(true)",null); } catch(Exception e){if(web!=null)web.evaluateJavascript("window.__trackingPermissionResult&&window.__trackingPermissionResult(false)",null);} pendingTrackingIntent=null; }
+    @JavascriptInterface public void updateOvertimeWidget(String overtime, String amount, String accent, String background, String person, String month) {
       try {
         android.content.SharedPreferences prefs = getSharedPreferences("overtime_widget", MODE_PRIVATE);
         prefs.edit().putString("overtime", overtime == null ? "۰:۰۰" : overtime)
           .putString("amount", amount == null ? "۰ ریال" : amount)
           .putString("accent", accent == null ? "#13e0a2" : accent)
           .putString("background", background == null ? "#101c2f" : background)
-          .putString("person", person == null ? "" : person).apply();
+          .putString("person", person == null ? "" : person)
+          .putString("month", month == null ? "" : month).apply();
         Intent update = new Intent(MainActivity.this, OvertimeWidgetProvider.class);
         update.setAction(android.appwidget.AppWidgetManager.ACTION_APPWIDGET_UPDATE);
         int[] ids = android.appwidget.AppWidgetManager.getInstance(MainActivity.this).getAppWidgetIds(new android.content.ComponentName(MainActivity.this, OvertimeWidgetProvider.class));
@@ -237,6 +274,12 @@ public class MainActivity extends Activity {
         }
       });
     }
+  }
+
+  @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] grantResults){
+    super.onRequestPermissionsResult(requestCode,permissions,grantResults);
+    if(requestCode==REQUEST_GEOLOCATION){boolean ok=checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED||checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED;if(pendingGeoCallback!=null){pendingGeoCallback.invoke(pendingGeoOrigin,ok,false);pendingGeoCallback=null;pendingGeoOrigin=null;}}
+    if(requestCode==REQUEST_TRACKING_PERMISSIONS){boolean loc=checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED||checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED;boolean steps=Build.VERSION.SDK_INT<29||checkSelfPermission("android.permission.ACTIVITY_RECOGNITION")==PackageManager.PERMISSION_GRANTED;boolean notifications=Build.VERSION.SDK_INT<33||checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)==PackageManager.PERMISSION_GRANTED;if(loc&&notifications){launchTrackingService();if(!steps&&web!=null)web.evaluateJavascript("toast('موقعیت فعال است؛ شمارش گام‌ها بدون مجوز فعالیت بدنی غیرفعال می‌ماند.')",null);}else if(web!=null)web.evaluateJavascript("window.__trackingPermissionResult&&window.__trackingPermissionResult(false)",null);}
   }
 
   @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {

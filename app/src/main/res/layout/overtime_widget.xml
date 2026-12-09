@@ -44,6 +44,18 @@
         </LinearLayout>
 
         <TextView
+            android:id="@+id/widget_month"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ماه جاری"
+            android:textStyle="bold"
+            android:textSize="10sp"
+            android:gravity="center"
+            android:textColor="#ffffff"
+            android:paddingTop="1dp"
+            android:paddingBottom="1dp" />
+
+        <TextView
             android:id="@+id/widget_overtime"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
