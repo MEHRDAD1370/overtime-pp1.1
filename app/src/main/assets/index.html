@@ -547,7 +547,7 @@ input[type=time]{color-scheme:dark}
     <div class="homeTotalIcon">◷</div>
     <div class="homeTotalLabel">جمع اضافه‌کاری خالص</div>
     <div class="homeMonthPicker"><label for="homeSummaryMonth">ماه محاسبه</label><select id="homeSummaryMonth" class="chartSelect" aria-label="انتخاب ماه جمع اضافه‌کاری" onchange="onHomeSummaryMonthChange(this.value)"></select></div>
-    <div class="homeTotalValue" id="homeTotalOvertime">۰:۰۰</div>
+    <div class="homeTotalValue" id="homeTotalOvertime">۰:۰۰</div><div class="homeGrossValue" id="homeGrossOvertime">اضافه‌کاری ناخالص: ۰:۰۰</div>
     <div class="homeTotalPay" id="homeTotalPay">جمع مبلغ دریافتی: ۰ ریال</div>
     <div class="homeTotalRange" id="homeRangeLabel">بازه ۲۴ ماه قبل تا ۲۳ ماه جاری</div>
   </section>
@@ -594,15 +594,15 @@ input[type=time]{color-scheme:dark}
     </div>
     <div class="tableWrap reportSummary">
       <div class="tableHead monthlyHead"><div><b>گزارش ماهانه</b><span id="monthlyRangeLabel">—</span></div><div class="reportRangeControls"><div class="dateRangeField"><label for="fromDate">از تاریخ</label><div class="datePickRow"><input id="fromDate" placeholder="از تاریخ شمسی" readonly onclick="openDatePicker('from')"><button class="btn" onclick="openDatePicker('from')" aria-label="انتخاب تاریخ شروع">📅</button></div></div><div class="dateRangeField"><label for="toDate">تا تاریخ</label><div class="datePickRow"><input id="toDate" placeholder="تا تاریخ شمسی" readonly onclick="openDatePicker('to')"><button class="btn" onclick="openDatePicker('to')" aria-label="انتخاب تاریخ پایان">📅</button></div></div></div></div>
-      <div class="monthStats" id="monthlyStats"></div>
+      <div class="monthStats" id="monthlyStats"></div><div class="monthlyGrossHighlight"><span>اضافه‌کاری ناخالص این دوره</span><strong id="monthlyGrossValue">۰:۰۰</strong><small>مجموع اضافه‌کاری ثبت‌شده پیش از کسر کسرکار</small></div>
 </div>
   </section>
   <section class="tableWrap detailedLedger">
     <div class="tableHead"><b>جزئیات کامل روزهای ماه</b><span>ورود، خروج، حضور، تأخیر، تعجیل و اضافه‌کاری کل؛ تسویه در جمع ماهانه</span></div>
     <div class="scroll"><table>
-      <thead><tr><th>تاریخ</th><th>روز</th><th>شیفت</th><th>ورود</th><th>خروج</th><th>مدت حضور</th><th>تأخیر</th><th>تعجیل</th><th>کسرکار</th><th>اضافه‌کاری روز / خالص دوره</th><th>تسویه</th></tr></thead>
+      <thead><tr><th>تاریخ</th><th>روز</th><th>شیفت</th><th>ورود</th><th>خروج</th><th>مدت حضور</th><th>تأخیر</th><th>تعجیل</th><th>کسرکار</th><th>اضافه‌کاری ناخالص روز</th><th>تسویه</th></tr></thead>
       <tbody id="detailLedgerBody"></tbody>
-      <tfoot><tr><td colspan="5">جمع ماه</td><td id="ledgerPresence">۰:۰۰</td><td id="ledgerLate">۰:۰۰</td><td id="ledgerEarly">۰:۰۰</td><td id="ledgerDef">۰:۰۰</td><td id="ledgerNet">۰:۰۰</td><td id="ledgerPay">۰</td></tr></tfoot>
+      <tfoot><tr><td colspan="5">جمع ماه</td><td id="ledgerPresence">۰:۰۰</td><td id="ledgerLate">۰:۰۰</td><td id="ledgerEarly">۰:۰۰</td><td id="ledgerDef">۰:۰۰</td><td id="ledgerGross">۰:۰۰</td><td id="ledgerPay">۰</td></tr></tfoot>
     </table></div>
   </section>
   <div class="ledgerBottomSpacer" aria-hidden="true"></div>
@@ -620,7 +620,7 @@ input[type=time]{color-scheme:dark}
   <div class="chartBackTop"><button class="btn" onclick="closeCharts()">↩ بازگشت به پنل</button></div>
   <div class="chartHeader"><div><h2>نمایش تصویری کارکرد</h2><p>گزارش فانتزی ساعت حضور، اضافه‌کاری و دریافتی</p></div><select id="chartMonth" class="chartSelect" aria-label="انتخاب ماه نمودار" onchange="renderCharts()"></select></div>
   <div class="chartAutoRange" id="chartRangeHint">بازه محاسبه خودکار: از روز ۲۴ ماه قبل تا روز ۲۳ ماه انتخاب‌شده</div><div id="chartFullStats" class="chartFullStats"></div><div class="chartHero"><small id="chartPersonLabel">گزارش پرسنل</small><h3 id="chartTitle">خلاصه ماهانه شما</h3><p>نمودار بر اساس اطلاعات ثبت‌شده و فرمول‌های فعلی پنل محاسبه می‌شود. دریافتی بر پایه خالص اضافه‌کاری قابل پرداخت است.</p></div>
-  <div class="chartKpis"><div class="chartKpi"><div class="kIcon">◷</div><small>کل ساعت حضور</small><strong id="chartPresence">۰:۰۰</strong><div class="unit">ساعت و دقیقه</div></div><div class="chartKpi"><div class="kIcon">ϟ</div><small>خالص اضافه‌کاری</small><strong id="chartOvertime">۰:۰۰</strong><div class="unit">مجموع اضافه‌کاری منهای مجموع کسرکار ماه</div></div><div class="chartKpi"><div class="kIcon">✦</div><small>دریافتی اضافه‌کاری</small><strong id="chartPay">۰</strong><div class="unit">ریال</div></div></div>
+  <div class="chartKpis"><div class="chartKpi"><div class="kIcon">◷</div><small>کل ساعت حضور</small><strong id="chartPresence">۰:۰۰</strong><div class="unit">ساعت و دقیقه</div></div><div class="chartKpi"><div class="kIcon">ϟ</div><small>اضافه‌کاری ناخالص</small><strong id="chartGrossOvertime">۰:۰۰</strong><div class="unit">مجموع اضافه‌کاری پیش از کسرکار</div></div><div class="chartKpi"><div class="kIcon">ϟ</div><small>خالص اضافه‌کاری</small><strong id="chartOvertime">۰:۰۰</strong><div class="unit">مجموع اضافه‌کاری منهای مجموع کسرکار ماه</div></div><div class="chartKpi"><div class="kIcon">✦</div><small>دریافتی اضافه‌کاری</small><strong id="chartPay">۰</strong><div class="unit">ریال</div></div></div>
   <div class="chartPanel"><div class="chartPanelHead"><b>ترکیب کارکرد ماهانه</b><small>حضور در برابر خالص اضافه‌کاری دوره</small></div><div id="chartDonut" class="donutWrap"><div class="chartEmpty">انتخاب ماه برای نمایش نمودار</div></div></div>
   <div class="chartPanel"><div class="chartPanelHead"><b>روند روزانه حضور و اضافه‌کاری</b><div class="chartLegend"><span><i class="legendPresence"></i>حضور</span><span><i class="legendOt"></i>اضافه‌کاری کل روز</span></div></div><div id="chartGraph" class="chartScroll"><div class="chartEmpty">برای نمایش نمودار، یک ماه انتخاب کنید.</div></div><div class="chartFoot">ارتفاع هر سری به‌صورت مستقل مقیاس‌بندی شده تا روند حضور و اضافه‌کاری در روزهای مختلف به‌وضوح دیده شود. روزهای بدون ثبت به‌صورت صفر نمایش داده می‌شوند.</div></div>
 </section>
@@ -637,32 +637,26 @@ input[type=time]{color-scheme:dark}
  </div>
  <section class="tableWrap detailedLedger"><div class="tableHead"><b>جزئیات روزهای ماه</b><span>برای ویرایش، از جزئیات روز انتخاب‌شده استفاده کنید</span></div><div class="scroll"><table><thead><tr><th>تاریخ</th><th>شیفت</th><th>ورود</th><th>خروج</th><th>کسرکار</th><th>اضافه‌کاری</th></tr></thead><tbody id="editLedgerBody"></tbody></table></div></section>
 </section>
-
-<section id="trackingPage" class="appSubPage">
- <div class="subPageHead"><button class="btn" onclick="showHomePage()">‹ خانه</button><h2>ردیابی مسیر و گام‌ها</h2></div>
- <div class="trackingPanel" id="trackingSetupPanel">
-  <h3>تنظیم محدوده شرکت</h3><p class="trackingHint">در اولین استفاده، نقطه مرکزی شرکت را با لمس نقشه یا موقعیت فعلی انتخاب کنید. سپس شعاع محدوده را تنظیم و ذخیره کنید. ردیابی فقط هنگام ثبت حضور و داخل این محدوده انجام می‌شود.</p>
-  <div id="companySetupMap" class="trackingMap" aria-label="نقشه انتخاب محدوده شرکت"></div>
-  <div class="trackingGrid"><label class="trackingField">عرض جغرافیایی<input id="companyLat" inputmode="decimal" placeholder="مثلاً 35.7000"></label><label class="trackingField">طول جغرافیایی<input id="companyLon" inputmode="decimal" placeholder="مثلاً 51.4000"></label></div>
-  <label class="trackingField">شعاع محدوده: <b id="companyRadiusLabel">۳۰۰ متر</b><input id="companyRadius" type="range" min="50" max="1500" step="25" value="300" oninput="updateCompanyRadiusLabel()"></label>
-  <div class="trackingActions"><button class="btn" onclick="useCurrentCompanyLocation()">◎ موقعیت فعلی من</button><button class="btn primary" onclick="saveCompanyGeofence()">ذخیره محدوده شرکت</button><button class="btn" onclick="clearCompanyGeofence()">پاک کردن محدوده</button></div>
-  <div class="trackingStatus warn" id="trackingSetupStatus">برای شروع ردیابی، محدوده شرکت را ذخیره کنید.</div>
- </div>
- <div class="trackingPanel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>مسیر روزانه پرسنل</h3><button class="btn" onclick="editCompanyGeofence()">⚙ تغییر محدوده شرکت</button></div><p class="trackingHint">مسیرها و تعداد گام‌ها روی همین دستگاه و به تفکیک پرسنل و تاریخ نگهداری می‌شوند. برای ثبت در پس‌زمینه، نسخه اندروید باید مجوز موقعیت و فعالیت بدنی را داشته باشد؛ شمارش گام به وجود حسگر گام‌شمار در گوشی هم وابسته است.</p>
-  <div class="trackingGrid"><label class="trackingField">تاریخ موردنظر<input type="date" id="trackingDate" onchange="loadTrackingDay()"></label><label class="trackingField">پرسنل<select id="trackingPerson" onchange="loadTrackingDay()"></select></label></div>
-  <div id="trackingPlaybackMap" class="trackingMap" aria-label="نقشه مسیر روزانه"></div>
-  <div class="trackingStats"><div class="trackingStat"><small>تعداد گام‌ها</small><strong id="trackingSteps">۰</strong></div><div class="trackingStat"><small>نقاط مسیر</small><strong id="trackingPoints">۰</strong></div><div class="trackingStat"><small>مدت ثبت مسیر</small><strong id="trackingDuration">—</strong></div></div>
-  <div class="trackingPlayback"><button class="btn primary" onclick="playTrackingRoute()">▶ پخش مسیر</button><button class="btn" onclick="pauseTrackingRoute()">Ⅱ توقف</button><input id="trackingProgress" type="range" min="0" max="0" value="0" oninput="seekTrackingRoute(this.value)"></div>
-  <div class="trackingStatus" id="trackingPlaybackStatus">برای مشاهده مسیر، تاریخ را انتخاب کنید.</div>
+<section id="yearCalendarPage" class="appSubPage" style="display:none">
+ <div class="subPageHead"><button class="btn" onclick="showHomePage()">‹ خانه</button><h2>تقویم کامل هجری شمسی</h2></div>
+ <div class="chartPanel">
+  <div class="chartPanelHead"><b>تقویم سالانه، مناسبت‌ها و رویدادهای تاریخی</b><small id="yearCalendarStatus">برای مشاهده جزئیات، یک روز را انتخاب کنید.</small></div>
+  <div class="yearCalendarControls"><button class="btn" onclick="changeYearCalendar(-1)">‹ سال قبل</button><select id="yearCalendarYear" class="chartSelect" onchange="renderYearCalendar()"></select><button class="btn" onclick="changeYearCalendar(1)">سال بعد ›</button><button class="btn primary" onclick="loadYearCalendarEvents()">دریافت مناسبت‌های سال</button></div>
+  <div id="yearCalendarGrid" class="yearCalendarGrid"></div>
+  <div id="yearCalendarDayDetail" class="yearCalendarDayDetail">یک روز را انتخاب کنید تا تاریخ میلادی، روز هفته، وضعیت تعطیلی و مناسبت‌ها و رویدادهای ثبت‌شده نمایش داده شود.</div>
+  <div class="yearCalendarLegend"><span>🔴 جمعه</span><span>🟠 تعطیل رسمی</span><span>🔵 مناسبت ثبت‌شده</span><span>🟢 امروز</span></div>
+  <p class="calendarSourceNote">مناسبت‌ها از داده‌های تقویم سالانه دریافت می‌شوند. مرجع رسمی تعیین مناسبت‌های مصوب و تعطیلات، مرکز تقویم مؤسسه ژئوفیزیک دانشگاه تهران و شورای فرهنگ عمومی است. رویدادهای تاریخی نمایش‌داده‌شده، عنوان و شرح ثبت‌شده در داده منبع هستند؛ این بخش ادعای پوشش همه رخدادهای تاریخ ایران و جهان را ندارد.</p>
  </div>
 </section>
+
+
 </main>
 </div>
 <nav class="bottomNav" aria-label="ناوبری اصلی">
  <button class="bottomNavBtn active" data-page="home" onclick="showHomePage()"><span class="navGlyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9 21v-7h6v7"/></svg></span><small>خانه</small></button>
  <button class="bottomNavBtn" data-page="reports" onclick="showReportsPage()"><span class="navGlyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4h16v16zM8 16v-4m4 4V7m4 9v-6"/></svg></span><small>گزارش ماهانه</small></button>
  <button class="bottomNavBtn" data-page="calendar" onclick="showCalendarPage()"><span class="navGlyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h2m4 0h2M8 17h2"/></svg></span><small>ویرایش روز و تقویم</small></button>
- <button class="bottomNavBtn" data-page="tracking" onclick="openTrackingPage()"><span class="navGlyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/><path d="M4 20h5m6 0h5"/></svg></span><small>مسیر و گام‌ها</small></button>
+ <button class="bottomNavBtn" data-page="yearCalendar" onclick="showYearCalendarPage()"><span class="navGlyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9h18M7 13h3m4 0h3m-10 4h3m4 0h3"/></svg></span><small>تقویم شمسی</small></button>
 </nav>
 <div class="bottomNavSpacer" aria-hidden="true"></div>
 
@@ -676,6 +670,12 @@ input[type=time]{color-scheme:dark}
    <div class="field"><label for="menuPersonSelect">کاربر فعال</label><select id="menuPersonSelect" onchange="menuPersonChanged()"></select></div>
    <div class="personCreateRow"><input id="menuNewPersonName" placeholder="نام کاربر جدید" maxlength="60"><button class="btn primary" onclick="addPersonFromMenu()">افزودن کاربر</button><button class="btn deletePersonBtn" onclick="deletePersonFromMenu()">حذف کاربر</button></div>
    <div class="profileMini" id="profileMini"></div>
+  </section>
+  <section class="menuSection"><h3>تنظیم ساعت برنامه</h3>
+   <p class="note">اگر ساعت ثبت ورود و خروج دستگاه شرکت با گوشی اختلاف دارد، اختلاف را به دقیقه وارد کنید. این تنظیم فقط ساعت داخل برنامه و زمان ثبت‌ها را اصلاح می‌کند و ساعت اصلی گوشی را تغییر نمی‌دهد.</p>
+   <label class="field"><span>اختلاف با ساعت گوشی (دقیقه؛ مثبت یا منفی)</span><input id="appClockOffset" type="number" min="-720" max="720" step="1" inputmode="numeric" placeholder="مثلاً ۵ یا ۱۰-"></label>
+   <div class="note" id="appClockPreview">ساعت اصلاح‌شده: --:--:--</div>
+   <div class="menuButtons"><button class="btn primary" onclick="saveAppClockOffset()">ذخیره ساعت برنامه</button><button class="btn" onclick="resetAppClockOffset()">هماهنگ با ساعت گوشی</button></div>
   </section>
   <section class="menuSection"><h3>ظاهر برنامه</h3><label class="field"><span>انتخاب تم</span><select id="themeSelect" onchange="setTheme(this.value)"><option value="dark">سرمه‌ای نئونی</option><option value="light">روشن</option><option value="fantasy">فانتزی</option></select></label></section>
   <section class="menuSection"><h3>پشتیبان‌گیری و بازیابی</h3><div class="menuButtons"><button class="btn primary" onclick="backup()">⬇ دریافت فایل پشتیبان</button><label class="btn restoreBtn">⬆ بازیابی از فایل<input type="file" accept="application/json,.json" hidden onchange="restoreFile(event)"></label></div><p class="note">فایل پشتیبان را در محل امن نگه دارید؛ برای انتقال اطلاعات به دستگاه دیگر از گزینه بازیابی استفاده کنید.</p></section>
@@ -796,9 +796,16 @@ function monthKey(dateStr){
 }
 function monthLabel(k){const [y,m]=k.split('-');return `${JMONTHS[+m]} ${y}`;}
 function monthRangeLabel(k){const [ys,ms]=k.split('-');let y=+ys,m=+ms;let py=y,pm=m-1;if(pm===0){pm=12;py--;}return `از 24 ${JMONTHS[pm]} ${faNum(py)} تا 23 ${JMONTHS[m]} ${faNum(y)}`;}
-function todayISO(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-function yesterdayISO(){const d=new Date();d.setDate(d.getDate()-1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-function nowHM(){const d=new Date();return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;}
+const APP_CLOCK_OFFSET_KEY='overtime_app_clock_offset_minutes_v1';
+function appClockOffset(){const n=Number(localStorage.getItem(APP_CLOCK_OFFSET_KEY)||0);return Number.isFinite(n)?Math.max(-720,Math.min(720,Math.trunc(n))):0;}
+function appNow(){return new Date(Date.now()+appClockOffset()*60000);}
+function todayISO(){const d=appNow();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function yesterdayISO(){const d=appNow();d.setDate(d.getDate()-1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function nowHM(){const d=appNow();return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;}
+function updateAppClockPreview(){const d=appNow(),pad=n=>String(n).padStart(2,'0'),el=document.getElementById('appClockPreview');if(el)el.textContent=`ساعت اصلاح‌شده: ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} · اختلاف فعلی: ${faNum(appClockOffset())} دقیقه`;}
+function saveAppClockOffset(){const input=document.getElementById('appClockOffset'),raw=String(input?.value??'').trim(),n=Number(raw);if(raw===''||!Number.isInteger(n)||n < -720||n > 720){toast('اختلاف ساعت را به عدد صحیح بین ۷۲۰- تا ۷۲۰ دقیقه وارد کنید.');return;}localStorage.setItem(APP_CLOCK_OFFSET_KEY,String(n));updateAppClockPreview();updateLiveClock();updateHeroClock();renderHome();toast('اختلاف ساعت برنامه ذخیره شد ✓');}
+function resetAppClockOffset(){localStorage.setItem(APP_CLOCK_OFFSET_KEY,'0');const input=document.getElementById('appClockOffset');if(input)input.value='0';updateAppClockPreview();updateLiveClock();updateHeroClock();renderHome();toast('ساعت برنامه با ساعت گوشی هماهنگ شد.');}
+function initAppClockSettings(){const input=document.getElementById('appClockOffset');if(input)input.value=String(appClockOffset());updateAppClockPreview();}
 function findRow(dateStr,person){return state.people[person].rows.find(r=>r.date===dateStr);}
 function inferShift(person, hmNow){
   const sh=state.people[person].shifts;
@@ -866,14 +873,12 @@ function recordAttendance(type){
   }
 
   localStorage.setItem(STORAGE,JSON.stringify(state));
-  if(type==='in')startAttendanceTracking(person,target.date);
-  else if(target.out&&target.out!=='00:00'&&(!target.hourlyLeave||target.secondOut&&target.secondOut!=='00:00'))stopAttendanceTracking();
   render(); renderHome();
   const savedDate=jalaliParts(target.date).text;
   toast(`${type==='in'?'ورود':'خروج'} روز ${savedDate} ساعت ${faNum(tm)} ثبت شد. از قسمت «ویرایش روز» می‌توانید آن را ویرایش نمایید. ✓`,4200);
   if(localStorage.getItem('overtime_attendance_ding_enabled_v1')!=='0')playFantasyDing();
 }
-function updateLiveClock(){const el=document.getElementById('liveClock');if(el){const d=new Date();el.textContent=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;}}
+function updateLiveClock(){const el=document.getElementById('liveClock');if(el){const d=appNow();el.textContent=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;}}
 function mins(s){if(!s)return 0;const [h,m]=s.split(':').map(Number);return h*60+m}
 function hm(n){n=Math.max(0,Math.round(n));return `${faNum(String(Math.floor(n/60)))}:${String(n%60).padStart(2,'0').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}`}
 function signedHm(n){n=Math.round(Number(n)||0);return n<0?'−'+hm(-n):hm(n)}
@@ -1355,9 +1360,10 @@ function payrollDatesForKey(key){
   return out;
 }
 function homeSummaryMonthKey(person){
-  const saved=getUiPref('homeSummaryMonth',person);
+  const globalSaved=localStorage.getItem('overtime_home_summary_month_v1');
+  const saved=globalSaved || getUiPref('homeSummaryMonth',person);
   const current=currentReportKey();
-  // انتخاب نخست همیشه ماه جاری شمسی است؛ انتخاب معتبر بعدی کاربر ماندگار می‌ماند.
+  // ماه انتخابی تا تغییر دستی کاربر ثابت می‌ماند؛ ثبت خروج/ورود یا تغییر تاریخ روز آن را جابه‌جا نمی‌کند.
   return (typeof saved==='string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(saved))?saved:current;
 }
 function populateHomeSummaryMonths(person){
@@ -1369,12 +1375,13 @@ function populateHomeSummaryMonths(person){
   keys.sort();
   sel.innerHTML=keys.map(k=>`<option value="${k}">${monthLabel(k)}</option>`).join('');
   sel.value=preferred;
-  if(!getUiPref('homeSummaryMonth',person))saveUiPref('homeSummaryMonth',current,person);
+  if(!getUiPref('homeSummaryMonth',person) && !localStorage.getItem('overtime_home_summary_month_v1')){saveUiPref('homeSummaryMonth',current,person);localStorage.setItem('overtime_home_summary_month_v1',current);}
 }
 function onHomeSummaryMonthChange(key){
   const person=document.getElementById('person')?.value||'';
   if(!/^\d{4}-\d{2}$/.test(key))return;
   saveUiPref('homeSummaryMonth',key,person);
+  localStorage.setItem('overtime_home_summary_month_v1',key);
   renderHome();
 }
 function netOvertime(row,person){return calc(row,person).ot}
@@ -1415,8 +1422,9 @@ function renderMonthlyReport(){
   });
   totalNet=totalOT-totalDef;totalPay=(Math.max(0,totalNet)/60)*(Number(state.people[person].rate)||0);
   const avg=worked?Math.round(totalPresence/worked):0;
-  const stats=[['بازه محاسبه',monthRangeLabel(key)],['روزهای دارای حضور',worked+' روز'],['تعطیل‌کاری با حضور',holidayDays+' روز'],['روزهای بدون رکورد',missing+' روز'],['جمع کل حضور در شرکت',hm(totalPresence)],['میانگین حضور روزانه',hm(avg)],['تأخیر',hm(totalLate)],['تعجیل',hm(totalEarly)],['کسرکار طبق فرمول شیفت',hm(totalDef)],['جمع اضافه‌کاری کل',hm(totalOT)],['اضافه‌کاری خالص دوره',signedHm(totalNet)],['مبلغ قابل پرداخت',money(totalPay)+' ریال']];
+  const stats=[['بازه محاسبه',monthRangeLabel(key)],['روزهای دارای حضور',worked+' روز'],['تعطیل‌کاری با حضور',holidayDays+' روز'],['روزهای بدون رکورد',missing+' روز'],['جمع کل حضور در شرکت',hm(totalPresence)],['میانگین حضور روزانه',hm(avg)],['تأخیر',hm(totalLate)],['تعجیل',hm(totalEarly)],['کسرکار طبق فرمول شیفت',hm(totalDef)],['اضافه‌کاری ناخالص',hm(totalOT)],['اضافه‌کاری خالص دوره',signedHm(totalNet)],['مبلغ قابل پرداخت',money(totalPay)+' ریال']];
   document.getElementById('monthlyStats').innerHTML=stats.map(s=>`<div class="monthStat"><small>${s[0]}</small><strong>${s[1]}</strong></div>`).join('');
+  const grossHighlight=document.getElementById('monthlyGrossValue');if(grossHighlight)grossHighlight.textContent=hm(totalOT);
   const tbody=document.getElementById('detailLedgerBody');tbody.innerHTML='';
   periodDates.forEach(date=>{
     const row=rowForDate(rows,date);if(!row)return;
@@ -1424,7 +1432,7 @@ function renderMonthlyReport(){
     const weekday=new Intl.DateTimeFormat('fa-IR',{weekday:'long'}).format(new Date(date+'T12:00:00'));
     const tr=document.createElement('tr');tr.innerHTML=`<td>${jp.text}</td><td>${weekday}</td><td>${row.shift||'—'}</td><td>${row.in||'—'}</td><td>${row.out||'—'}</td><td>${hm(presence)}</td><td>${hm(dev.late)}</td><td>${hm(dev.early)}</td><td>${hm(c.def)}</td><td>${hm(net)}</td><td class="moneyCell">—</td>`;tbody.appendChild(tr);
   });
-  [['ledgerPresence',totalPresence],['ledgerLate',totalLate],['ledgerEarly',totalEarly],['ledgerDef',totalDef],['ledgerNet',totalNet]].forEach(([id,val])=>document.getElementById(id).textContent=id==='ledgerNet'?signedHm(val):hm(val));
+  [['ledgerPresence',totalPresence],['ledgerLate',totalLate],['ledgerEarly',totalEarly],['ledgerDef',totalDef],['ledgerGross',totalOT]].forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.textContent=hm(val);});
   document.getElementById('ledgerPay').textContent=money(totalPay);
   renderDayDetail(reportSelectedDate || dates[0] || '');
 }
@@ -1631,6 +1639,7 @@ function renderCharts(){
   document.getElementById('chartTitle').textContent='گزارش '+monthLabel(key);
   document.getElementById('chartPresence').textContent=hm(presence);
   document.getElementById('chartOvertime').textContent=signedHm(netOt);
+  const grossNode=document.getElementById('chartGrossOvertime');if(grossNode)grossNode.textContent=hm(sumRawOt);
   document.getElementById('chartPay').textContent=money(pay);
   const donut=document.getElementById('chartDonut');if(donut){const total=presence+Math.max(0,netOt),share=total?Math.round(presence/total*100):0;donut.innerHTML=`<div class="donutChart" style="--share:${share}%"><div class="donutCenter"><strong>${faNum(share)}٪</strong><small>سهم حضور</small></div></div><div class="donutLegend"><span><i style="background:#42d6b5"></i>حضور: ${hm(presence)}</span><span><i style="background:#a38bff"></i>اضافه‌کاری کل منهای کسرکار: ${signedHm(netOt)}</span></div>`;}
   const host=document.getElementById('chartGraph');
@@ -1740,7 +1749,7 @@ function printReport(){if(window.AndroidBridge&&typeof AndroidBridge.printPage==
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
 
-function openAppMenu(){syncMenuProfile();document.getElementById('appMenu').classList.add('show')}
+function openAppMenu(){syncMenuProfile();initAppClockSettings();document.getElementById('appMenu').classList.add('show')}
 function closeAppMenu(){document.getElementById('appMenu').classList.remove('show')}
 function syncMenuProfile(){
  const sel=document.getElementById('menuPersonSelect'),main=document.getElementById('person');if(!sel||!main)return;
@@ -1763,10 +1772,27 @@ function attendanceEvents(personName){
 }
 function recentEventHtml(e,p){const isOut=e.type==='out';const c=calc(e.row,p),net=c.ot;return `<div class="recentItem"><div class="recentMain"><div class="recentDate">${jalaliParts(e.date).text}</div><div class="recentSub">${e.shift==='A'?'شیفت صبح':e.shift==='B'?'شیفت عصر':e.shift==='C'?'شیفت شب':'شیفت ثبت‌نشده'} · ${isOut?'خروج ثبت شد':'ورود ثبت شد'}${isOut?' · اضافه‌کاری ثبت‌شده '+hm(net):''}</div></div><span class="recentBadge ${isOut?'out':'in'}">${isOut?'خروج':'ورود'}</span><div class="recentTime">${faNum(e.time)}</div></div>`}
 function setBottomActive(page){document.querySelectorAll('.bottomNavBtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));}
-function hideAllPages(){['dashboardPage','chartsPage','recordsPage','calendarPage','trackingPage'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});document.body.classList.remove('showReports');}
+function hideAllPages(){['dashboardPage','chartsPage','recordsPage','calendarPage','yearCalendarPage'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});document.body.classList.remove('showReports');}
 function showHomePage(){hideAllPages();document.getElementById('dashboardPage').style.display='block';setBottomActive('home');window.scrollTo({top:0,behavior:'smooth'});}
 function showReportsPage(){hideAllPages();document.getElementById('chartsPage').style.display='block';setBottomActive('reports');const src=document.getElementById('reportMonth'),dest=document.getElementById('chartMonth');if(src&&dest){dest.innerHTML=src.innerHTML;dest.value=src.value;}renderCharts();window.scrollTo({top:0,behavior:'smooth'});}
 function showCalendarPage(){hideAllPages();document.getElementById('calendarPage').style.display='block';setBottomActive('calendar');const src=document.getElementById('reportMonth'),dest=document.getElementById('calendarMonthSelect');if(src&&dest){dest.innerHTML=src.innerHTML;dest.value=src.value;}renderEditCalendar();syncHolidaysForVisibleRange();window.scrollTo({top:0,behavior:'smooth'});}
+
+let selectedYearCalendarDate='';
+function showYearCalendarPage(){hideAllPages();document.getElementById('yearCalendarPage').style.display='block';setBottomActive('yearCalendar');const sel=document.getElementById('yearCalendarYear');if(!sel.options.length){const y=+jalaliParts(todayISO()).y;for(let n=y-10;n<=y+10;n++){const o=document.createElement('option');o.value=String(n);o.textContent=faNum(n);sel.appendChild(o);}sel.value=String(y);}renderYearCalendar();loadYearCalendarEvents();window.scrollTo({top:0,behavior:'smooth'});}
+function changeYearCalendar(delta){const sel=document.getElementById('yearCalendarYear');sel.value=String((+sel.value||+jalaliParts(todayISO()).y)+delta);if(![...sel.options].some(o=>o.value===sel.value)){const o=document.createElement('option');o.value=sel.value;o.textContent=faNum(sel.value);sel.appendChild(o);}renderYearCalendar();loadYearCalendarEvents();}
+function renderYearCalendar(){
+ const sel=document.getElementById('yearCalendarYear'),grid=document.getElementById('yearCalendarGrid');if(!sel||!grid)return;const year=+sel.value||+jalaliParts(todayISO()).y;grid.innerHTML='';
+ const months=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],week=['ش','ی','د','س','چ','پ','ج'],today=todayISO();
+ for(let m=1;m<=12;m++){const box=document.createElement('div');box.className='yearMonth';const h=document.createElement('h3');h.textContent=months[m-1]+' '+faNum(year);box.appendChild(h);const g=document.createElement('div');g.className='yearMonthGrid';week.forEach(w=>{const e=document.createElement('div');e.className='yearWeekHead';e.textContent=w;g.appendChild(e)});
+  let first;try{first=jalaliToGregorian(year,m,1)}catch(e){continue;}const firstDay=(new Date(first+'T12:00:00').getDay()+1)%7;for(let i=0;i<firstDay;i++){const e=document.createElement('div');e.className='yearDay empty';g.appendChild(e)}
+  const monthDates=monthDatesFromKey(`${year}-${String(m).padStart(2,'0')}`);
+  for(let d=1;d<=monthDates.length;d++){let iso;try{iso=jalaliToGregorian(year,m,d)}catch(e){continue;}if(!iso)continue;const weekday=new Date(iso+'T12:00:00').getDay(),events=holidayEventsForDate(iso),b=document.createElement('button');b.type='button';b.className='yearDay'+(weekday===5?' friday':'')+(isOfficialHoliday(iso)?' holiday':'')+(events.length?' hasEvent':'')+(iso===today?' today':'')+(iso===selectedYearCalendarDate?' selected':'');b.textContent=faNum(d);b.title=jalaliParts(iso).text+(events.length?' · '+events.map(x=>x.description).join('، '):'');b.onclick=()=>selectYearCalendarDate(iso);g.appendChild(b);}
+  box.appendChild(g);grid.appendChild(box);
+ }
+}
+function selectYearCalendarDate(iso){selectedYearCalendarDate=iso;const jp=jalaliParts(iso),events=holidayEventsForDate(iso),fri=excelWeekFriday(iso),official=isOfficialHoliday(iso),greg=new Date(iso+'T12:00:00').toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'}),detail=document.getElementById('yearCalendarDayDetail');detail.innerHTML=`<h3>${jp.weekday||''} ${jp.text}</h3><div>معادل میلادی: ${greg}</div><div>وضعیت: ${official?'تعطیل رسمی':fri?'جمعه':'روز عادی'}</div><div><b>مناسبت‌ها و رویدادهای ثبت‌شده:</b>${events.length?`<ul>${events.map(e=>`<li>${escapeHolidayHtml(e.description)}${e.additional_description?' — '+escapeHolidayHtml(e.additional_description):''}${e.is_holiday?' (تعطیل رسمی)':''}</li>`).join('')}</ul>`:'<p>در داده دریافتی، رویدادی برای این تاریخ ثبت نشده است.</p>'}</div>`;renderYearCalendar();if(!holidayDateFetched.has(iso))loadIranHolidayDate(iso).then(()=>{selectYearCalendarDate(iso);}).catch(()=>{});}
+async function loadYearCalendarEvents(){const year=+document.getElementById('yearCalendarYear')?.value;if(!year)return;const status=document.getElementById('yearCalendarStatus');if(status)status.textContent='در حال دریافت داده‌های سالانه…';try{const payload=await requestHolidayYear(year);let count=0;for(let m=1;m<=12;m++){const monthDates=monthDatesFromKey(`${year}-${String(m).padStart(2,'0')}`);for(let d=1;d<=monthDates.length;d++){let iso;try{iso=jalaliToGregorian(year,m,d)}catch(e){continue;}if(!iso)continue;const parsed=parseRepoHolidayDay(payload,year,m,d);if(!parsed.matched)continue;holidayEventsByDate.set(iso,parsed.events);if(parsed.holiday)officialHolidayDates.add(iso);else officialHolidayDates.delete(iso);holidayDateLoaded.add(iso);holidayDateFetched.add(iso);count++;}}if(status)status.textContent=`داده‌های سال ${faNum(year)} بارگذاری شد؛ ${faNum(count)} روز بررسی شد.`;renderYearCalendar();if(selectedYearCalendarDate)selectYearCalendarDate(selectedYearCalendarDate);}catch(e){if(status)status.textContent='دریافت داده سالانه ممکن نشد؛ در صورت وجود، اطلاعات ذخیره‌شده نمایش داده می‌شود.';renderYearCalendar();}}
+
 function syncCalendarMonth(key){
  const src=document.getElementById('reportMonth');if(src){if(![...src.options].some(o=>o.value===key)){const o=document.createElement('option');o.value=key;o.textContent=monthLabel(key);src.appendChild(o);}src.value=key;renderMonthlyReport();}
  renderEditCalendar();
@@ -1868,7 +1894,7 @@ function syncWidgetAttendanceQueue(){
         if(!target.in||target.in==='00:00'){target.shift=target.shift||inferShift(person,tm);target.in=tm;}
         target.out=tm;
       }
-      people.rows.sort((a,b)=>a.date.localeCompare(b.date));if(ev.type==='in')startAttendanceTracking(person,target.date);else stopAttendanceTracking();applied++;
+      people.rows.sort((a,b)=>a.date.localeCompare(b.date));applied++;
     });
     if(applied){localStorage.setItem(STORAGE,JSON.stringify(state));}
   }catch(e){}
@@ -1899,7 +1925,7 @@ function renderHome(){
  const summaryKey=homeSummaryMonthKey(p),periodSet=new Set(payrollDatesForKey(summaryKey));
  let totalOT=0,totalDef=0;
  person.rows.filter(r=>periodSet.has(r.date)).forEach(r=>{const c=calc(r,p);totalOT+=c.ot;totalDef+=c.def;});
- const total=totalOT-totalDef,totalPay=(Math.max(0,total)/60)*(Number(person.rate)||0);
+ const total=totalOT-totalDef,totalPay=(Math.max(0,total)/60)*(Number(person.rate)||0);const grossEl=document.getElementById('homeGrossOvertime');if(grossEl)grossEl.textContent='اضافه‌کاری ناخالص: '+hm(totalOT);
  const val=document.getElementById('homeTotalOvertime');if(val)val.textContent=signedHm(total);const payVal=document.getElementById('homeTotalPay');if(payVal)payVal.textContent='جمع مبلغ دریافتی: '+money(totalPay)+' ریال';try{if(window.AndroidBridge&&typeof AndroidBridge.updateOvertimeWidget==='function'){const accent='#13E0A2';const bg=getComputedStyle(document.body).getPropertyValue('--panel').trim()||'#101c2f';AndroidBridge.updateOvertimeWidget(signedHm(total),money(totalPay)+' ریال',accent,bg,p,monthLabel(summaryKey));}}catch(e){}const label=document.getElementById('homeRangeLabel');if(label)label.textContent=monthRangeLabel(summaryKey);
  const avatar=document.getElementById('homeAvatar');if(avatar){const src=localStorage.getItem(avatarStorageKey(p));if(src)avatar.innerHTML=`<img src="${src}" alt="نمایه">`;else avatar.innerHTML=`<svg viewBox="0 0 64 64" aria-label="آواتار مرد عروسکی" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dollbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39d0b4"/><stop offset="1" stop-color="#6c8cff"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="url(#dollbg)"/><path d="M13 59c1-13 8-19 19-19s18 6 19 19" fill="#20365a"/><path d="M25 37h14v10c-4 4-10 4-14 0z" fill="#f1b995"/><ellipse cx="32" cy="27" rx="16" ry="18" fill="#ffd0a9"/><path d="M16 26C12 10 25 4 36 8c10 1 16 9 12 20l-4-8-7-6c-4 5-12 8-21 7z" fill="#382c38"/><circle cx="26" cy="28" r="2" fill="#27344d"/><circle cx="38" cy="28" r="2" fill="#27344d"/><path d="M27 35q5 5 10 0" fill="none" stroke="#a94f5a" stroke-width="2.5" stroke-linecap="round"/><path d="M23 43l9 8 9-8" fill="#f7f8ff"/></svg>`;}
  const list=document.getElementById('homeRecentList');if(list){const events=attendanceEvents(p).slice(0,10);list.innerHTML=events.length?events.map(e=>recentEventHtml(e,p)).join(''):'<div class="recentEmpty">هنوز ثبتی انجام نشده است.</div>';}
@@ -1921,8 +1947,8 @@ function renderCharts(){
  const dates=datesBetweenISO(from,to);let presence=0,late=0,early=0,def=0,rawOt=0,netOt=0,pay=0,worked=0,missing=0,holidayDays=0;const daily=[];
  dates.forEach(date=>{const row=rowForDate(rows,date);if(!row){missing++;daily.push({date,presence:0,ot:0,attended:false});return;}const attended=!!(row.in&&row.out&&row.in!=='00:00'&&row.out!=='00:00');const mins=attended?attendanceMinutes(row):0,c=calc(row,p),dev=timeDeviation(row,p),dailyOt=attended?c.ot:0;presence+=mins;late+=dev.late;early+=dev.early;def+=c.def;rawOt+=c.ot;if(attended)worked++;if(attended&&(excelWeekFriday(date)||isOfficialHoliday(date)))holidayDays++;daily.push({date,presence:mins,ot:dailyOt,attended});});
  netOt=rawOt-def;pay=Math.max(0,netOt)/60*(person?.rate||0);
- document.getElementById('chartPersonLabel').textContent='پرسنل: '+p;document.getElementById('chartTitle').textContent='گزارش '+monthLabel(key);document.getElementById('chartPresence').textContent=hm(presence);document.getElementById('chartOvertime').textContent=signedHm(netOt);document.getElementById('chartPay').textContent=money(pay);
- const stats=[['بازه گزارش',toJalaliText(from)+' تا '+toJalaliText(to)],['روزهای دارای حضور',worked+' روز'],['روزهای بدون رکورد',missing+' روز'],['تعطیل‌کاری با حضور',holidayDays+' روز'],['جمع کل حضور در شرکت',hm(presence)],['میانگین حضور روزانه',hm(worked?Math.round(presence/worked):0)],['تأخیر',hm(late)],['تعجیل',hm(early)],['کسرکار',hm(def)],['خالص دوره (اضافه‌کاری کل منهای کسرکار)',signedHm(netOt)],['مبلغ قابل پرداخت',money(pay)+' ریال']];
+ document.getElementById('chartPersonLabel').textContent='پرسنل: '+p;document.getElementById('chartTitle').textContent='گزارش '+monthLabel(key);document.getElementById('chartPresence').textContent=hm(presence);const grossNode=document.getElementById('chartGrossOvertime');if(grossNode)grossNode.textContent=hm(rawOt);document.getElementById('chartOvertime').textContent=signedHm(netOt);document.getElementById('chartPay').textContent=money(pay);
+ const stats=[['بازه گزارش',toJalaliText(from)+' تا '+toJalaliText(to)],['روزهای دارای حضور',worked+' روز'],['روزهای بدون رکورد',missing+' روز'],['تعطیل‌کاری با حضور',holidayDays+' روز'],['جمع کل حضور در شرکت',hm(presence)],['میانگین حضور روزانه',hm(worked?Math.round(presence/worked):0)],['تأخیر',hm(late)],['تعجیل',hm(early)],['کسرکار',hm(def)],['اضافه‌کاری ناخالص',hm(rawOt)],['خالص دوره (اضافه‌کاری کل منهای کسرکار)',signedHm(netOt)],['مبلغ قابل پرداخت',money(pay)+' ریال']];
  const hostStats=document.getElementById('chartFullStats');if(hostStats)hostStats.innerHTML=stats.map((x,i)=>`<div class="chartFullStat" style="animation-delay:${i*25}ms"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('');
  const donut=document.getElementById('chartDonut');if(donut){const total=presence+Math.max(0,netOt),share=total?Math.round(presence/total*100):0;donut.innerHTML=`<div class="donutChart" style="--share:${share}%"><div class="donutCenter"><strong>${faNum(share)}٪</strong><small>سهم حضور</small></div></div><div class="donutLegend"><span><i style="background:#42d6b5"></i>حضور: ${hm(presence)}</span><span><i style="background:#a38bff"></i>اضافه‌کاری کل منهای کسرکار: ${signedHm(netOt)}</span></div>`;}
  const host=document.getElementById('chartGraph');if(!worked){host.innerHTML='<div class="chartEmpty">در بازه انتخاب‌شده هنوز ساعت ورود و خروج کاملی ثبت نشده است.</div>';return;}
@@ -1935,7 +1961,7 @@ function renderCharts(){
 .navGlyph{display:grid;place-items:center;width:34px;height:30px;border-radius:11px;background:linear-gradient(145deg,#193c55,#12223c);box-shadow:inset 0 1px #ffffff22,0 3px 8px #0002}.navGlyph svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.bottomNavBtn.active .navGlyph{background:linear-gradient(145deg,#20cfa9,#3e9ed3);color:#061c2b;box-shadow:0 0 18px #2de0ba55}.bottomNavBtn{gap:5px!important}.bottomNavBtn small{font-weight:750;letter-spacing:.1px}
 .chartAutoRange{padding:12px 15px;margin:12px 0;border-radius:14px;background:linear-gradient(100deg,#173b59,#176454);border:1px solid #48d8ba66;color:#e5fff7;font-size:12px;font-weight:800}.chartFullStat{background:linear-gradient(145deg,#1c3153,#17233b)!important;border:1px solid #456a91!important;box-shadow:0 8px 20px #020b1c33}.chartFullStat:nth-child(6n+1){background:linear-gradient(145deg,#174b50,#15323f)!important;border-color:#37cbb0!important}.chartFullStat:nth-child(6n+2){background:linear-gradient(145deg,#4b315d,#2a2449)!important;border-color:#b99aff!important}.chartFullStat:nth-child(6n+3){background:linear-gradient(145deg,#604329,#392c30)!important;border-color:#ffc16f!important}.chartFullStat:nth-child(6n+4){background:linear-gradient(145deg,#244c76,#1c2d50)!important;border-color:#6ab9ff!important}.chartFullStat:nth-child(6n+5){background:linear-gradient(145deg,#4e2c44,#30233d)!important;border-color:#ff8fba!important}.chartFullStat:nth-child(6n){background:linear-gradient(145deg,#235747,#1b3542)!important;border-color:#7ce7a9!important}.chartFullStat small,.chartFullStat strong{color:#f6fbff!important}.recentExpanded .recentItem{animation:reportPop .24s ease both}.recentMoreWrap .btn{transition:transform .2s,background .2s}.recentMoreWrap .btn:active{transform:scale(.97)}
 body.light .homeClockCard{background:linear-gradient(125deg,#e6f6ff,#e2fbf3);color:#17365c;border-color:#b7dfec}.light .heroClock{color:#087e70}.light .heroJalaliDate{color:#17365c}.light .heroOccasion{color:#9a5c00}.light .clockFace{background:radial-gradient(circle at 35% 30%,#fff,#d9f5f0);border-color:#14a88a}.light .clockHour{background:#17365c}.light .clockMinute{background:#0aab91}.light .clockSecond{background:#d88935}.light .chartFullStat{box-shadow:0 7px 18px #12314a18!important}
-html.splash-active body > .app,html.splash-active body > .bottomNav,html.splash-active body > #chartsPage,html.splash-active body > #recordsPage,html.splash-active body > #calendarPage,html.splash-active body > .toast,html.splash-active body > .reminderModal{visibility:hidden!important;pointer-events:none!important}
+html.splash-active body > .app,html.splash-active body > .bottomNav,html.splash-active body > #chartsPage,html.splash-active body > #recordsPage,html.splash-active body > #calendarPage,html.splash-active body > #yearCalendarPage,html.splash-active body > .toast,html.splash-active body > .reminderModal{visibility:hidden!important;pointer-events:none!important}
 #splashScreen{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#091329,#102b49 58%,#0b3b3c);color:#effffb;transition:opacity .5s ease,visibility .5s ease}#splashScreen.done{opacity:0;visibility:hidden;pointer-events:none}.splashInner{text-align:center;padding:28px;animation:splashRise .7s ease both}.splashMark{width:120px;height:120px;margin:0 auto 20px;border-radius:32px;display:grid;place-items:center;background:linear-gradient(145deg,#1bd5b0,#328fd0);box-shadow:0 18px 50px #00d9b044;position:relative;overflow:hidden}.splashMark svg{width:82px;height:82px;fill:none;stroke:#07243b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.splashMark:after{content:"";position:absolute;inset:-60%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:rotate(35deg);animation:splashShine 2s ease-in-out infinite}.splashTitle{font-size:27px;font-weight:950;letter-spacing:-.5px}.splashSub{color:#9ed9df;font-size:13px;margin-top:8px}.splashProgress{width:145px;height:4px;border-radius:9px;background:#ffffff22;margin:24px auto 0;overflow:hidden}.splashProgress i{display:block;width:40%;height:100%;border-radius:9px;background:#57f0cf;animation:splashLoad 1.5s ease-in-out infinite}@keyframes splashRise{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}@keyframes splashShine{0%,25%{transform:translateX(-90%) rotate(35deg)}75%,100%{transform:translateX(90%) rotate(35deg)}}@keyframes splashLoad{0%{transform:translateX(-130%)}100%{transform:translateX(360%)}}
 @media(max-width:480px){.homeClockCard{gap:14px;padding:15px}.clockFace{width:82px;height:82px;flex-basis:82px}.heroClock{font-size:27px}.heroOccasion{font-size:10px}.navGlyph{width:31px;height:28px}}
 
@@ -1957,13 +1983,13 @@ body.light .reminderBox{background:#fff;color:#172033;border-color:#d6e0eb}body.
 let recentExpanded=false;
 function toggleRecentRecords(){
  recentExpanded=!recentExpanded;const p=document.getElementById('person')?.value||'';const list=document.getElementById('homeRecentList');const btn=document.getElementById('homeRecentMore');if(!list)return;
- const events=attendanceEvents(p);const nowISO=new Date().toISOString().slice(0,10);const cutoff=new Date();cutoff.setDate(cutoff.getDate()-30);const cutoffISO=cutoff.toISOString().slice(0,10);
+ const events=attendanceEvents(p);const nowISO=todayISO();const cutoff=appNow();cutoff.setDate(cutoff.getDate()-30);const cutoffISO=cutoff.toISOString().slice(0,10);
  const visible=recentExpanded?events.filter(e=>e.date>=cutoffISO&&e.date<=nowISO):events.slice(0,10);
  list.innerHTML=visible.length?visible.map(e=>recentEventHtml(e,p)).join(''):'<div class="recentEmpty">در ۳۰ روز گذشته ثبتی وجود ندارد.</div>';list.classList.toggle('recentExpanded',recentExpanded);if(btn)btn.textContent=recentExpanded?'نمایش ۱۰ رکورد اخیر ↑':'موارد بیشتر ←';
 }
 const _v211RenderHome=renderHome;
 renderHome=function(){_v211RenderHome();if(recentExpanded) {recentExpanded=false;toggleRecentRecords();}updateHeroClock();};
-function updateHeroClock(){const d=new Date(),pad=n=>String(n).padStart(2,'0');const c=document.getElementById('heroClock');if(c)c.textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;const iso=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;const date=document.getElementById('heroJalaliDate');try{const jp=jalaliParts(iso);if(date)date.textContent=`${jp.weekday||''} ${jp.text||''}`.trim();}catch(e){if(date)date.textContent=d.toLocaleDateString('fa-IR');}const occ=document.getElementById('heroOccasion');if(occ){try{const events=holidayEventsForDate(iso)||[];const names=events.map(e=>e.description+(e.additional_description?' — '+e.additional_description:''));if(isOfficialHoliday(iso))names.unshift('تعطیل رسمی');if(excelWeekFriday(iso))names.unshift('جمعه');occ.textContent=names.length?names.join(' · '):'امروز مناسبت ثبت‌شده‌ای ندارد';if(typeof loadIranHolidayDate==='function'&&!holidayDateFetched.has(iso)&&!holidayDateLoading.has(iso))loadIranHolidayDate(iso).then(()=>{if(occ)updateHeroClock()}).catch(()=>{});}catch(e){occ.textContent='مناسبت امروز';}}}
+function updateHeroClock(){const d=appNow(),pad=n=>String(n).padStart(2,'0');const c=document.getElementById('heroClock');if(c)c.textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;const iso=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;const date=document.getElementById('heroJalaliDate');try{const jp=jalaliParts(iso);if(date)date.textContent=`${jp.weekday||''} ${jp.text||''}`.trim();}catch(e){if(date)date.textContent=d.toLocaleDateString('fa-IR');}const occ=document.getElementById('heroOccasion');if(occ){try{const events=holidayEventsForDate(iso)||[];const names=events.map(e=>e.description+(e.additional_description?' — '+e.additional_description:''));if(isOfficialHoliday(iso))names.unshift('تعطیل رسمی');if(excelWeekFriday(iso))names.unshift('جمعه');occ.textContent=names.length?names.join(' · '):'امروز مناسبت ثبت‌شده‌ای ندارد';if(typeof loadIranHolidayDate==='function'&&!holidayDateFetched.has(iso)&&!holidayDateLoading.has(iso))loadIranHolidayDate(iso).then(()=>{if(occ)updateHeroClock()}).catch(()=>{});}catch(e){occ.textContent='مناسبت امروز';}}}
 // Monthly chart period is always determined by selected month (24th prior month -> 23rd selected month).
 const _v210RenderCharts=renderCharts;
 renderCharts=function(){const from=document.getElementById('chartFromDate'),to=document.getElementById('chartToDate');if(from)from.value='';if(to)to.value='';_v210RenderCharts();const key=document.getElementById('chartMonth')?.value;if(key){const ds=payrollDatesForKey(key);const label=document.getElementById('chartRangeHint');if(label&&ds?.length){const a=jalaliParts(ds[0]).text,b=jalaliParts(ds[ds.length-1]).text;label.textContent=`بازه گزارش: ${a} تا ${b} (۲۴ ماه قبل تا ۲۳ ماه انتخاب‌شده)`;}}};
@@ -2005,6 +2031,15 @@ window.addEventListener('pagehide',persistBeforeLeaving);window.addEventListener
 function checkDueReminders(){const a=readReminders(),now=new Date(),date=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`,time=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;let changed=false;a.forEach(r=>{if(!r.fired&&r.date===date&&r.time===time){r.fired=true;changed=true;playFantasyDing();try{if('Notification'in window&&Notification.permission==='granted'){new Notification('یادآور اضافه‌کاری',{body:r.text,tag:r.id})}else{toast('🔔 یادآوری: '+r.text,7000);if(navigator.vibrate)navigator.vibrate([180,80,180])}}catch(e){toast('🔔 یادآوری: '+r.text,7000)}}});if(changed)localStorage.setItem(REMINDER_KEY,JSON.stringify(a));}
 setInterval(checkDueReminders,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDueReminders()});
 </script>
+
+
+<style id="year-calendar-and-gross-fixes">
+.homeGrossValue{font-size:13px;font-weight:800;color:var(--accent);margin-top:5px}
+.monthlyGrossHighlight{margin:12px 14px 16px;padding:15px 17px;border-radius:16px;border:1px solid #19b98d66;background:linear-gradient(120deg,#0b8d6a18,#19b98d08);display:flex;align-items:center;gap:12px;flex-wrap:wrap}.monthlyGrossHighlight span{font-size:13px;font-weight:800}.monthlyGrossHighlight strong{font-size:24px;color:#0aa77c}.monthlyGrossHighlight small{font-size:10px;color:var(--muted);margin-right:auto}
+.yearCalendarControls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px}.yearCalendarControls select{min-width:120px}.yearCalendarGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px}.yearMonth{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}.yearMonth h3{margin:0;padding:9px;text-align:center;background:var(--panel2);font-size:13px}.yearMonthGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:6px}.yearWeekHead{text-align:center;font-size:9px;color:var(--muted);padding:4px 0}.yearDay{min-width:0;min-height:31px;border:0;border-radius:6px;background:var(--panel2);color:var(--text);font-size:10px;padding:3px;position:relative}.yearDay.friday{color:#d84d59}.yearDay.holiday{background:#ffb84d2b;color:#bd7411}.yearDay.hasEvent:after{content:"";position:absolute;bottom:2px;left:50%;width:4px;height:4px;border-radius:50%;background:#368ee8;transform:translateX(-50%)}.yearDay.today{outline:2px solid #12a875}.yearDay.selected{background:var(--accent);color:#08251c}.yearDay.empty{visibility:hidden}.yearCalendarDayDetail{margin:8px 14px 14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);line-height:2;font-size:13px}.yearCalendarDayDetail h3{margin:0 0 8px;font-size:16px}.yearCalendarDayDetail ul{margin:5px 0;padding-right:22px}.yearCalendarLegend{display:flex;gap:14px;flex-wrap:wrap;padding:0 15px 12px;font-size:11px;color:var(--muted)}.calendarSourceNote{padding:0 15px 15px;color:var(--muted);font-size:10px;line-height:1.9}
+@media(max-width:850px){.yearCalendarGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.yearCalendarGrid{grid-template-columns:1fr}.yearCalendarControls{display:grid;grid-template-columns:1fr 1fr}.yearCalendarControls select{width:100%}.monthlyGrossHighlight{align-items:flex-start;flex-direction:column;gap:5px}.monthlyGrossHighlight small{margin:0}}
+</style>
 
 </body>
 </html>
