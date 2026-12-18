@@ -12,6 +12,12 @@ import android.os.SystemClock;
 import android.print.PrintManager;
 import android.content.Intent;
 import android.net.Uri;
+import androidx.core.content.FileProvider;
+import android.provider.Settings;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import java.io.File;
+import java.io.FileOutputStream;
 import android.os.Bundle;
 import android.os.Environment;
 import android.print.PrintAttributes;
@@ -76,6 +82,12 @@ public class MainActivity extends Activity {
     s.setSupportZoom(false);
     web.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
     web.setWebViewClient(new WebViewClient() {
+      @Override public void onPageFinished(WebView view, String url) {
+        super.onPageFinished(view, url);
+        android.content.SharedPreferences up=getSharedPreferences("app_update",MODE_PRIVATE);
+        long last=up.getLong("last_check",0L);
+        if(System.currentTimeMillis()-last>24L*60L*60L*1000L){up.edit().putLong("last_check",System.currentTimeMillis()).apply();view.evaluateJavascript("window.__checkAndroidUpdateOnLaunch&&window.__checkAndroidUpdateOnLaunch()",null);}
+      }
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
         String u = r.getUrl().toString();
         if (u.startsWith("http://") || u.startsWith("https://")) {
@@ -162,7 +174,42 @@ public class MainActivity extends Activity {
 
   private void launchTrackingService(){ if(pendingTrackingIntent==null)return; try { if(Build.VERSION.SDK_INT>=26)startForegroundService(pendingTrackingIntent);else startService(pendingTrackingIntent); if(web!=null)web.evaluateJavascript("window.__trackingPermissionResult&&window.__trackingPermissionResult(true)",null); } catch(Exception e){if(web!=null)web.evaluateJavascript("window.__trackingPermissionResult&&window.__trackingPermissionResult(false)",null);} pendingTrackingIntent=null; }
 
+  private void sendUpdateResult(boolean ok, String message, String url) {
+    if (web == null) return;
+    web.evaluateJavascript("window.__appUpdateResult&&window.__appUpdateResult(" + ok + "," + JSONObject.quote(message) + "," + (url == null ? "null" : JSONObject.quote(url)) + ")", null);
+  }
+  private String currentVersionName() { try { PackageInfo pi=getPackageManager().getPackageInfo(getPackageName(),0); return pi.versionName == null ? "0" : pi.versionName; } catch(Exception e){ return "0"; } }
+  private void checkLatestAppRelease() {
+    new Thread(() -> {
+      HttpURLConnection c=null;
+      try {
+        String repo=getString(R.string.github_repository).trim();
+        if(repo.isEmpty() || repo.equals("OWNER/REPOSITORY") || !repo.matches("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")) throw new Exception("نشانی مخزن GitHub هنوز در تنظیمات ساخت برنامه تعیین نشده است.");
+        URL u=new URL("https://api.github.com/repos/"+repo+"/releases/latest"); c=(HttpURLConnection)u.openConnection(); c.setConnectTimeout(12000);c.setReadTimeout(15000);c.setRequestProperty("Accept","application/vnd.github+json");c.setRequestProperty("User-Agent","OvertimePanel-Android");
+        if(c.getResponseCode()!=200) throw new Exception("دریافت اطلاعات انتشار GitHub ناموفق بود (HTTP "+c.getResponseCode()+").");
+        StringBuilder b=new StringBuilder();try(BufferedReader r=new BufferedReader(new InputStreamReader(c.getInputStream(),StandardCharsets.UTF_8))){String line;while((line=r.readLine())!=null)b.append(line);}
+        JSONObject release=new JSONObject(b.toString());String tag=release.optString("tag_name","").replaceFirst("^[vV]","");JSONArray assets=release.optJSONArray("assets");String apk=null;
+        if(assets!=null)for(int i=0;i<assets.length();i++){JSONObject a=assets.optJSONObject(i);if(a!=null){String n=a.optString("name","");if(n.toLowerCase().endsWith(".apk")){apk=a.optString("browser_download_url",null);if(n.toLowerCase().contains("universal")||n.equalsIgnoreCase("OvertimePanel.apk"))break;}}}
+        if(apk==null)throw new Exception("در آخرین انتشار GitHub فایل APK پیدا نشد.");
+        if(compareVersions(tag,currentVersionName())<=0)sendUpdateResult(false,"برنامه به‌روز است؛ نسخه فعلی "+currentVersionName(),null);
+        else sendUpdateResult(true,"نسخه جدید "+tag+" موجود است. برای دریافت تأیید کنید.",apk);
+      } catch(Exception e){sendUpdateResult(false,e.getMessage()==null?"بررسی نسخه جدید انجام نشد.":e.getMessage(),null);} finally{if(c!=null)c.disconnect();}
+    }).start();
+  }
+  private int compareVersions(String a,String b){try{String[] x=a.split("\\."),y=b.split("\\.");for(int i=0;i<Math.max(x.length,y.length);i++){int p=i<x.length?Integer.parseInt(x[i].replaceAll("[^0-9].*$","")):0;int q=i<y.length?Integer.parseInt(y[i].replaceAll("[^0-9].*$","")):0;if(p!=q)return Integer.compare(p,q);}return 0;}catch(Exception e){return a.compareTo(b);}}
+  private void downloadAndInstall(String urlText){new Thread(()->{HttpURLConnection c=null;try{
+    runOnUiThread(()->web.evaluateJavascript("window.__appUpdateProgress&&window.__appUpdateProgress('در حال دانلود فایل APK…')",null));
+    URL u=new URL(urlText);c=(HttpURLConnection)u.openConnection();c.setConnectTimeout(15000);c.setReadTimeout(30000);c.setRequestProperty("User-Agent","OvertimePanel-Android");if(c.getResponseCode()!=200)throw new Exception("دانلود APK ناموفق بود.");
+    File dir=new File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS),"updates");if(!dir.exists()&&!dir.mkdirs())throw new Exception("ساخت پوشه دریافت ممکن نشد.");File apk=new File(dir,"OvertimePanel-update.apk");
+    try(InputStream in=c.getInputStream();FileOutputStream out=new FileOutputStream(apk)){byte[] buf=new byte[8192];int n;while((n=in.read(buf))!=-1)out.write(buf,0,n);out.getFD().sync();}
+    if(apk.length()<100000)throw new Exception("فایل دریافت‌شده معتبر به نظر نمی‌رسد.");
+    Uri uri=FileProvider.getUriForFile(this,"com.arianjalarang.overtime.fileprovider",apk);
+    runOnUiThread(()->{try{if(Build.VERSION.SDK_INT>=26&&!getPackageManager().canRequestPackageInstalls()){Intent settings=new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName()));startActivity(settings);new android.app.AlertDialog.Builder(this).setMessage("پس از فعال‌کردن اجازه نصب از این برنامه، دوباره بررسی و دریافت نسخه جدید را بزنید.").setPositiveButton("متوجه شدم",null).show();return;}Intent install=new Intent(Intent.ACTION_INSTALL_PACKAGE);install.setData(uri);install.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);startActivity(install);}catch(Exception e){sendUpdateResult(false,"اجرای نصب‌کننده اندروید ممکن نشد: "+e.getMessage(),null);}});
+  }catch(Exception e){runOnUiThread(()->sendUpdateResult(false,"خطا در دریافت به‌روزرسانی: "+e.getMessage(),null));}finally{if(c!=null)c.disconnect();}}).start();}
+
   private class AndroidBridge {
+    @JavascriptInterface public void checkForAppUpdate(){runOnUiThread(()->{if(web!=null)web.evaluateJavascript("window.__appUpdateProgress&&window.__appUpdateProgress('در حال بررسی GitHub Releases…')",null);});checkLatestAppRelease();}
+    @JavascriptInterface public void downloadAndInstallAppUpdate(String url){if(url!=null&&url.startsWith("https://github.com/"))downloadAndInstall(url);else sendUpdateResult(false,"نشانی فایل APK معتبر نیست.",null);}
     @JavascriptInterface public void startTracking(String person, String date, String lat, String lon, String radius) {
       runOnUiThread(() -> {
         try {

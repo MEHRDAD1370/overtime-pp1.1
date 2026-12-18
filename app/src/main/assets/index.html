@@ -643,7 +643,8 @@ input[type=time]{color-scheme:dark}
   <div class="chartPanelHead"><b>تقویم سالانه، مناسبت‌ها و رویدادهای تاریخی</b><small id="yearCalendarStatus">برای مشاهده جزئیات، یک روز را انتخاب کنید.</small></div>
   <div class="yearCalendarControls"><button class="btn" onclick="changeYearCalendar(-1)">‹ سال قبل</button><select id="yearCalendarYear" class="chartSelect" onchange="renderYearCalendar()"></select><button class="btn" onclick="changeYearCalendar(1)">سال بعد ›</button><button class="btn primary" onclick="loadYearCalendarEvents()">دریافت مناسبت‌های سال</button></div>
   <div id="yearCalendarGrid" class="yearCalendarGrid"></div>
-  <div id="yearCalendarDayDetail" class="yearCalendarDayDetail">یک روز را انتخاب کنید تا تاریخ میلادی، روز هفته، وضعیت تعطیلی و مناسبت‌ها و رویدادهای ثبت‌شده نمایش داده شود.</div>
+  <div id="yearCalendarDayDetail" class="yearCalendarDayDetail">یک روز را انتخاب کنید تا جزئیات آن نمایش داده شود.</div>
+  <div id="yearCalendarEventModal" class="modal" role="dialog" aria-modal="true" aria-label="جزئیات مناسبت‌های روز" onclick="if(event.target===this)closeYearCalendarEventModal()"><div class="modalBox yearEventModalBox"><div class="menuHeading"><h3 id="yearCalendarEventTitle">جزئیات روز</h3><button class="closeMenu" onclick="closeYearCalendarEventModal()" aria-label="بستن">×</button></div><div id="yearCalendarEventContent"></div></div></div>
   <div class="yearCalendarLegend"><span>🔴 جمعه</span><span>🟠 تعطیل رسمی</span><span>🔵 مناسبت ثبت‌شده</span><span>🟢 امروز</span></div>
   <p class="calendarSourceNote">مناسبت‌ها از داده‌های تقویم سالانه دریافت می‌شوند. مرجع رسمی تعیین مناسبت‌های مصوب و تعطیلات، مرکز تقویم مؤسسه ژئوفیزیک دانشگاه تهران و شورای فرهنگ عمومی است. رویدادهای تاریخی نمایش‌داده‌شده، عنوان و شرح ثبت‌شده در داده منبع هستند؛ این بخش ادعای پوشش همه رخدادهای تاریخ ایران و جهان را ندارد.</p>
  </div>
@@ -679,6 +680,7 @@ input[type=time]{color-scheme:dark}
   </section>
   <section class="menuSection"><h3>ظاهر برنامه</h3><label class="field"><span>انتخاب تم</span><select id="themeSelect" onchange="setTheme(this.value)"><option value="dark">سرمه‌ای نئونی</option><option value="light">روشن</option><option value="fantasy">فانتزی</option></select></label></section>
   <section class="menuSection"><h3>پشتیبان‌گیری و بازیابی</h3><div class="menuButtons"><button class="btn primary" onclick="backup()">⬇ دریافت فایل پشتیبان</button><label class="btn restoreBtn">⬆ بازیابی از فایل<input type="file" accept="application/json,.json" hidden onchange="restoreFile(event)"></label></div><p class="note">فایل پشتیبان را در محل امن نگه دارید؛ برای انتقال اطلاعات به دستگاه دیگر از گزینه بازیابی استفاده کنید.</p></section>
+  <section class="menuSection"><h3>به‌روزرسانی برنامه</h3><p class="note" id="appUpdateStatus">برای بررسی نسخه جدید اندروید، دکمه زیر را بزنید.</p><div class="menuButtons"><button class="btn primary" onclick="checkAndroidAppUpdate()">بررسی و دریافت نسخه جدید</button></div></section>
   <section class="menuSection"><h3>بخش‌های دیگر</h3><div class="menuButtons"><button class="btn" onclick="closeAppMenu();openCharts()">▥ گزارش‌ها و نمودارها</button><button class="btn" onclick="closeAppMenu();openSettings()">⚙ تنظیمات شیفت و نرخ</button><button class="btn" onclick="showAbout()">ⓘ درباره ما</button></div></section>
   <div class="aboutPanel" id="aboutPanel" hidden><h3>درباره ما</h3><p><b>سازنده:</b> M. Rajabi</p><p>پنل ثبت ورود و خروج، محاسبه اضافه‌کاری و کسرکار، مدیریت شیفت‌ها و گزارش کارکرد.</p><div id="aboutUserInfo"></div><button class="btn" onclick="hideAbout()">بازگشت</button></div>
   <div class="menuFooter">طراحی و توسعه: <b>M. Rajabi</b></div>
@@ -899,20 +901,27 @@ function calc(row,person){
   if(!row||!row.in||!row.out||row.in==='00:00'||row.out==='00:00'||start==null||end==null)return {def:0,ot:0,shortLeave:false};
   if(row.hourlyLeave&&(!row.secondIn||!row.secondOut||row.secondOut==='00:00'))return {def:0,ot:0,shortLeave:false};
   const holiday=excelWeekFriday(row.date)||isOfficialHoliday(row.date),metrics=shiftPresenceMetrics(row,person);
+  // مرخصی ساعتی بیش از ۴ ساعت: کل روز مرخصی و تمام حضور ثبت‌شده اضافه‌کاری ناخالص است.
+  const hourlyLeaveDuration=row.hourlyLeave?intervalMinutes(row.out,row.secondIn):0;
+  if(row.hourlyLeave&&hourlyLeaveDuration>240)return {def:0,ot:Math.max(0,attendanceMinutes(row)),shortLeave:true};
   if(holiday){return {def:0,ot:Math.max(0,attendanceMinutes(row)),shortLeave:false};}
-  // اگر مجموع حضور داخل ساعات موظفی، با احتساب همه بازه‌های ورود و خروج، کمتر از ۴ ساعت باشد، کل روز مرخصی است.
-  if(metrics&&metrics.inside<240)return {def:0,ot:metrics.total,shortLeave:true};
+  // قاعده قدیمی روزهای با حضور کمتر از ۴ ساعت فقط برای روزهای بدون مرخصی ساعتی حفظ می‌شود.
+  if(!row.hourlyLeave&&metrics&&metrics.inside<240)return {def:0,ot:metrics.total,shortLeave:true};
   const inn=mins(row.in),out=mins(row.out),st=mins(start),en=mins(end);let def=0,ot=0;
   if(row.hourlyLeave){
     const shiftEnd=en<=st?en+1440:en;
     const wrap=t=>{let v=t;while(v<st-360)v+=1440;while(v>st+1080)v-=1440;return v;};
     const pairs=[[wrap(mins(row.in)),wrap(mins(row.out))],[wrap(mins(row.secondIn)),wrap(mins(row.secondOut))]].map(([a,b])=>[a,b<=a?b+1440:b]);
     let inside=0,outside=0;pairs.forEach(([a,b])=>{const overlap=Math.max(0,Math.min(b,shiftEnd)-Math.max(a,st));inside+=overlap;outside+=Math.max(0,b-a)-overlap;});
-    return {def:Math.max(0,Math.max(0,shiftEnd-st)-inside),ot:Math.max(0,outside),shortLeave:false};
+    const leaveStart=wrap(mins(row.out)),leaveEnd0=wrap(mins(row.secondIn)),leaveEnd=leaveEnd0<=leaveStart?leaveEnd0+1440:leaveEnd0;
+    const leaveInside=Math.max(0,Math.min(leaveEnd,shiftEnd)-Math.max(leaveStart,st));
+    const finalOut=wrap(mins(row.secondOut));
+    const earlyExit=(shift==='B'?(finalOut<shiftEnd&&finalOut>930?shiftEnd-finalOut:0):Math.max(0,shiftEnd-finalOut));
+    return {def:Math.max(0,Math.max(0,shiftEnd-st)-inside-leaveInside-earlyExit),ot:Math.max(0,outside),shortLeave:false};
   }
-  if(shift==='A'){def=Math.max(0,inn-st)+Math.max(0,en-out);ot=Math.max(0,st-inn)+Math.max(0,out-en);}
-  else if(shift==='B'){def=Math.max(0,inn-st);if(out<en&&out>930)def+=en-out;ot=Math.max(0,st-inn);if(out>en)ot+=out-en;else if(out<en&&out<240)ot+=out+30;}
-  else if(shift==='C'){def=Math.max(0,inn-st)+Math.max(0,en-out);ot=Math.max(0,st-inn)+Math.max(0,out-en);}
+  if(shift==='A'){def=Math.max(0,inn-st);ot=Math.max(0,st-inn)+Math.max(0,out-en);}
+  else if(shift==='B'){def=Math.max(0,inn-st);ot=Math.max(0,st-inn);if(out>en)ot+=out-en;else if(out<en&&out<240)ot+=out+30;}
+  else if(shift==='C'){def=Math.max(0,inn-st);ot=Math.max(0,st-inn)+Math.max(0,out-en);}
   return {def:Math.max(0,def),ot:Math.max(0,ot),shortLeave:false};
 }
 function status(row,person){
@@ -1304,10 +1313,19 @@ function attendanceMinutes(row){
 }
 function timeDeviation(row, person){
   if(!row || !row.shift || !row.in || !row.out || row.in==='00:00' || row.out==='00:00') return {late:0,early:0};
+  if(row.hourlyLeave&&(!row.secondIn||!row.secondOut||row.secondOut==='00:00')) return {late:0,early:0};
   const sh=state.people[person].shifts[row.shift]; if(!sh)return {late:0,early:0};
   const inn=mins(row.in), out=mins(row.out), start=mins(sh[0]), end=mins(sh[1]);
   let late=Math.max(0,inn-start), early=0;
-  if(row.shift==='B'){
+  if(row.hourlyLeave){
+    const leaveDuration=intervalMinutes(row.out,row.secondIn);
+    if(leaveDuration>240)early=0;
+    else {
+      const finalOut=mins(row.secondOut),end=mins(sh[1]);
+      const finalEarly=row.shift==='B'?(finalOut<end&&finalOut>930?end-finalOut:0):Math.max(0,end-finalOut);
+      early=leaveDuration+finalEarly;
+    }
+  }else if(row.shift==='B'){
     // شرط تعجیل شیفت B مطابق فایل Excel: خروج قبل از پایان و بعد از 15:30
     if(out<end && out>930) early=end-out;
   }else{
@@ -1420,7 +1438,7 @@ function renderMonthlyReport(){
     if(row.in&&row.out&&row.in!=='00:00'&&row.out!=='00:00')worked++;
     if((excelWeekFriday(date)||isOfficialHoliday(date))&&presence>0)holidayDays++;
   });
-  totalNet=totalOT-totalDef;totalPay=(Math.max(0,totalNet)/60)*(Number(state.people[person].rate)||0);
+  totalNet=totalOT-totalDef-totalEarly;totalPay=(Math.max(0,totalNet)/60)*(Number(state.people[person].rate)||0);
   const avg=worked?Math.round(totalPresence/worked):0;
   const stats=[['بازه محاسبه',monthRangeLabel(key)],['روزهای دارای حضور',worked+' روز'],['تعطیل‌کاری با حضور',holidayDays+' روز'],['روزهای بدون رکورد',missing+' روز'],['جمع کل حضور در شرکت',hm(totalPresence)],['میانگین حضور روزانه',hm(avg)],['تأخیر',hm(totalLate)],['تعجیل',hm(totalEarly)],['کسرکار طبق فرمول شیفت',hm(totalDef)],['اضافه‌کاری ناخالص',hm(totalOT)],['اضافه‌کاری خالص دوره',signedHm(totalNet)],['مبلغ قابل پرداخت',money(totalPay)+' ریال']];
   document.getElementById('monthlyStats').innerHTML=stats.map(s=>`<div class="monthStat"><small>${s[0]}</small><strong>${s[1]}</strong></div>`).join('');
@@ -1428,9 +1446,9 @@ function renderMonthlyReport(){
   const tbody=document.getElementById('detailLedgerBody');tbody.innerHTML='';
   periodDates.forEach(date=>{
     const row=rowForDate(rows,date);if(!row)return;
-    const jp=jalaliParts(date),c=calc(row,person),dev=timeDeviation(row,person),presence=attendanceMinutes(row),net=c.ot,pay=0;
+    const jp=jalaliParts(date),c=calc(row,person),dev=timeDeviation(row,person),presence=attendanceMinutes(row),net=c.ot-c.def-dev.early,pay=Math.max(0,net)/60*(Number(state.people[person].rate)||0);
     const weekday=new Intl.DateTimeFormat('fa-IR',{weekday:'long'}).format(new Date(date+'T12:00:00'));
-    const tr=document.createElement('tr');tr.innerHTML=`<td>${jp.text}</td><td>${weekday}</td><td>${row.shift||'—'}</td><td>${row.in||'—'}</td><td>${row.out||'—'}</td><td>${hm(presence)}</td><td>${hm(dev.late)}</td><td>${hm(dev.early)}</td><td>${hm(c.def)}</td><td>${hm(net)}</td><td class="moneyCell">—</td>`;tbody.appendChild(tr);
+    const tr=document.createElement('tr');tr.innerHTML=`<td>${jp.text}</td><td>${weekday}</td><td>${row.shift||'—'}</td><td>${row.in||'—'}</td><td>${row.out||'—'}</td><td>${hm(presence)}</td><td>${hm(dev.late)}</td><td>${hm(dev.early)}</td><td>${hm(c.def)}</td><td>${signedHm(net)}</td><td class="moneyCell">${money(pay)}</td>`;tbody.appendChild(tr);
   });
   [['ledgerPresence',totalPresence],['ledgerLate',totalLate],['ledgerEarly',totalEarly],['ledgerDef',totalDef],['ledgerGross',totalOT]].forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.textContent=hm(val);});
   document.getElementById('ledgerPay').textContent=money(totalPay);
@@ -1482,17 +1500,17 @@ function render(){
     ? state.people[p].rows.filter(r=>r.date>=range.from&&r.date<=range.to)
     : [];
 
-  let D=0,O=0,N=0,present=0,leave=0,off=0;
+  let D=0,E=0,O=0,N=0,present=0,leave=0,off=0;
   rows.forEach(r=>{
-    const c=calc(r,p);
-    D+=c.def; O+=c.ot; N+=c.ot;
+    const c=calc(r,p),dev=timeDeviation(r,p);
+    D+=c.def; E+=dev.early; O+=c.ot; N+=c.ot;
     const s=status(r,p);
     if(s==='حضور')present++;
     else if(s==='مرخصی')leave++;
     else off++;
   });
 
-  N=N-D;const net=N;
+  N=N-D-E;const net=N;
   document.getElementById('def').textContent=hm(D);
   document.getElementById('ot').textContent=hm(O);
   document.getElementById('net').textContent=signedHm(net);
@@ -1633,15 +1651,15 @@ function renderCharts(){
   saveUiPref('chartMonth',key);saveUiPref('reportMonth',key);
   if(reportSel&&[...reportSel.options].some(o=>o.value===key)){reportSel.value=key;}
   const person=document.getElementById('person').value,rows=state.people[person]?.rows||[],dates=payrollDatesForKey(key);
-  let presence=0,netOt=0,pay=0,worked=0,sumRawOt=0,sumDef=0;const daily=[];
-  dates.forEach(date=>{const row=rowForDate(rows,date);const attended=!!(row&&row.in&&row.out&&row.in!=='00:00'&&row.out!=='00:00');const minsPresent=attended?attendanceMinutes(row):0;const c=row?calc(row,person):{def:0,ot:0};const net=attended?Math.max(0,c.ot-c.def):0;const paid=net/60*(state.people[person]?.rate||0);presence+=minsPresent;sumRawOt+=c.ot;sumDef+=c.def;if(attended)worked++;daily.push({date,presence:minsPresent,ot:c.ot,attended});});netOt=sumRawOt-sumDef;pay=Math.max(0,netOt)/60*(state.people[person]?.rate||0);
+  let presence=0,netOt=0,pay=0,worked=0,sumRawOt=0,sumDef=0,sumEarly=0;const daily=[];
+  dates.forEach(date=>{const row=rowForDate(rows,date);const attended=!!(row&&row.in&&row.out&&row.in!=='00:00'&&row.out!=='00:00');const minsPresent=attended?attendanceMinutes(row):0;const c=row?calc(row,person):{def:0,ot:0};const dev=timeDeviation(row,person),net=attended?c.ot-c.def-dev.early:0;const paid=Math.max(0,net)/60*(state.people[person]?.rate||0);presence+=minsPresent;sumRawOt+=c.ot;sumDef+=c.def;sumEarly+=timeDeviation(row,person).early;if(attended)worked++;daily.push({date,presence:minsPresent,ot:c.ot,attended});});netOt=sumRawOt-sumDef-sumEarly;pay=Math.max(0,netOt)/60*(state.people[person]?.rate||0);
   document.getElementById('chartPersonLabel').textContent='پرسنل: '+person;
   document.getElementById('chartTitle').textContent='گزارش '+monthLabel(key);
   document.getElementById('chartPresence').textContent=hm(presence);
   document.getElementById('chartOvertime').textContent=signedHm(netOt);
   const grossNode=document.getElementById('chartGrossOvertime');if(grossNode)grossNode.textContent=hm(sumRawOt);
   document.getElementById('chartPay').textContent=money(pay);
-  const donut=document.getElementById('chartDonut');if(donut){const total=presence+Math.max(0,netOt),share=total?Math.round(presence/total*100):0;donut.innerHTML=`<div class="donutChart" style="--share:${share}%"><div class="donutCenter"><strong>${faNum(share)}٪</strong><small>سهم حضور</small></div></div><div class="donutLegend"><span><i style="background:#42d6b5"></i>حضور: ${hm(presence)}</span><span><i style="background:#a38bff"></i>اضافه‌کاری کل منهای کسرکار: ${signedHm(netOt)}</span></div>`;}
+  const donut=document.getElementById('chartDonut');if(donut){const total=presence+Math.max(0,netOt),share=total?Math.round(presence/total*100):0;donut.innerHTML=`<div class="donutChart" style="--share:${share}%"><div class="donutCenter"><strong>${faNum(share)}٪</strong><small>سهم حضور</small></div></div><div class="donutLegend"><span><i style="background:#42d6b5"></i>حضور: ${hm(presence)}</span><span><i style="background:#a38bff"></i>اضافه‌کاری خالص پس از کسر کسرکار و تعجیل: ${signedHm(netOt)}</span></div>`;}
   const host=document.getElementById('chartGraph');
   if(!worked){host.innerHTML='<div class="chartEmpty">برای '+monthLabel(key)+' هنوز ساعت ورود و خروج کاملی ثبت نشده است.<br>پس از ثبت اطلاعات روزانه، نمودار به‌صورت خودکار ساخته می‌شود.</div>';return;}
   const W=Math.max(660,daily.length*24+36),H=230,left=18,right=10,top=18,bottom=35,plotH=H-top-bottom,base=H-bottom;
@@ -1749,6 +1767,12 @@ function printReport(){if(window.AndroidBridge&&typeof AndroidBridge.printPage==
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
 
+
+function checkAndroidAppUpdate(){const s=document.getElementById('appUpdateStatus');if(s)s.textContent='در حال بررسی نسخه جدید…';if(window.AndroidBridge&&AndroidBridge.checkForAppUpdate){AndroidBridge.checkForAppUpdate();}else if(s)s.textContent='بررسی به‌روزرسانی APK فقط در نسخه اندروید فعال است.';}
+window.__checkAndroidUpdateOnLaunch=function(){if(window.AndroidBridge&&AndroidBridge.checkForAppUpdate)AndroidBridge.checkForAppUpdate();};
+window.__appUpdateResult=function(ok,message,downloadUrl){const s=document.getElementById('appUpdateStatus');if(s)s.textContent=message|| (ok?'نسخه جدید موجود است.':'نسخه جدیدی یافت نشد.');if(ok&&downloadUrl&&window.AndroidBridge&&AndroidBridge.downloadAndInstallAppUpdate){if(confirm(message+'\nآیا اکنون دانلود و نصب شود؟'))AndroidBridge.downloadAndInstallAppUpdate(downloadUrl);}};
+window.__appUpdateProgress=function(message){const s=document.getElementById('appUpdateStatus');if(s)s.textContent=message||'در حال دریافت فایل نصب…';};
+
 function openAppMenu(){syncMenuProfile();initAppClockSettings();document.getElementById('appMenu').classList.add('show')}
 function closeAppMenu(){document.getElementById('appMenu').classList.remove('show')}
 function syncMenuProfile(){
@@ -1790,7 +1814,8 @@ function renderYearCalendar(){
   box.appendChild(g);grid.appendChild(box);
  }
 }
-function selectYearCalendarDate(iso){selectedYearCalendarDate=iso;const jp=jalaliParts(iso),events=holidayEventsForDate(iso),fri=excelWeekFriday(iso),official=isOfficialHoliday(iso),greg=new Date(iso+'T12:00:00').toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'}),detail=document.getElementById('yearCalendarDayDetail');detail.innerHTML=`<h3>${jp.weekday||''} ${jp.text}</h3><div>معادل میلادی: ${greg}</div><div>وضعیت: ${official?'تعطیل رسمی':fri?'جمعه':'روز عادی'}</div><div><b>مناسبت‌ها و رویدادهای ثبت‌شده:</b>${events.length?`<ul>${events.map(e=>`<li>${escapeHolidayHtml(e.description)}${e.additional_description?' — '+escapeHolidayHtml(e.additional_description):''}${e.is_holiday?' (تعطیل رسمی)':''}</li>`).join('')}</ul>`:'<p>در داده دریافتی، رویدادی برای این تاریخ ثبت نشده است.</p>'}</div>`;renderYearCalendar();if(!holidayDateFetched.has(iso))loadIranHolidayDate(iso).then(()=>{selectYearCalendarDate(iso);}).catch(()=>{});}
+function closeYearCalendarEventModal(){const m=document.getElementById('yearCalendarEventModal');if(m)m.classList.remove('show');}
+function selectYearCalendarDate(iso){selectedYearCalendarDate=iso;const jp=jalaliParts(iso),events=holidayEventsForDate(iso),fri=excelWeekFriday(iso),official=isOfficialHoliday(iso),greg=new Date(iso+'T12:00:00').toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'}),detail=document.getElementById('yearCalendarDayDetail');const holidayLabel=official?'تعطیل رسمی':fri?'جمعه':'تعطیل رسمی نیست';const html=`<div class="yearDayMeta"><div>معادل میلادی: ${greg}</div><div>وضعیت: <b>${holidayLabel}</b></div></div><h4>مناسبت‌ها و رویدادهای ثبت‌شده</h4>${events.length?`<div class="yearEventList">${events.map((e,i)=>`<article class="yearEventItem"><b>${faNum(i+1)}. ${escapeHolidayHtml(e.description)}</b>${e.additional_description?`<p>${escapeHolidayHtml(e.additional_description)}</p>`:''}<small>${e.is_holiday?'تعطیل رسمی':'مناسبت غیرتعطیل'}</small></article>`).join('')}</div>`:'<p>در داده دریافتی، رویدادی برای این تاریخ ثبت نشده است.</p>'}`;detail.innerHTML=`<h3>${jp.weekday||''} ${jp.text}</h3>${html}`;const title=document.getElementById('yearCalendarEventTitle'),content=document.getElementById('yearCalendarEventContent'),modal=document.getElementById('yearCalendarEventModal');if(title)title.textContent=`${jp.weekday||''} ${jp.text}`;if(content)content.innerHTML=html;if(modal)modal.classList.add('show');renderYearCalendar();if(!holidayDateFetched.has(iso))loadIranHolidayDate(iso).then(()=>{if(selectedYearCalendarDate===iso)selectYearCalendarDate(iso);}).catch(()=>{});}
 async function loadYearCalendarEvents(){const year=+document.getElementById('yearCalendarYear')?.value;if(!year)return;const status=document.getElementById('yearCalendarStatus');if(status)status.textContent='در حال دریافت داده‌های سالانه…';try{const payload=await requestHolidayYear(year);let count=0;for(let m=1;m<=12;m++){const monthDates=monthDatesFromKey(`${year}-${String(m).padStart(2,'0')}`);for(let d=1;d<=monthDates.length;d++){let iso;try{iso=jalaliToGregorian(year,m,d)}catch(e){continue;}if(!iso)continue;const parsed=parseRepoHolidayDay(payload,year,m,d);if(!parsed.matched)continue;holidayEventsByDate.set(iso,parsed.events);if(parsed.holiday)officialHolidayDates.add(iso);else officialHolidayDates.delete(iso);holidayDateLoaded.add(iso);holidayDateFetched.add(iso);count++;}}if(status)status.textContent=`داده‌های سال ${faNum(year)} بارگذاری شد؛ ${faNum(count)} روز بررسی شد.`;renderYearCalendar();if(selectedYearCalendarDate)selectYearCalendarDate(selectedYearCalendarDate);}catch(e){if(status)status.textContent='دریافت داده سالانه ممکن نشد؛ در صورت وجود، اطلاعات ذخیره‌شده نمایش داده می‌شود.';renderYearCalendar();}}
 
 function syncCalendarMonth(key){
@@ -1923,9 +1948,9 @@ function renderHome(){
  const lines=['هر قدم کوچک امروز، بخشی از موفقیت فرداست.','با نظم و پشتکار، نتیجه‌های بزرگ ساخته می‌شوند.','تلاش امروزت، تجربه و پیشرفت فردای توست.','کیفیت کار از توجه به جزئیات آغاز می‌شود.'];const line=document.getElementById('motivationLine');if(line)line.textContent=lines[(new Date().getDate()+p.length)%lines.length];
  populateHomeSummaryMonths(p);
  const summaryKey=homeSummaryMonthKey(p),periodSet=new Set(payrollDatesForKey(summaryKey));
- let totalOT=0,totalDef=0;
- person.rows.filter(r=>periodSet.has(r.date)).forEach(r=>{const c=calc(r,p);totalOT+=c.ot;totalDef+=c.def;});
- const total=totalOT-totalDef,totalPay=(Math.max(0,total)/60)*(Number(person.rate)||0);const grossEl=document.getElementById('homeGrossOvertime');if(grossEl)grossEl.textContent='اضافه‌کاری ناخالص: '+hm(totalOT);
+ let totalOT=0,totalDef=0,totalEarly=0;
+ person.rows.filter(r=>periodSet.has(r.date)).forEach(r=>{const c=calc(r,p);totalOT+=c.ot;totalDef+=c.def;totalEarly+=timeDeviation(r,p).early;});
+ const total=totalOT-totalDef-totalEarly,totalPay=(Math.max(0,total)/60)*(Number(person.rate)||0);const grossEl=document.getElementById('homeGrossOvertime');if(grossEl)grossEl.textContent='اضافه‌کاری ناخالص: '+hm(totalOT);
  const val=document.getElementById('homeTotalOvertime');if(val)val.textContent=signedHm(total);const payVal=document.getElementById('homeTotalPay');if(payVal)payVal.textContent='جمع مبلغ دریافتی: '+money(totalPay)+' ریال';try{if(window.AndroidBridge&&typeof AndroidBridge.updateOvertimeWidget==='function'){const accent='#13E0A2';const bg=getComputedStyle(document.body).getPropertyValue('--panel').trim()||'#101c2f';AndroidBridge.updateOvertimeWidget(signedHm(total),money(totalPay)+' ریال',accent,bg,p,monthLabel(summaryKey));}}catch(e){}const label=document.getElementById('homeRangeLabel');if(label)label.textContent=monthRangeLabel(summaryKey);
  const avatar=document.getElementById('homeAvatar');if(avatar){const src=localStorage.getItem(avatarStorageKey(p));if(src)avatar.innerHTML=`<img src="${src}" alt="نمایه">`;else avatar.innerHTML=`<svg viewBox="0 0 64 64" aria-label="آواتار مرد عروسکی" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dollbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39d0b4"/><stop offset="1" stop-color="#6c8cff"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="url(#dollbg)"/><path d="M13 59c1-13 8-19 19-19s18 6 19 19" fill="#20365a"/><path d="M25 37h14v10c-4 4-10 4-14 0z" fill="#f1b995"/><ellipse cx="32" cy="27" rx="16" ry="18" fill="#ffd0a9"/><path d="M16 26C12 10 25 4 36 8c10 1 16 9 12 20l-4-8-7-6c-4 5-12 8-21 7z" fill="#382c38"/><circle cx="26" cy="28" r="2" fill="#27344d"/><circle cx="38" cy="28" r="2" fill="#27344d"/><path d="M27 35q5 5 10 0" fill="none" stroke="#a94f5a" stroke-width="2.5" stroke-linecap="round"/><path d="M23 43l9 8 9-8" fill="#f7f8ff"/></svg>`;}
  const list=document.getElementById('homeRecentList');if(list){const events=attendanceEvents(p).slice(0,10);list.innerHTML=events.length?events.map(e=>recentEventHtml(e,p)).join(''):'<div class="recentEmpty">هنوز ثبتی انجام نشده است.</div>';}
@@ -1946,11 +1971,11 @@ function renderCharts(){
  if(!from||!to||from>to){from=defaultDates[0];to=defaultDates[defaultDates.length-1];if(fromEl)fromEl.value=toJalaliText(from);if(toEl)toEl.value=toJalaliText(to);}
  const dates=datesBetweenISO(from,to);let presence=0,late=0,early=0,def=0,rawOt=0,netOt=0,pay=0,worked=0,missing=0,holidayDays=0;const daily=[];
  dates.forEach(date=>{const row=rowForDate(rows,date);if(!row){missing++;daily.push({date,presence:0,ot:0,attended:false});return;}const attended=!!(row.in&&row.out&&row.in!=='00:00'&&row.out!=='00:00');const mins=attended?attendanceMinutes(row):0,c=calc(row,p),dev=timeDeviation(row,p),dailyOt=attended?c.ot:0;presence+=mins;late+=dev.late;early+=dev.early;def+=c.def;rawOt+=c.ot;if(attended)worked++;if(attended&&(excelWeekFriday(date)||isOfficialHoliday(date)))holidayDays++;daily.push({date,presence:mins,ot:dailyOt,attended});});
- netOt=rawOt-def;pay=Math.max(0,netOt)/60*(person?.rate||0);
+ netOt=rawOt-def-early;pay=Math.max(0,netOt)/60*(person?.rate||0);
  document.getElementById('chartPersonLabel').textContent='پرسنل: '+p;document.getElementById('chartTitle').textContent='گزارش '+monthLabel(key);document.getElementById('chartPresence').textContent=hm(presence);const grossNode=document.getElementById('chartGrossOvertime');if(grossNode)grossNode.textContent=hm(rawOt);document.getElementById('chartOvertime').textContent=signedHm(netOt);document.getElementById('chartPay').textContent=money(pay);
- const stats=[['بازه گزارش',toJalaliText(from)+' تا '+toJalaliText(to)],['روزهای دارای حضور',worked+' روز'],['روزهای بدون رکورد',missing+' روز'],['تعطیل‌کاری با حضور',holidayDays+' روز'],['جمع کل حضور در شرکت',hm(presence)],['میانگین حضور روزانه',hm(worked?Math.round(presence/worked):0)],['تأخیر',hm(late)],['تعجیل',hm(early)],['کسرکار',hm(def)],['اضافه‌کاری ناخالص',hm(rawOt)],['خالص دوره (اضافه‌کاری کل منهای کسرکار)',signedHm(netOt)],['مبلغ قابل پرداخت',money(pay)+' ریال']];
+ const stats=[['بازه گزارش',toJalaliText(from)+' تا '+toJalaliText(to)],['روزهای دارای حضور',worked+' روز'],['روزهای بدون رکورد',missing+' روز'],['تعطیل‌کاری با حضور',holidayDays+' روز'],['جمع کل حضور در شرکت',hm(presence)],['میانگین حضور روزانه',hm(worked?Math.round(presence/worked):0)],['تأخیر',hm(late)],['تعجیل',hm(early)],['کسرکار',hm(def)],['اضافه‌کاری ناخالص',hm(rawOt)],['خالص دوره (ناخالص منهای کسرکار و تعجیل)',signedHm(netOt)],['مبلغ قابل پرداخت',money(pay)+' ریال']];
  const hostStats=document.getElementById('chartFullStats');if(hostStats)hostStats.innerHTML=stats.map((x,i)=>`<div class="chartFullStat" style="animation-delay:${i*25}ms"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('');
- const donut=document.getElementById('chartDonut');if(donut){const total=presence+Math.max(0,netOt),share=total?Math.round(presence/total*100):0;donut.innerHTML=`<div class="donutChart" style="--share:${share}%"><div class="donutCenter"><strong>${faNum(share)}٪</strong><small>سهم حضور</small></div></div><div class="donutLegend"><span><i style="background:#42d6b5"></i>حضور: ${hm(presence)}</span><span><i style="background:#a38bff"></i>اضافه‌کاری کل منهای کسرکار: ${signedHm(netOt)}</span></div>`;}
+ const donut=document.getElementById('chartDonut');if(donut){const total=presence+Math.max(0,netOt),share=total?Math.round(presence/total*100):0;donut.innerHTML=`<div class="donutChart" style="--share:${share}%"><div class="donutCenter"><strong>${faNum(share)}٪</strong><small>سهم حضور</small></div></div><div class="donutLegend"><span><i style="background:#42d6b5"></i>حضور: ${hm(presence)}</span><span><i style="background:#a38bff"></i>اضافه‌کاری خالص پس از کسر کسرکار و تعجیل: ${signedHm(netOt)}</span></div>`;}
  const host=document.getElementById('chartGraph');if(!worked){host.innerHTML='<div class="chartEmpty">در بازه انتخاب‌شده هنوز ساعت ورود و خروج کاملی ثبت نشده است.</div>';return;}
  const W=Math.max(660,daily.length*24+36),H=230,left=18,right=10,top=18,bottom=35,plotH=H-top-bottom,base=H-bottom,maxP=Math.max(60,...daily.map(d=>d.presence)),maxO=Math.max(60,...daily.map(d=>d.ot)),step=(W-left-right)/daily.length,bw=Math.max(3,Math.min(8,step*.28));let bars='';[0,.25,.5,.75,1].forEach(fr=>{const y=base-plotH*fr;bars+=`<line x1="${left}" y1="${y}" x2="${W-right}" y2="${y}" stroke="currentColor" opacity=".10" stroke-dasharray="3 4"/>`;});daily.forEach((d,i)=>{const x=left+i*step+step/2,hp=d.presence/maxP*(plotH-8),ho=d.ot/maxO*(plotH-8),jp=jalaliParts(d.date),day=+jp.d,opacity=d.attended?1:.24;bars+=`<rect x="${x-bw-1}" y="${base-hp}" width="${bw}" height="${Math.max(2,hp)}" rx="2" fill="#42d6b5" opacity="${opacity}"><title>${jp.text} · حضور ${hm(d.presence)}</title></rect><rect x="${x+1}" y="${base-ho}" width="${bw}" height="${Math.max(2,ho)}" rx="2" fill="#a38bff" opacity="${d.ot?1:.20}"><title>${jp.text} · اضافه‌کاری ${hm(d.ot)}</title></rect>`;if(day===1||day%5===0)bars+=`<text x="${x}" y="${H-12}" fill="currentColor" opacity=".7" font-size="10" text-anchor="middle">${faNum(day)}</text>`;});host.innerHTML=`<svg class="chartSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="نمودار روزانه حضور و اضافه کاری" style="color:var(--muted)">${bars}</svg>`;
 }
@@ -2036,7 +2061,7 @@ setInterval(checkDueReminders,15000);document.addEventListener('visibilitychange
 <style id="year-calendar-and-gross-fixes">
 .homeGrossValue{font-size:13px;font-weight:800;color:var(--accent);margin-top:5px}
 .monthlyGrossHighlight{margin:12px 14px 16px;padding:15px 17px;border-radius:16px;border:1px solid #19b98d66;background:linear-gradient(120deg,#0b8d6a18,#19b98d08);display:flex;align-items:center;gap:12px;flex-wrap:wrap}.monthlyGrossHighlight span{font-size:13px;font-weight:800}.monthlyGrossHighlight strong{font-size:24px;color:#0aa77c}.monthlyGrossHighlight small{font-size:10px;color:var(--muted);margin-right:auto}
-.yearCalendarControls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px}.yearCalendarControls select{min-width:120px}.yearCalendarGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px}.yearMonth{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}.yearMonth h3{margin:0;padding:9px;text-align:center;background:var(--panel2);font-size:13px}.yearMonthGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:6px}.yearWeekHead{text-align:center;font-size:9px;color:var(--muted);padding:4px 0}.yearDay{min-width:0;min-height:31px;border:0;border-radius:6px;background:var(--panel2);color:var(--text);font-size:10px;padding:3px;position:relative}.yearDay.friday{color:#d84d59}.yearDay.holiday{background:#ffb84d2b;color:#bd7411}.yearDay.hasEvent:after{content:"";position:absolute;bottom:2px;left:50%;width:4px;height:4px;border-radius:50%;background:#368ee8;transform:translateX(-50%)}.yearDay.today{outline:2px solid #12a875}.yearDay.selected{background:var(--accent);color:#08251c}.yearDay.empty{visibility:hidden}.yearCalendarDayDetail{margin:8px 14px 14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);line-height:2;font-size:13px}.yearCalendarDayDetail h3{margin:0 0 8px;font-size:16px}.yearCalendarDayDetail ul{margin:5px 0;padding-right:22px}.yearCalendarLegend{display:flex;gap:14px;flex-wrap:wrap;padding:0 15px 12px;font-size:11px;color:var(--muted)}.calendarSourceNote{padding:0 15px 15px;color:var(--muted);font-size:10px;line-height:1.9}
+.yearCalendarControls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px}.yearCalendarControls select{min-width:120px}.yearCalendarGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px}.yearMonth{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}.yearMonth h3{margin:0;padding:9px;text-align:center;background:var(--panel2);font-size:13px}.yearMonthGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:6px}.yearWeekHead{text-align:center;font-size:9px;color:var(--muted);padding:4px 0}.yearDay{min-width:0;min-height:31px;border:0;border-radius:6px;background:var(--panel2);color:var(--text);font-size:10px;padding:3px;position:relative}.yearDay.friday{color:#d84d59}.yearDay.holiday{background:#ffb84d2b;color:#bd7411}.yearDay.hasEvent:after{content:"";position:absolute;bottom:2px;left:50%;width:4px;height:4px;border-radius:50%;background:#368ee8;transform:translateX(-50%)}.yearDay.today{outline:2px solid #12a875}.yearDay.selected{background:var(--accent);color:#08251c}.yearDay.empty{visibility:hidden}.yearCalendarDayDetail{margin:8px 14px 14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);line-height:2;font-size:13px}.yearCalendarDayDetail h3{margin:0 0 8px;font-size:16px}.yearEventModalBox{max-height:82vh;overflow:auto}.yearEventModalBox .menuHeading{display:flex;align-items:center;justify-content:space-between}.yearEventModalBox h3{margin:0}.yearEventList{display:grid;gap:10px}.yearEventItem{padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}.yearEventItem p{margin:5px 0;line-height:1.9}.yearEventItem small{color:var(--muted)}.yearCalendarDayDetail ul{margin:5px 0;padding-right:22px}.yearCalendarLegend{display:flex;gap:14px;flex-wrap:wrap;padding:0 15px 12px;font-size:11px;color:var(--muted)}.calendarSourceNote{padding:0 15px 15px;color:var(--muted);font-size:10px;line-height:1.9}
 @media(max-width:850px){.yearCalendarGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.yearCalendarGrid{grid-template-columns:1fr}.yearCalendarControls{display:grid;grid-template-columns:1fr 1fr}.yearCalendarControls select{width:100%}.monthlyGrossHighlight{align-items:flex-start;flex-direction:column;gap:5px}.monthlyGrossHighlight small{margin:0}}
 </style>
