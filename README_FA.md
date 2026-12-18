@@ -98,7 +98,7 @@
 - نسخه برنامه: `versionCode 29` و `versionName 2.23.0`.
 
 
-## انتشار و به‌روزرسانی خودکار APK (نسخه ۲.۲۴.۰)
+## انتشار و به‌روزرسانی خودکار APK (نسخه ۲.۲۴.۱)
 - مقدار `github_repository` در `app/src/main/res/values/strings.xml` باید به شکل `OWNER/REPOSITORY` با مخزن واقعی پروژه جایگزین شود.
 - انتشار نسخه جدید: شماره نسخه را در `app/build.gradle` افزایش دهید، تغییرات را push کنید و تگ متناظر مانند `v2.25.0` بسازید و push کنید.
 - GitHub Actions فایل `app-release.apk` را با کلید امضای ثابت می‌سازد و در GitHub Release همان تگ منتشر می‌کند.
