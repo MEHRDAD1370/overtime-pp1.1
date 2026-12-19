@@ -664,6 +664,23 @@ input[type=time]{color-scheme:dark}
 <div class="reminderModal" id="reminderModal" role="dialog" aria-modal="true" aria-labelledby="reminderTitle" onclick="if(event.target===this)closeReminderModal()"><div class="reminderBox"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 id="reminderTitle">🔔 یادآورهای من</h3><button class="btn" onclick="closeReminderModal()" aria-label="بستن">×</button></div><p>برای هر تاریخ و ساعت یادآور بسازید. اعلان مرورگر باید مجاز باشد؛ برای دریافت اعلان وقتی برنامه کاملاً بسته است، نسخه نصب‌شده به سرویس اعلان/پس‌زمینه نیاز دارد.</p><form id="reminderForm" onsubmit="saveReminder(event)"><label for="reminderText">متن یادآوری</label><input id="reminderText" required maxlength="180" placeholder="مثلاً تماس با واحد تعمیرات"><label>تاریخ شمسی</label><div class="reminderJalaliDate"><select id="reminderJYear" aria-label="سال شمسی" required onchange="updateReminderDayOptions(true)"></select><select id="reminderJMonth" aria-label="ماه شمسی" required onchange="updateReminderDayOptions(true)"></select><select id="reminderJDay" aria-label="روز شمسی" required onchange="syncReminderJalaliDate()"></select></div><input id="reminderDate" type="hidden" required><label for="reminderTime">ساعت</label><input id="reminderTime" type="time" required><div class="reminderActions"><button class="btn primary" type="submit">ذخیره یادآور</button><button class="btn" type="button" onclick="requestReminderPermission()">فعال‌سازی اعلان</button></div></form><div class="reminderList" id="reminderList"></div></div></div>
 <div class="toast" id="toast"></div>
 
+<div class="modal" id="nativeUpdateModal" role="dialog" aria-modal="true" aria-labelledby="nativeUpdateTitle">
+ <div class="modalBox">
+  <div class="updateHead"><div class="updateIcon">⬇</div><div><h2 id="nativeUpdateTitle">نسخه جدید در دسترس است</h2><p class="note" id="nativeUpdateVersion">به‌روزرسانی پنل اضافه‌کاری</p></div></div>
+  <p id="nativeUpdateMessage">نسخه جدیدی برای برنامه منتشر شده است.</p>
+  <div id="nativeUpdateProgressArea" hidden>
+   <div class="updateProgressTrack"><div class="updateProgressFill" id="nativeUpdateProgressFill"></div></div>
+   <p class="updateSmall" id="nativeUpdateProgressText">آماده دانلود…</p>
+  </div>
+  <p class="updateSmall" id="nativeUpdateFootnote">دانلود پس از تأیید شما آغاز می‌شود. نصب نهایی با تأیید اندروید انجام خواهد شد.</p>
+  <div class="updateActions" id="nativeUpdateActions">
+   <button class="btn primary" type="button" onclick="startNativeAppUpdate()">دانلود و به‌روزرسانی</button>
+   <button class="btn" type="button" onclick="closeNativeUpdateModal()">بعداً</button>
+  </div>
+ </div>
+</div>
+
+
 <div class="modal appMenuModal" id="appMenu">
  <div class="modalBox appMenuBox">
   <div class="menuHeading"><div><h2>تنظیمات پنل</h2><p class="note">مدیریت حساب، ظاهر و اطلاعات برنامه</p></div><button class="closeMenu" onclick="closeAppMenu()" aria-label="بستن">×</button></div>
@@ -1768,10 +1785,71 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol))window.ad
 
 
 
-function checkAndroidAppUpdate(){const s=document.getElementById('appUpdateStatus');if(s)s.textContent='در حال بررسی نسخه جدید…';if(window.AndroidBridge&&AndroidBridge.checkForAppUpdate){AndroidBridge.checkForAppUpdate();}else if(s)s.textContent='بررسی به‌روزرسانی APK فقط در نسخه اندروید فعال است.';}
-window.__checkAndroidUpdateOnLaunch=function(){if(window.AndroidBridge&&AndroidBridge.checkForAppUpdate)AndroidBridge.checkForAppUpdate();};
-window.__appUpdateResult=function(ok,message,downloadUrl){const s=document.getElementById('appUpdateStatus');if(s)s.textContent=message|| (ok?'نسخه جدید موجود است.':'نسخه جدیدی یافت نشد.');if(ok&&downloadUrl&&window.AndroidBridge&&AndroidBridge.downloadAndInstallAppUpdate){if(confirm(message+'\nآیا اکنون دانلود و نصب شود؟'))AndroidBridge.downloadAndInstallAppUpdate(downloadUrl);}};
-window.__appUpdateProgress=function(message){const s=document.getElementById('appUpdateStatus');if(s)s.textContent=message||'در حال دریافت فایل نصب…';};
+let nativeAppUpdateUrl=null;
+function checkAndroidAppUpdate(){
+ const s=document.getElementById('appUpdateStatus');
+ if(s)s.textContent='در حال بررسی نسخه جدید…';
+ if(window.AndroidBridge&&AndroidBridge.checkForAppUpdate) AndroidBridge.checkForAppUpdate();
+ else if(s)s.textContent='بررسی به‌روزرسانی APK فقط در نسخه اندروید فعال است.';
+}
+window.__checkAndroidUpdateOnLaunch=function(){
+ if(window.AndroidBridge&&AndroidBridge.checkForAppUpdate) AndroidBridge.checkForAppUpdate();
+};
+function closeNativeUpdateModal(){
+ const modal=document.getElementById('nativeUpdateModal');
+ if(modal)modal.classList.remove('show');
+}
+function startNativeAppUpdate(){
+ if(!nativeAppUpdateUrl||!window.AndroidBridge||!AndroidBridge.downloadAndInstallAppUpdate){
+  window.__appUpdateResult(false,'امکان شروع دانلود در این محیط وجود ندارد.',null);return;
+ }
+ const actions=document.getElementById('nativeUpdateActions');
+ if(actions)actions.hidden=true;
+ const area=document.getElementById('nativeUpdateProgressArea');
+ if(area)area.hidden=false;
+ const foot=document.getElementById('nativeUpdateFootnote');
+ if(foot)foot.textContent='لطفاً تا پایان دریافت فایل، برنامه را نبندید.';
+ window.__appUpdateProgress('در حال آماده‌سازی دانلود…',0);
+ AndroidBridge.downloadAndInstallAppUpdate(nativeAppUpdateUrl);
+}
+window.__appUpdateResult=function(ok,message,downloadUrl){
+ const s=document.getElementById('appUpdateStatus');
+ if(s)s.textContent=message||(ok?'نسخه جدید موجود است.':'برنامه به‌روز است.');
+ if(ok&&downloadUrl){
+  nativeAppUpdateUrl=downloadUrl;
+  const modal=document.getElementById('nativeUpdateModal');
+  const msg=document.getElementById('nativeUpdateMessage');
+  const version=document.getElementById('nativeUpdateVersion');
+  const actions=document.getElementById('nativeUpdateActions');
+  const area=document.getElementById('nativeUpdateProgressArea');
+  const foot=document.getElementById('nativeUpdateFootnote');
+  if(msg)msg.textContent=message||'نسخه جدیدی برای برنامه منتشر شده است.';
+  if(version)version.textContent='نسخه فعلی شما قدیمی‌تر از آخرین انتشار GitHub است.';
+  if(actions)actions.hidden=false;
+  if(area)area.hidden=true;
+  if(foot)foot.textContent='دانلود پس از تأیید شما آغاز می‌شود. نصب نهایی با تأیید اندروید انجام خواهد شد.';
+  if(modal)modal.classList.add('show');
+ }else if(!ok){
+  const progress=document.getElementById('nativeUpdateProgressText');
+  const modal=document.getElementById('nativeUpdateModal');
+  if(progress&&modal&&modal.classList.contains('show'))progress.textContent=message||'به‌روزرسانی انجام نشد.';
+ }
+};
+window.__appUpdateProgress=function(message,percent){
+ const s=document.getElementById('appUpdateStatus');
+ if(s)s.textContent=message||'در حال دریافت فایل نصب…';
+ const modal=document.getElementById('nativeUpdateModal');
+ if(modal&&modal.classList.contains('show')){
+  const area=document.getElementById('nativeUpdateProgressArea');
+  const label=document.getElementById('nativeUpdateProgressText');
+  const fill=document.getElementById('nativeUpdateProgressFill');
+  const actions=document.getElementById('nativeUpdateActions');
+  if(area)area.hidden=false;
+  if(label)label.textContent=message||'در حال دانلود…';
+  if(fill&&Number.isFinite(percent)&&percent>=0)fill.style.width=Math.max(0,Math.min(100,percent))+'%';
+  if(actions)actions.hidden=true;
+ }
+};
 
 function openAppMenu(){syncMenuProfile();initAppClockSettings();document.getElementById('appMenu').classList.add('show')}
 function closeAppMenu(){document.getElementById('appMenu').classList.remove('show')}
@@ -2064,6 +2142,17 @@ setInterval(checkDueReminders,15000);document.addEventListener('visibilitychange
 .yearCalendarControls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px}.yearCalendarControls select{min-width:120px}.yearCalendarGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px}.yearMonth{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}.yearMonth h3{margin:0;padding:9px;text-align:center;background:var(--panel2);font-size:13px}.yearMonthGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:6px}.yearWeekHead{text-align:center;font-size:9px;color:var(--muted);padding:4px 0}.yearDay{min-width:0;min-height:31px;border:0;border-radius:6px;background:var(--panel2);color:var(--text);font-size:10px;padding:3px;position:relative}.yearDay.friday{color:#d84d59}.yearDay.holiday{background:#ffb84d2b;color:#bd7411}.yearDay.hasEvent:after{content:"";position:absolute;bottom:2px;left:50%;width:4px;height:4px;border-radius:50%;background:#368ee8;transform:translateX(-50%)}.yearDay.today{outline:2px solid #12a875}.yearDay.selected{background:var(--accent);color:#08251c}.yearDay.empty{visibility:hidden}.yearCalendarDayDetail{margin:8px 14px 14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);line-height:2;font-size:13px}.yearCalendarDayDetail h3{margin:0 0 8px;font-size:16px}.yearEventModalBox{max-height:82vh;overflow:auto}.yearEventModalBox .menuHeading{display:flex;align-items:center;justify-content:space-between}.yearEventModalBox h3{margin:0}.yearEventList{display:grid;gap:10px}.yearEventItem{padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}.yearEventItem p{margin:5px 0;line-height:1.9}.yearEventItem small{color:var(--muted)}.yearCalendarDayDetail ul{margin:5px 0;padding-right:22px}.yearCalendarLegend{display:flex;gap:14px;flex-wrap:wrap;padding:0 15px 12px;font-size:11px;color:var(--muted)}.calendarSourceNote{padding:0 15px 15px;color:var(--muted);font-size:10px;line-height:1.9}
 @media(max-width:850px){.yearCalendarGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.yearCalendarGrid{grid-template-columns:1fr}.yearCalendarControls{display:grid;grid-template-columns:1fr 1fr}.yearCalendarControls select{width:100%}.monthlyGrossHighlight{align-items:flex-start;flex-direction:column;gap:5px}.monthlyGrossHighlight small{margin:0}}
+
+/* Native APK update flow */
+#nativeUpdateModal .modalBox{max-width:440px;text-align:right}
+#nativeUpdateModal .updateHead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+#nativeUpdateModal .updateIcon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(22,163,74,.14);font-size:25px}
+#nativeUpdateModal .updateVersion{font-weight:800;color:var(--accent,#16a34a);margin:8px 0}
+#nativeUpdateModal .updateProgressTrack{height:11px;background:var(--line);border-radius:20px;overflow:hidden;margin:12px 0}
+#nativeUpdateModal .updateProgressFill{height:100%;width:0;background:#16a34a;border-radius:20px;transition:width .2s ease}
+#nativeUpdateModal .updateActions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+#nativeUpdateModal .updateActions button{flex:1;min-width:120px}
+#nativeUpdateModal .updateSmall{font-size:12px;color:var(--muted);line-height:1.8}
 </style>
 
 </body>
