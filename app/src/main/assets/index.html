@@ -526,6 +526,18 @@ input[type=time]{color-scheme:dark}
  .status.shortLeave{background:#63304b!important;color:#ffd2e2!important;border:1px solid #ff7ca9!important;box-shadow:0 0 12px #ff5e9430}
  .monthDay.isShortLeave{background:linear-gradient(145deg,#5b2943,#321b34)!important;border:1px solid #ff78a8!important;color:#ffe1ec!important;box-shadow:inset 0 -4px #ff6d9d!important}
 </style>
+
+<style id="industrial-pro-theme">
+body.industrial{--bg:#101820;--panel:#1b2732;--panel2:#243442;--line:#496071;--text:#edf4f7;--muted:#a9bac5;--accent:#f0a52b;--shadow:0 10px 28px #0007;background:radial-gradient(ellipse at 15% 0%,#263d4c 0,transparent 42%),linear-gradient(145deg,#101820,#17232d 58%,#0d151c);color:var(--text)}
+body.industrial .homeTotalCard{background:linear-gradient(135deg,#253c49,#172832 58%,#3b2b18)!important;border:1px solid #d99a37!important;box-shadow:0 0 0 1px #d99a3722,0 12px 30px #0007!important}
+body.industrial .homeTotalValue,body.industrial .homeTotalLabel,body.industrial .homeTotalPay{color:#fff!important}
+body.industrial .card,body.industrial .tableWrap,body.industrial .welcomeCard,body.industrial .homeClockCard{border-color:#526777!important;background:linear-gradient(145deg,#233441,#182630)!important;box-shadow:inset 0 1px #ffffff0d,0 8px 22px #0005!important}
+body.industrial .att.in{background:linear-gradient(135deg,#167b62,#20a77b)!important}body.industrial .att.out{background:linear-gradient(135deg,#9b3437,#d34c3f)!important}
+body.industrial .bottomNav{background:linear-gradient(135deg,#1d2b35,#101820)!important;border:1px solid #607481!important}
+body.industrial .bottomNavBtn.active{color:#ffc15a!important}
+body.industrial .hamburger,body.industrial .btn{border-color:#637987!important}
+.layoutEditorList{display:grid;gap:8px;margin-top:12px}.layoutEditorItem{display:flex;align-items:center;gap:7px;padding:9px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}.layoutEditorItem .layoutName{flex:1;min-width:0;font-size:12px}.layoutEditorItem button{min-width:34px;padding:6px}.layoutEditorItem input{width:18px;height:18px;accent-color:var(--accent)}
+</style>
 </head>
 <body>
 <div class="app">
@@ -695,12 +707,13 @@ input[type=time]{color-scheme:dark}
    <div class="note" id="appClockPreview">ساعت اصلاح‌شده: --:--:--</div>
    <div class="menuButtons"><button class="btn primary" onclick="saveAppClockOffset()">ذخیره ساعت برنامه</button><button class="btn" onclick="resetAppClockOffset()">هماهنگ با ساعت گوشی</button></div>
   </section>
-  <section class="menuSection"><h3>ظاهر برنامه</h3><label class="field"><span>انتخاب تم</span><select id="themeSelect" onchange="setTheme(this.value)"><option value="dark">سرمه‌ای نئونی</option><option value="light">روشن</option><option value="fantasy">فانتزی</option></select></label></section>
+  <section class="menuSection"><h3>ظاهر برنامه</h3><label class="field"><span>انتخاب تم</span><select id="themeSelect" onchange="setTheme(this.value)"><option value="dark">سرمه‌ای نئونی</option><option value="light">روشن</option><option value="fantasy">فانتزی</option><option value="industrial">صنعتی پیشرفته</option></select></label></section>
+  <section class="menuSection"><h3>شخصی‌سازی چیدمان صفحه خانه</h3><p class="note">اجزای صفحه را فعال یا غیرفعال کنید و ترتیب نمایش آن‌ها را با فلش‌ها تغییر دهید. تنظیمات فقط برای همین دستگاه ذخیره می‌شود.</p><div id="layoutEditorList" class="layoutEditorList"></div><div class="menuButtons"><button class="btn primary" onclick="saveDashboardLayout()">ذخیره چینش</button><button class="btn" onclick="resetDashboardLayout()">بازگشت به چینش پیش‌فرض</button></div></section>
   <section class="menuSection"><h3>پشتیبان‌گیری و بازیابی</h3><div class="menuButtons"><button class="btn primary" onclick="backup()">⬇ دریافت فایل پشتیبان</button><label class="btn restoreBtn">⬆ بازیابی از فایل<input type="file" accept="application/json,.json" hidden onchange="restoreFile(event)"></label></div><p class="note">فایل پشتیبان را در محل امن نگه دارید؛ برای انتقال اطلاعات به دستگاه دیگر از گزینه بازیابی استفاده کنید.</p></section>
   <section class="menuSection"><h3>به‌روزرسانی برنامه</h3><p class="note" id="appUpdateStatus">برای بررسی نسخه جدید اندروید، دکمه زیر را بزنید.</p><div class="menuButtons"><button class="btn primary" onclick="checkAndroidAppUpdate()">بررسی و دریافت نسخه جدید</button></div></section>
   <section class="menuSection"><h3>بخش‌های دیگر</h3><div class="menuButtons"><button class="btn" onclick="closeAppMenu();openCharts()">▥ گزارش‌ها و نمودارها</button><button class="btn" onclick="closeAppMenu();openSettings()">⚙ تنظیمات شیفت و نرخ</button><button class="btn" onclick="showAbout()">ⓘ درباره ما</button></div></section>
   <div class="aboutPanel" id="aboutPanel" hidden><h3>درباره ما</h3><p><b>سازنده:</b> M. Rajabi</p><p>پنل ثبت ورود و خروج، محاسبه اضافه‌کاری و کسرکار، مدیریت شیفت‌ها و گزارش کارکرد.</p><div id="aboutUserInfo"></div><button class="btn" onclick="hideAbout()">بازگشت</button></div>
-  <div class="menuFooter">طراحی و توسعه: <b>M. Rajabi</b></div>
+  <div class="menuFooter">طراحی و توسعه: <b>M. Rajabi</b><br><span id="installedAppVersion">نسخه برنامه: ۲.۲۴.۳</span></div>
  </div>
 </div>
 <div class="modal" id="datePicker">
@@ -1645,10 +1658,18 @@ function updateThemeButton(){
   const t=localStorage.getItem('otTheme')||'fantasy';
   b.innerHTML=t==='dark'?'<span>☀</span><small>تم روشن</small>':t==='light'?'<span>◐</span><small>تم فانتزی</small>':'<span>✧</span><small>تم تیره</small>';
 }
+const DASH_LAYOUT_KEY='overtime_dashboard_layout_v1';
+function dashboardLayoutItems(){const root=document.getElementById('dashboardPage');if(!root)return[];return [...root.children].filter(el=>!['SCRIPT','STYLE'].includes(el.tagName)&&!el.classList.contains('homeTopSpacer')&&!el.classList.contains('homeTop')&&el.id!=='internalUserControls').map((el,i)=>{if(!el.dataset.layoutId)el.dataset.layoutId='dash-'+i+'-'+(el.id||el.className.toString().split(' ')[0]||'section');return el;});}
+function dashboardLayoutTitle(el){const raw=(el.innerText||el.getAttribute('aria-label')||el.id||'بخش صفحه').replace(/\s+/g,' ').trim();return raw.slice(0,42)||'بخش صفحه';}
+function renderDashboardLayoutEditor(){const host=document.getElementById('layoutEditorList');if(!host)return;const items=dashboardLayoutItems();const saved=(()=>{try{return JSON.parse(localStorage.getItem(DASH_LAYOUT_KEY)||'{}')}catch(e){return{}}})();host.innerHTML=items.map((el,i)=>`<div class="layoutEditorItem" data-layout-row="${escapeHtml(el.dataset.layoutId)}"><input type="checkbox" ${saved.data?.[el.dataset.layoutId]?.hidden?'':'checked'} aria-label="نمایش بخش"><span class="layoutName">${escapeHtml(dashboardLayoutTitle(el))}</span><button class="btn" type="button" onclick="moveDashboardLayout('${escapeHtml(el.dataset.layoutId)}',-1)" aria-label="بالا">↑</button><button class="btn" type="button" onclick="moveDashboardLayout('${escapeHtml(el.dataset.layoutId)}',1)" aria-label="پایین">↓</button></div>`).join('');}
+function moveDashboardLayout(id,dir){const items=dashboardLayoutItems(),el=items.find(x=>x.dataset.layoutId===id);if(!el)return;const at=items.indexOf(el),target=items[at+dir];if(!target)return;if(dir<0)target.before(el);else target.after(el);renderDashboardLayoutEditor();}
+function saveDashboardLayout(){const data={};document.querySelectorAll('#layoutEditorList [data-layout-row]').forEach(row=>{data[row.dataset.layoutRow]={hidden:!row.querySelector('input').checked};});const order=dashboardLayoutItems().map(el=>el.dataset.layoutId);localStorage.setItem(DASH_LAYOUT_KEY,JSON.stringify({data,order}));applyDashboardLayout();toast('چینش صفحه ذخیره شد ✓');}
+function applyDashboardLayout(){const root=document.getElementById('dashboardPage');if(!root)return;let state={};try{state=JSON.parse(localStorage.getItem(DASH_LAYOUT_KEY)||'{}')}catch(e){}const items=dashboardLayoutItems();(state.order||[]).forEach(id=>{const el=items.find(x=>x.dataset.layoutId===id);if(el)root.appendChild(el)});items.forEach(el=>{el.hidden=!!state.data?.[el.dataset.layoutId]?.hidden;});}
+function resetDashboardLayout(){localStorage.removeItem(DASH_LAYOUT_KEY);dashboardLayoutItems().forEach(el=>el.hidden=false);renderDashboardLayoutEditor();toast('چینش پیش‌فرض بازگردانده شد');}
 function initTheme(){
   const t=localStorage.getItem('otTheme')||'fantasy';
-  document.body.classList.remove('light','fantasy');
-  if(t==='light')document.body.classList.add('light');else if(t==='fantasy')document.body.classList.add('fantasy');
+  document.body.classList.remove('light','fantasy','industrial');
+  if(t==='light')document.body.classList.add('light');else if(t==='fantasy')document.body.classList.add('fantasy');else if(t==='industrial')document.body.classList.add('industrial');
   updateThemeButton();
 }
 
@@ -1851,7 +1872,7 @@ window.__appUpdateProgress=function(message,percent){
  }
 };
 
-function openAppMenu(){syncMenuProfile();initAppClockSettings();document.getElementById('appMenu').classList.add('show')}
+function openAppMenu(){syncMenuProfile();initAppClockSettings();renderDashboardLayoutEditor();document.getElementById('appMenu').classList.add('show')}
 function closeAppMenu(){document.getElementById('appMenu').classList.remove('show')}
 function syncMenuProfile(){
  const sel=document.getElementById('menuPersonSelect'),main=document.getElementById('person');if(!sel||!main)return;
@@ -1864,7 +1885,7 @@ function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 function menuPersonChanged(){const v=document.getElementById('menuPersonSelect').value;document.getElementById('person').value=v;onPersonChange();syncMenuProfile();}
 function addPersonFromMenu(){const inp=document.getElementById('menuNewPersonName');document.getElementById('newPersonName').value=inp.value;savePersonName();inp.value='';syncMenuProfile();}
 function deletePersonFromMenu(){deleteCurrentPerson();syncMenuProfile();}
-function setTheme(t){if(!['dark','light','fantasy'].includes(t))t='dark';document.body.classList.remove('light','fantasy');if(t==='light')document.body.classList.add('light');if(t==='fantasy')document.body.classList.add('fantasy');localStorage.setItem('otTheme',t);const sel=document.getElementById('themeSelect');if(sel)sel.value=t;}
+function setTheme(t){if(!['dark','light','fantasy','industrial'].includes(t))t='dark';document.body.classList.remove('light','fantasy','industrial');if(t==='light')document.body.classList.add('light');if(t==='fantasy')document.body.classList.add('fantasy');if(t==='industrial')document.body.classList.add('industrial');localStorage.setItem('otTheme',t);const sel=document.getElementById('themeSelect');if(sel)sel.value=t;}
 function showAbout(){const p=document.getElementById('person').value,info=state.people[p];const box=document.getElementById('aboutUserInfo');box.innerHTML=`<hr style="border:0;border-top:1px solid var(--line)"><b>اطلاعات کاربر فعال</b><br>نام: ${escapeHtml(p||'ثبت نشده')}<br>نرخ ساعتی: ${money(info?.rate||0)} ریال<br>تعداد رکوردها: ${faNum(info?.rows?.length||0)} روز`;document.getElementById('aboutPanel').hidden=false;}
 function hideAbout(){document.getElementById('aboutPanel').hidden=true}
 function attendanceEvents(personName){
@@ -2004,6 +2025,8 @@ function syncWidgetAttendanceQueue(){
 }
 syncWidgetAttendanceQueue();
 init();
+applyDashboardLayout();
+applyDashboardLayout();
 initTheme();
 setTheme(localStorage.getItem("otTheme")||"dark");
 renderHome();
